@@ -183,7 +183,8 @@
     var lessonsDone = 0;
     EG.data.lessons.forEach(function (l) { if (S().lessons.has(l.id)) lessonsDone++; });
     var dlgDone = S().dialogues.size;
-    var dlgTotal = EG.data.dialogues.length + EG.data.scenarios.length + EG.data.stories.length + EG.data.episodes.length + EG.data.texts.length;
+    var dlgTotal = EG.data.dialogues.length + EG.data.scenarios.length + EG.data.stories.length +
+      EG.data.episodes.length + EG.data.texts.length + EG.data.convos.length;
     // вес: словарь 60%, уроки 20%, диалоги 20%
     var pct = total ? (learned / total) * 60 + (lessonsDone / EG.data.lessons.length) * 20 + (Math.min(dlgDone, dlgTotal) / dlgTotal) * 20 : 0;
     return { pct: Math.round(pct), learned: learned, total: total, lessonsDone: lessonsDone, dlgDone: dlgDone, dlgTotal: dlgTotal };

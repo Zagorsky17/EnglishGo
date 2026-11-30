@@ -217,6 +217,96 @@
         end: { npc: "You're welcome. Have a good trip!", ru: 'Пожалуйста. Хорошей поездки!', end: true }
       }
     },
+    {
+      id: "d-pool-locker", topic: "problems", level: "A2", title: "Попросить ключ от шкафчика", partner: "Clerk", scenario: "s-pool-locker",
+      setting: "Your locker key is missing after your swim. Your towel is inside locker twelve.", settingRu: "После плавания вы не нашли ключ. Ваше полотенце в шкафчике номер двенадцать.",
+      start: "a",
+      nodes: {
+        a: { npc: "Can I help you?", ru: "Вам помочь?", options: [
+          O("best", "I can't find my locker key.", "Я не могу найти ключ от шкафчика.", "Так сотрудник сразу понимает, какой предмет пропал.", "b"),
+          O("ok", "I need a towel.", "Мне нужно полотенце.", "Сотрудник пока не знает, что ваше полотенце уже лежит в закрытом шкафчике.", "clarify")] },
+        clarify: { npc: "Are you asking to buy a towel?", ru: "Вы хотите купить полотенце?", options: [
+          O("best", "No, my towel is in my locker and I've lost the key.", "Нет, моё полотенце в шкафчике, а я потерял ключ.", "Уточнение связывает полотенце с потерянным ключом.", "b"),
+          O("wrong", "Yes, a new towel, please.", "Да, новое полотенце, пожалуйста.", "Покупка не поможет открыть ваш шкафчик.", "pause")] },
+        b: { npc: "Which locker is yours?", ru: "Какой шкафчик ваш?", options: [
+          O("best", "Number twelve, next to the door.", "Двенадцатый, рядом с дверью.", "Назовите номер шкафчика и ориентир.", "end"),
+          O("wrong", "I have twelve lockers.", "У меня двенадцать шкафчиков.", "Twelve lockers означает количество. Для номера скажите locker twelve.", "pause")] },
+        end: { npc: "Let's go to number twelve together.", ru: "Давайте вместе подойдём к двенадцатому шкафчику.", end: true },
+        pause: { npc: "Come to the desk and show me which locker you mean.", ru: "Подойдите к стойке и покажите, какой шкафчик вы имеете в виду.", end: true }
+      }
+    },
+    {
+      id: "d-egg-stall", topic: "shop", level: "A2", title: "Проверить сдачу на рынке", partner: "Seller", scenario: "s-egg-stall", learn: ["Excuse me"],
+      setting: "You paid five pounds for a box that costs two. The seller gives you two pounds back.", settingRu: "Вы дали пять фунтов за коробку стоимостью два фунта. Продавец вернул вам два фунта.",
+      start: "a",
+      nodes: {
+        a: { npc: "Two pounds back. Here you are.", ru: "Ваша сдача — два фунта. Держите.", options: [
+          O("best", "Excuse me, I think my change is one pound short.", "Извините, кажется, в сдаче не хватает одного фунта.", "My change is one pound short точно передаёт, сколько не хватает.", "b"),
+          O("ok", "Is that two pounds?", "Это два фунта?", "Продавец может подумать, что вы спрашиваете о цене коробки.", "clarify")] },
+        clarify: { npc: "Do you mean the price of the eggs?", ru: "Вы про цену яиц?", options: [
+          O("best", "No, the change. I gave you five pounds.", "Нет, про сдачу. Я дал вам пять фунтов.", "Слово change и сумма оплаты объясняют вопрос.", "b"),
+          O("wrong", "Yes, I'd like two more boxes.", "Да, мне ещё две коробки.", "Это новый заказ, а вы хотели проверить сдачу.", "pause")] },
+        b: { npc: "The eggs cost two pounds. How much change should that be?", ru: "Яйца стоят два фунта. Сколько тогда должно быть сдачи?", options: [
+          O("best", "Three pounds, please.", "Три фунта, пожалуйста.", "Пять минус два — три.", "end"),
+          O("wrong", "Five pounds, please.", "Пять фунтов, пожалуйста.", "Пять фунтов — вся сумма до оплаты яиц.", "pause")] },
+        end: { npc: "You're right. Here's the extra pound.", ru: "Вы правы. Вот недостающий фунт.", end: true },
+        pause: { npc: "Let's check your receipt together.", ru: "Давайте вместе проверим ваш чек.", end: true }
+      }
+    },
+    {
+      id: "d-day-ticket", topic: "travel", level: "A2", title: "Купить билет ребёнку", partner: "Driver", scenario: "s-day-ticket",
+      setting: "You and your eight-year-old daughter need tickets for one trip into town.", settingRu: "Вам и вашей восьмилетней дочери нужны билеты на одну поездку в центр.",
+      start: "a",
+      nodes: {
+        a: { npc: "Where to?", ru: "Куда едете?", options: [
+          O("best", "Two singles to the town centre, please. One adult and one child.", "Два разовых до центра, пожалуйста. Один взрослый и один детский.", "Вы назвали и вид билета, и пассажиров.", "b"),
+          O("ok", "Two tickets, please.", "Два билета, пожалуйста.", "Водителю ещё нужны пункт назначения и тип билетов.", "clarify")] },
+        clarify: { npc: "Are you both coming back on this bus?", ru: "Вы оба поедете обратно на этом автобусе?", options: [
+          O("best", "No, just one way to the town centre, please.", "Нет, только в одну сторону до центра, пожалуйста.", "One way означает поездку в одном направлении.", "b"),
+          O("wrong", "Yes, two returns to the airport.", "Да, два туда и обратно до аэропорта.", "Это другой маршрут и другой тип билетов.", "pause")] },
+        b: { npc: "How old is your daughter?", ru: "Сколько лет вашей дочери?", options: [
+          O("best", "She's eight.", "Ей восемь.", "Для возраста нужен глагол be.", "end"),
+          O("wrong", "She has eight tickets.", "У неё восемь билетов.", "Эта фраза сообщает число билетов вместо возраста.", "pause")] },
+        end: { npc: "Here's your adult ticket and her child ticket.", ru: "Вот ваш взрослый билет и её детский.", end: true },
+        pause: { npc: "I'll wait while you check which tickets you need.", ru: "Я подожду, пока вы уточните, какие билеты нужны.", end: true }
+      }
+    },
+    {
+      id: "d-wash-bag", topic: "shop", level: "A2", title: "Забрать свою рубашку", partner: "Assistant", scenario: "s-wash-bag", learn: ["there's been a mix-up"],
+      setting: "At the laundry you see a blue shirt in your bag. Your white shirt has long sleeves and your name inside.", settingRu: "В прачечной вы видите в своём пакете синюю рубашку. Ваша рубашка белая, с длинными рукавами и вашим именем на бирке.",
+      start: "a",
+      nodes: {
+        a: { npc: "Is everything in the bag?", ru: "Всё в пакете?", options: [
+          O("best", "I think there's been a mix-up. My shirt is white, and this one's blue.", "Кажется, произошла путаница. Моя рубашка белая, а эта синяя.", "There's been a mix-up помогает указать на путаницу, не обвиняя сотрудника.", "b"),
+          O("awkward", "There's a shirt in here.", "Здесь есть рубашка.", "Этого мало, чтобы понять, что произошла ошибка.", "clarify")] },
+        clarify: { npc: "Is there a problem with the shirt?", ru: "С рубашкой что-то не так?", options: [
+          O("best", "Yes, it's the wrong colour. I brought a white shirt.", "Да, цвет не тот. Я принёс белую рубашку.", "Вы объясняете, как отличить вашу вещь.", "b"),
+          O("wrong", "No, blue is my favourite colour.", "Нет, синий — мой любимый цвет.", "Любимый цвет не помогает вернуть нужную рубашку.", "pause")] },
+        b: { npc: "I have two white shirts. Does yours have long or short sleeves?", ru: "Здесь две белые рубашки. У вашей длинные рукава или короткие?", options: [
+          O("best", "Long sleeves, and my name is inside.", "Длинные рукава, а внутри моё имя.", "Две приметы помогают проверить, кому принадлежит вещь.", "end"),
+          O("wrong", "Yes, I like white.", "Да, мне нравится белый цвет.", "Обе рубашки белые, поэтому цвет уже не поможет.", "pause")] },
+        end: { npc: "I can see your name. Here you are.", ru: "Вижу ваше имя. Вот, держите.", end: true },
+        pause: { npc: "I'll keep these shirts here until we can identify yours.", ru: "Я оставлю рубашки здесь, пока мы не найдём вашу.", end: true }
+      }
+    },
+    {
+      id: "d-picnic-map", topic: "city", level: "A2", title: "Объяснить дорогу к скамейке", partner: "Grandpa", scenario: "s-picnic-map",
+      setting: "Your family is on a bench under a tree behind the café. You are wearing a red hat. Grandpa calls from the café door.", settingRu: "Вы в красной шапке и сидите с семьёй на скамейке под деревом за кафе. Дедушка звонит от входа в кафе.",
+      start: "a",
+      nodes: {
+        a: { npc: "I'm outside the café. Where are you?", ru: "Я у входа в кафе. Вы где?", options: [
+          O("best", "Walk round the café. We're on the bench behind it.", "Обойди кафе. Мы на скамейке за ним.", "Behind указывает, с какой стороны здания искать.", "b"),
+          O("ok", "We're near the café.", "Мы рядом с кафе.", "Дедушка уже у кафе. Ему нужна сторона здания.", "clarify")] },
+        clarify: { npc: "Near the door or on the other side?", ru: "У входа или с другой стороны?", options: [
+          O("best", "On the other side, behind the café.", "С другой стороны, за кафе.", "Behind the café уточняет положение скамейки.", "b"),
+          O("wrong", "Inside the café, please.", "Внутри кафе, пожалуйста.", "Дедушка уйдёт от скамейки в помещение.", "pause")] },
+        b: { npc: "I see two benches. Are you by the tree or by the wall?", ru: "Вижу две скамейки. Вы у дерева или у стены?", options: [
+          O("best", "By the tree. Look for my red hat.", "У дерева. Ищи мою красную шапку.", "Ответ называет одну скамейку и заметную вещь.", "end"),
+          O("wrong", "Yes, two benches.", "Да, две скамейки.", "Ответ повторяет количество и не помогает выбрать.", "pause")] },
+        end: { npc: "I see your hat now!", ru: "Теперь вижу твою шапку!", end: true },
+        pause: { npc: "Stay there. I'll call you again when I reach the tree.", ru: "Оставайтесь там. Позвоню ещё раз, когда дойду до дерева.", end: true }
+      }
+    },
 
     /* ---------------- B1 ---------------- */
     {
@@ -327,6 +417,96 @@
         end: { npc: 'Thank you for coming! Get home safe.', ru: 'Спасибо, что пришёл! Хорошо добраться.', end: true }
       }
     },
+    {
+      id: "d-costume-loan", topic: "problems", level: "B1", title: "Сообщить об оторванной пуговице", partner: "Kit", scenario: "s-costume-loan",
+      setting: "One button came off a borrowed jacket during rehearsal. You have the button in your pocket.", settingRu: "На репетиции от взятого напрокат пиджака оторвалась пуговица. Она лежит у вас в кармане.",
+      start: "a",
+      nodes: {
+        a: { npc: "How did the jacket work out?", ru: "Ну как пиджак?", options: [
+          O("best", "It fitted well, but a button came off during rehearsal.", "Он хорошо сидел, но на репетиции оторвалась пуговица.", "Came off описывает, что деталь отделилась от вещи.", "b"),
+          O("ok", "Something happened to it.", "С ним кое-что случилось.", "Сотруднику придётся выяснить, что именно повреждено.", "clarify")] },
+        clarify: { npc: "What sort of damage are we talking about?", ru: "О каком повреждении речь?", options: [
+          O("best", "One button came off. The fabric is fine.", "Оторвалась одна пуговица. Ткань цела.", "Вы называете повреждённую деталь и состояние ткани.", "b"),
+          O("wrong", "The whole jacket is missing.", "Весь пиджак пропал.", "Вы принесли пиджак, так что это описание вводит в заблуждение.", "pause")] },
+        b: { npc: "Have you still got the button?", ru: "Пуговица сохранилась?", options: [
+          O("best", "Yes, here it is. Shall I leave it with the jacket?", "Да, вот она. Оставить её вместе с пиджаком?", "Here it is сопровождает передачу предмета, а shall I предлагает действие.", "end"),
+          O("wrong", "I can buy a different jacket.", "Я могу купить другой пиджак.", "Сначала сотруднику нужно понять, есть ли родная пуговица.", "pause")] },
+        end: { npc: "Thanks. I can sew it back on before the next show.", ru: "Спасибо. Я смогу пришить её до следующего спектакля.", end: true },
+        pause: { npc: "I'll make a note and ask our costume maker to check the jacket.", ru: "Сделаю пометку и попрошу костюмера осмотреть пиджак.", end: true }
+      }
+    },
+    {
+      id: "d-book-hold", topic: "problems", level: "B1", title: "Отменить одну из двух броней", partner: "Librarian", scenario: "s-book-hold",
+      setting: "You have reserved two books with similar titles. Keep River Walks and cancel River Birds.", settingRu: "Вы забронировали две книги с похожими названиями. Оставьте River Walks и отмените River Birds.",
+      start: "a",
+      nodes: {
+        a: { npc: "I can see two reservations. How can I help?", ru: "Вижу две брони. Чем помочь?", options: [
+          O("best", "Could you cancel River Birds but keep River Walks?", "Отмените, пожалуйста, River Birds, а River Walks оставьте.", "Глаголы cancel и keep привязаны к своим названиям.", "b"),
+          O("ok", "Could you cancel the river book?", "Отмените, пожалуйста, книгу про реку.", "Слово river есть в обоих названиях.", "clarify")] },
+        clarify: { npc: "Is it the one about walks or the one about birds that you don't need?", ru: "Вам не нужна книга о прогулках или книга о птицах?", options: [
+          O("best", "The one about birds, please.", "Та, которая о птицах.", "The one заменяет повтор слова book.", "b"),
+          O("wrong", "Either one will do.", "Подойдёт любая.", "Вы рискуете отменить нужную книгу.", "pause")] },
+        b: { npc: "So River Walks will stay on your account. Shall I email you when it arrives?", ru: "Итак, River Walks останется у вас в заявках. Написать вам, когда она поступит?", options: [
+          O("best", "Yes, please. I'll collect it when I get your message.", "Да, пожалуйста. Заберу её, когда получу сообщение.", "В придаточном будущего времени после when употребляют get.", "end"),
+          O("wrong", "No, go ahead and cancel that one too.", "Нет, отмените и её.", "Тогда вы потеряете бронь на нужную книгу.", "pause")] },
+        end: { npc: "Done. We'll email you about River Walks.", ru: "Готово. Мы напишем вам насчёт River Walks.", end: true },
+        pause: { npc: "Let's leave the reservations as they are until you're sure.", ru: "Оставим брони как есть, пока вы не определитесь.", end: true }
+      }
+    },
+    {
+      id: "d-dog-walk", topic: "plans", level: "B1", title: "Договориться о запасном ключе", partner: "Jo", scenario: "s-dog-walk",
+      setting: "You are walking a neighbour's dog tomorrow. You can collect the key tonight but not before seven.", settingRu: "Завтра вы выгуливаете соседскую собаку. Вы можете взять ключ сегодня вечером после семи.",
+      start: "a",
+      nodes: {
+        a: { npc: "Can you collect the spare key before work tomorrow?", ru: "Сможете забрать запасной ключ завтра до работы?", options: [
+          O("best", "Tomorrow morning is difficult. Could I pick it up after seven tonight?", "Завтра утром не получится. Можно зайти сегодня после семи?", "Вы предлагаете другой промежуток времени и уточняете день.", "b"),
+          O("ok", "I'll come later.", "Я зайду позже.", "Неясно, позже сегодня или завтра.", "clarify")] },
+        clarify: { npc: "Do you mean later tonight or later tomorrow?", ru: "Вы имеете в виду сегодня или завтра попозже?", options: [
+          O("best", "Tonight, any time after seven.", "Сегодня вечером, в любое время после семи.", "День и время устраняют двусмысленность.", "b"),
+          O("wrong", "Tomorrow before work suits me.", "Завтра до работы мне подходит.", "Вы снова соглашаетесь на время, когда не можете прийти.", "pause")] },
+        b: { npc: "Seven thirty is fine. The bell's broken; how will I know you're here?", ru: "Полвосьмого подходит. Звонок сломан. Как я узнаю, что вы пришли?", options: [
+          O("best", "I'll text you when I'm outside.", "Я напишу, когда подойду к двери.", "When I'm outside указывает момент будущего сообщения.", "end"),
+          O("wrong", "I'll ring the doorbell twice.", "Я дважды позвоню в дверь.", "Соседка предупредила, что звонок сломан.", "pause")] },
+        end: { npc: "Perfect. I'll bring the key downstairs when I get your text.", ru: "Отлично. Вынесу ключ вниз, когда вы напишете.", end: true },
+        pause: { npc: "Let's arrange another way to hand over the key.", ru: "Давайте по-другому договоримся о передаче ключа.", end: true }
+      }
+    },
+    {
+      id: "d-pottery-list", topic: "plans", level: "B1", title: "Выбрать занятие для новичка", partner: "Tutor", scenario: "s-pottery-list",
+      setting: "You have never used a pottery wheel. You can attend either of the two evening classes.", settingRu: "Вы ни разу не работали за гончарным кругом. По времени вам подходят оба вечерних занятия.",
+      start: "a",
+      nodes: {
+        a: { npc: "Our Wednesday group makes large vases. Thursday is for people just starting out.", ru: "По средам группа делает большие вазы. Четверг для тех, кто только начинает.", options: [
+          O("best", "Thursday sounds better. I've never used a wheel before.", "Четверг мне подойдёт больше. Я ещё ни разу не работал за кругом.", "Present Perfect с never сообщает об отсутствии опыта к этому моменту.", "b"),
+          O("awkward", "I can come in the evening.", "Я могу прийти вечером.", "Оба занятия проходят вечером. Преподавателю нужно знать ваш опыт.", "clarify")] },
+        clarify: { npc: "Have you made anything on a wheel before?", ru: "Вы уже делали что-нибудь на круге?", options: [
+          O("best", "No, this will be my first time.", "Нет, это будет мой первый раз.", "Так преподаватель поймёт, что вам нужна группа для новичков.", "b"),
+          O("wrong", "Yes, I teach the Wednesday class.", "Да, я веду группу по средам.", "Это противоречит условию о вашем опыте.", "pause")] },
+        b: { npc: "For Thursday, bring an old shirt. We provide the clay. Anything to check?", ru: "В четверг возьмите старую рубашку. Глину даём мы. Что-нибудь уточнить?", options: [
+          O("best", "So I only need to bring an old shirt, right?", "Значит, мне нужно принести только старую рубашку, верно?", "Вы проверяете, правильно ли поняли список.", "end"),
+          O("wrong", "So I'll buy the clay and leave the shirt at home.", "Тогда я куплю глину, а рубашку оставлю дома.", "Вы поменяли местами то, что дают в студии и что берут с собой.", "pause")] },
+        end: { npc: "That's right. See you on Thursday.", ru: "Всё верно. До четверга.", end: true },
+        pause: { npc: "I'll send you the class information before you book.", ru: "Я пришлю вам описание занятия до записи.", end: true }
+      }
+    },
+    {
+      id: "d-last-ferry", topic: "travel", level: "B1", title: "Попросить другой обратный рейс", partner: "Clerk", scenario: "s-last-ferry",
+      setting: "You have seats at four. You want a later ferry only if there are seats for both of you.", settingRu: "У вас два места на четыре часа. Вы хотите пересесть на более поздний паром, только если места найдутся для вас обоих.",
+      start: "a",
+      nodes: {
+        a: { npc: "A seat has come up on the later boat. Would you like to change?", ru: "На позднем пароме освободилось место. Хотите поменять бронь?", options: [
+          O("best", "Are there two seats? We're travelling together.", "Есть два места? Мы едем вместе.", "Вы проверяете условие до изменения брони.", "b"),
+          O("ok", "A later boat sounds nice.", "Более поздний паром звучит заманчиво.", "Один освободившийся билет может не подойти вашей паре.", "clarify")] },
+        clarify: { npc: "Shall I move just one of the bookings?", ru: "Перенести только одну бронь?", options: [
+          O("best", "Only if you can move both of us.", "Только если сможете перенести нас обоих.", "Only if выражает обязательное условие.", "b"),
+          O("wrong", "Yes, split us up.", "Да, разделите нас.", "Вы хотели ехать вместе.", "pause")] },
+        b: { npc: "I'm afraid there's only one seat left. What would you like to do?", ru: "Боюсь, осталось только одно место. Что делаем?", options: [
+          O("best", "We'll keep our original seats, thanks.", "Тогда оставим наши прежние места, спасибо.", "Keep сохраняет действующую бронь без изменений.", "end"),
+          O("wrong", "Cancel both tickets, please.", "Отмените оба билета, пожалуйста.", "Так вы потеряете и подтверждённые места на четыре.", "pause")] },
+        end: { npc: "All right. You're both still on the four o'clock ferry.", ru: "Хорошо. Вы оба по-прежнему на пароме в четыре часа.", end: true },
+        pause: { npc: "I'll leave the booking open while you check with your friend.", ru: "Я оставлю бронь открытой, пока вы советуетесь с другом.", end: true }
+      }
+    },
 
     /* ---------------- B2 ---------------- */
     {
@@ -433,6 +613,96 @@
         end: { npc: 'Ha! Okay, no harm done. Now tell me what I missed at work.', ru: 'Ха! Ладно, ничего страшного. А теперь рассказывай, что я пропустила на работе.', end: true }
       }
     },
+    {
+      id: "d-repair-limit", topic: "problems", level: "B2", title: "Согласовать замену детали", partner: "Technician", scenario: "s-repair-limit",
+      setting: "A cheaper part is available today. You prefer the original part, provided it arrives before Friday's concert.", settingRu: "Недорогая деталь есть сегодня. Вы предпочитаете оригинальную, если она придёт до пятничного концерта.",
+      start: "a",
+      nodes: {
+        a: { npc: "Shall I fit the cheaper part today?", ru: "Установить более дешёвую деталь сегодня?", options: [
+          O("best", "Before you do, could you check when the original would arrive?", "Сначала проверьте, пожалуйста, когда придёт оригинальная.", "Вы оставляете заказ открытым до уточнения срока.", "b"),
+          O("ok", "I'd prefer the original.", "Я предпочёл бы оригинальную.", "Предпочтение понятно, но мастер ещё не знает про срок.", "clarify")] },
+        clarify: { npc: "Are you happy to wait as long as it takes?", ru: "Вы готовы ждать сколько потребуется?", options: [
+          O("best", "Only if it's here in time for Friday's concert.", "Только если она придёт к пятничному концерту.", "Only if ограничивает согласие конкретным сроком.", "b"),
+          O("wrong", "Friday is when you can start looking for it.", "В пятницу можете начать её искать.", "Концерт состоится в пятницу. Начинать поиск в этот день поздно.", "pause")] },
+        b: { npc: "The original won't be here until Monday. The other part is ready to fit.", ru: "Оригинальная придёт только в понедельник. Вторую можно установить сейчас.", options: [
+          O("best", "In that case, go ahead with the cheaper one today.", "Тогда ставьте сегодня ту, что дешевле.", "In that case связывает решение с новой информацией о сроке.", "end"),
+          O("wrong", "Great, I'll use the original at Friday's concert.", "Отлично, на пятничном концерте сыграю с оригинальной деталью.", "Названный срок доставки этого не позволяет.", "pause")] },
+        end: { npc: "I'll fit it this afternoon and call when it's ready.", ru: "Поставлю её после обеда и позвоню, когда всё будет готово.", end: true },
+        pause: { npc: "I'll wait for clear instructions before ordering anything.", ru: "Дождусь точных указаний, прежде чем что-либо заказывать.", end: true }
+      }
+    },
+    {
+      id: "d-rota-swap", topic: "work", level: "B2", title: "Зафиксировать частичную подмену", partner: "Mara", scenario: "s-rota-swap",
+      setting: "You can cover the desk from noon to two, but the shift runs until four.", settingRu: "Вы можете подменить коллегу с двенадцати до двух, а смена длится до четырёх.",
+      start: "a",
+      nodes: {
+        a: { npc: "Can I put you down for the afternoon desk shift?", ru: "Могу записать вас на дневную смену за стойкой?", options: [
+          O("best", "I can cover noon to two. Someone else would need to take the last two hours.", "С двенадцати до двух я могу. На последние два часа нужен кто-то ещё.", "Вы точно определяете объём своего согласия.", "b"),
+          O("ok", "I should be able to help in the afternoon.", "Думаю, днём я смогу помочь.", "Фраза допускает, что вы готовы остаться до конца.", "clarify")] },
+        clarify: { npc: "Does that include closing the desk at four?", ru: "Это включает закрытие стойки в четыре?", options: [
+          O("best", "No, I have to leave at two.", "Нет, в два мне нужно уйти.", "Явная граница помогает составить график.", "b"),
+          O("wrong", "Of course, put me down until four.", "Конечно, запишите меня до четырёх.", "Вы обещаете время, которого у вас нет.", "pause")] },
+        b: { npc: "Sam can start at two. How shall I enter that on the rota?", ru: "Сэм может начать в два. Как это записать в графике?", options: [
+          O("best", "List me until two and Sam from two until four.", "Укажите меня до двух, а Сэма с двух до четырёх.", "У передачи смены есть точное время и оба ответственных.", "end"),
+          O("wrong", "Just put both names against the whole shift.", "Просто запишите обоих на всю смену.", "По такой записи нельзя определить, кто отвечает за стойку после двух.", "pause")] },
+        end: { npc: "Done. Each of you has a separate time slot.", ru: "Готово. У каждого теперь свой промежуток времени.", end: true },
+        pause: { npc: "I'll hold off on changing the rota until the hours are clear.", ru: "Подожду с изменением графика, пока не прояснятся часы.", end: true }
+      }
+    },
+    {
+      id: "d-print-proof", topic: "work", level: "B2", title: "Согласовать тираж без лишних расходов", partner: "Cal", scenario: "s-print-proof",
+      setting: "The poster layout is approved. Only the colour needs a check on paper before two hundred copies are printed.", settingRu: "Макет плаката согласован. Прежде чем печатать двести экземпляров, осталось проверить цвет на бумаге.",
+      start: "a",
+      nodes: {
+        a: { npc: "Can I take your email as approval to print the full run?", ru: "Можно считать ваше письмо разрешением печатать весь тираж?", options: [
+          O("best", "It covers the layout only. Could you print one colour proof first?", "Оно касается только макета. Сначала напечатайте, пожалуйста, один цветопробный экземпляр.", "Вы разграничиваете согласование макета и запуск тиража.", "b"),
+          O("ok", "The layout looks good to me.", "На мой взгляд, макет хороший.", "Печатнику всё ещё неясно, можно ли запускать тираж.", "clarify")] },
+        clarify: { npc: "So shall I start all two hundred?", ru: "Запускать все двести?", options: [
+          O("best", "Please hold off until we've seen a colour proof.", "Подождите, пока мы не увидим цветопробу.", "Hold off until задаёт условие начала печати.", "b"),
+          O("wrong", "Yes, we can check the colour on the last one.", "Да, проверим цвет на последнем экземпляре.", "Тогда цвет проверят только после расходов на весь тираж.", "pause")] },
+        b: { npc: "The proof can be ready at noon. What counts as approval after that?", ru: "Пробный экземпляр будет готов к полудню. Что после этого считать согласованием?", options: [
+          O("best", "Wait for my written approval before you print the rest.", "Дождитесь моего письменного согласования перед печатью остальных.", "Печатник получает однозначное условие запуска.", "end"),
+          O("wrong", "If I don't reply, assume the colour is fine.", "Если я не отвечу, считайте, что с цветом всё в порядке.", "Молчание не подтверждает, что вы успели проверить образец.", "pause")] },
+        end: { npc: "I'll print one copy and wait for your message.", ru: "Напечатаю один экземпляр и дождусь вашего сообщения.", end: true },
+        pause: { npc: "Let's pause the job until we agree how to approve it.", ru: "Приостановим заказ, пока не договоримся, как его согласовывать.", end: true }
+      }
+    },
+    {
+      id: "d-quiet-hour", topic: "plans", level: "B2", title: "Отказать в постоянном переносе", partner: "Liz", scenario: "s-quiet-hour",
+      setting: "You can move choir practice on one Thursday, but your members cannot change every week.", settingRu: "Хор может перенести одну четверговую репетицию, но постоянно менять время участники не могут.",
+      start: "a",
+      nodes: {
+        a: { npc: "Could the choir start an hour later on Thursdays?", ru: "Хор мог бы начинать по четвергам на час позже?", options: [
+          O("best", "We could manage it this Thursday. Is it just for the one session?", "В этот четверг мы могли бы. Речь только об одном занятии?", "Вы уточняете период, прежде чем что-либо обещать.", "b"),
+          O("ok", "Thursday should be fine.", "Четверг должен подойти.", "Пока непонятно, согласились ли вы на один четверг или на каждый.", "clarify")] },
+        clarify: { npc: "Can I tell my group this will be the regular arrangement?", ru: "Можно сказать группе, что теперь так будет всегда?", options: [
+          O("best", "Please tell them it's a one-off for this week.", "Скажите, пожалуйста, что это разовое изменение на этой неделе.", "A one-off означает единичный случай.", "b"),
+          O("wrong", "Yes, you can count on it every week.", "Да, можете рассчитывать на это каждую неделю.", "У участников хора нет такой возможности.", "pause")] },
+        b: { npc: "What shall we put on next week's notice?", ru: "Что напишем в объявлении на следующую неделю?", options: [
+          O("best", "Use our usual time again next week, please.", "На следующую неделю снова укажите обычное время.", "Вы уточняете, когда вернётся привычное расписание.", "end"),
+          O("wrong", "Leave the later time there indefinitely.", "Оставьте позднее время на неопределённый срок.", "Так временное изменение превратится в постоянное.", "pause")] },
+        end: { npc: "I'll put both dates and times on the notice.", ru: "Укажу обе даты и оба времени в объявлении.", end: true },
+        pause: { npc: "I'll wait before posting any new times.", ru: "Пока воздержусь от объявления нового времени.", end: true }
+      }
+    },
+    {
+      id: "d-survey-window", topic: "opinions", level: "B2", title: "Предложить проверку до смены расписания", partner: "Vic", scenario: "s-survey-window", learn: ["Just to clarify"],
+      setting: "You have evening survey results and a week before the pool timetable must be confirmed.", settingRu: "У вас есть результаты вечернего опроса и неделя до утверждения расписания бассейна.",
+      start: "a",
+      nodes: {
+        a: { npc: "Almost everyone here wants a later start. Can we announce it?", ru: "Почти все здесь хотят открываться позже. Можно объявлять?", options: [
+          O("best", "Could we ask the early swimmers before we announce a change?", "Может, до объявления спросим тех, кто плавает рано утром?", "Вы предлагаете способ проверить мнение пропущенной группы.", "b"),
+          O("ok", "I'm not sure about those figures.", "Я сомневаюсь в этих цифрах.", "Сомнение выражено, но пока непонятно, что именно проверить.", "clarify")] },
+        clarify: { npc: "Do you think someone added the numbers up wrong?", ru: "Вы думаете, кто-то неправильно сложил числа?", options: [
+          O("best", "Just to clarify, the arithmetic may be fine. We haven't heard from the morning visitors.", "Уточню. Арифметика может быть верной. Мы не слышали мнения утренних посетителей.", "Вы точно называете причину сомнений.", "b"),
+          O("wrong", "Yes, evening visitors cannot count.", "Да, вечерние посетители не умеют считать.", "Для такого вывода нет оснований. Дело в составе опрошенных.", "pause")] },
+        b: { npc: "We have a week. What's a practical next step?", ru: "У нас неделя. Что можно сделать?", options: [
+          O("best", "Use the same questions at opening time and compare the replies.", "Зададим те же вопросы при открытии и сравним ответы.", "Одинаковые вопросы помогут сравнить ответы двух групп.", "end"),
+          O("wrong", "Ask the same evening group again tomorrow.", "Спросим ту же вечернюю группу ещё раз завтра.", "Повтор среди той же группы не даёт мнения утренних посетителей.", "pause")] },
+        end: { npc: "I'll leave the forms at the front desk for the morning staff.", ru: "Я оставлю анкеты на стойке для утренней смены.", end: true },
+        pause: { npc: "Let's keep the current hours while we decide how to ask everyone.", ru: "Сохраним нынешние часы, пока решаем, как узнать мнение всех групп.", end: true }
+      }
+    },
 
     /* ---------------- C1 ---------------- */
     {
@@ -529,6 +799,96 @@
           O('ok', 'Maybe next year.', 'Может, в следующем году.', 'Нормально, но без конкретики.', 'end'),
           O('awkward', 'Yes, but it is not my problem.', 'Да, но это не моя проблема.', 'Грубо — отношения испорчены.', 'end', 'Well, thanks anyway.', 'Что ж, всё равно спасибо.')] },
         end: { npc: "That's a great idea — I'll talk to Tom. And I'll hold you to that session!", ru: 'Отличная идея — поговорю с Томом. И я запомню про занятие!', end: true }
+      }
+    },
+    {
+      id: "d-photo-credit", topic: "opinions", level: "C1", title: "Ответить семье предполагаемого автора", partner: "Relative", scenario: "s-photo-credit", learn: ["I take your point"],
+      setting: "A donor's granddaughter asks the museum to name her grandmother as the photographer. The family owns the print but has no signed negative.", settingRu: "Внучка дарительницы просит музей назвать её бабушку фотографом. У семьи есть отпечаток, но нет подписанного негатива.",
+      start: "a",
+      nodes: {
+        a: { npc: "Surely the fact that she kept it all those years ought to count for something?", ru: "Разве тот факт, что она столько лет его хранила, ничего не значит?", options: [
+          O("best", "I take your point. It establishes a family connection. What points to her having taken it?", "Понимаю вашу мысль. Это подтверждает связь с вашей семьёй. Что указывает на то, что снимок сделала она?", "Вы признаёте ценность семейного свидетельства и уточняете, какое утверждение оно подтверждает.", "b"),
+          O("awkward", "Family memories can be tricky.", "Семейная память бывает ненадёжной.", "Это звучит как недоверие к собеседнице и оставляет вопрос об авторстве без разбора.", "clarify")] },
+        clarify: { npc: "Are you suggesting I've misremembered who owned the print?", ru: "Вы хотите сказать, что я неправильно помню, чей был отпечаток?", options: [
+          O("best", "I accept that she owned it. I'm asking a separate question about who took it.", "Я принимаю, что он ей принадлежал. Уточняю другой вопрос — кто его снял.", "Вы отделяете владение отпечатком от авторства снимка.", "b"),
+          O("wrong", "Yes. Ownership and authorship amount to the same thing.", "Да. Владение и авторство означают одно и то же.", "Получить отпечаток можно и от другого фотографа.", "pause")] },
+        b: { npc: "I have a letter describing the day of the shoot. Would that help?", ru: "У меня есть письмо, где описан день съёмки. Оно пригодится?", options: [
+          O("best", "Very much. With your permission, we'd compare its wording and date with the catalogue entry.", "Да. С вашего разрешения мы сопоставим его формулировки и дату с записью в каталоге.", "Вы предлагаете проверяемое действие, сохраняя вывод открытым.", "end"),
+          O("wrong", "That settles it. We'll change the attribution before reading the letter.", "Вопрос решён. Изменим авторство ещё до того, как прочтём письмо.", "Само существование письма не устанавливает, что именно в нём подтверждено.", "pause")] },
+        end: { npc: "I'll send you a scan with the envelope so you can see the date.", ru: "Пришлю скан с конвертом, чтобы вы могли посмотреть дату.", end: true },
+        pause: { npc: "I'd rather wait until we can look at the documents together.", ru: "Я бы предпочла подождать, пока мы вместе не посмотрим документы.", end: true }
+      }
+    },
+    {
+      id: "d-panel-recusal", topic: "work", level: "C1", title: "Записать самоотвод в протоколе", partner: "Chair", scenario: "s-panel-recusal",
+      setting: "You are taking minutes. A panellist left for one application and returned for the next.", settingRu: "Вы ведёте протокол. Одна участница вышла при рассмотрении одной заявки и вернулась к следующей.",
+      start: "a",
+      nodes: {
+        a: { npc: "Could the record simply say that everyone present agreed?", ru: "Можно просто записать, что все присутствующие согласились?", options: [
+          O("best", "It could, provided we identify who was present for that particular decision.", "Можно, если уточнить, кто присутствовал именно при этом решении.", "Provided вводит условие, от которого зависит точность формулировки.", "b"),
+          O("awkward", "Unanimous sounds more decisive.", "Слово «единогласно» звучит убедительнее.", "Сила формулировки не устраняет вопрос о составе голосовавших.", "clarify")] },
+        clarify: { npc: "Would a reader assume the absent member endorsed it too?", ru: "Может ли читатель решить, что отсутствовавшая участница тоже поддержала решение?", options: [
+          O("best", "They might. Let's record the departure before the decision and the return afterwards.", "Вполне. Укажем перед решением, что она вышла, а после него — что вернулась.", "Хронология ясно показывает границы участия.", "b"),
+          O("wrong", "We can list her as supporting the decision in spirit.", "Можно записать, что в душе она поддерживала решение.", "Это приписывает человеку позицию, которой он не выражал.", "pause")] },
+        b: { npc: "Should we also explain why she left?", ru: "Стоит также объяснить, почему она вышла?", options: [
+          O("best", "Record the declared connection and the action taken, using the wording she confirmed.", "Запишите заявленную связь и принятые меры в согласованной с ней формулировке.", "Так в протокол попадут проверенные факты.", "end"),
+          O("wrong", "Speculate about which applicant she would have supported.", "Предположите, какого кандидата она бы поддержала.", "Предположение о несостоявшемся голосовании не должно подменять факт.", "pause")] },
+        end: { npc: "I'll send her that sentence to check before we circulate the minutes.", ru: "До рассылки протокола я дам ей проверить эту фразу.", end: true },
+        pause: { npc: "Let's check the attendance record before drafting that paragraph.", ru: "Проверим список присутствующих, прежде чем писать этот абзац.", end: true }
+      }
+    },
+    {
+      id: "d-missing-followup", topic: "work", level: "C1", title: "Ответить на требование убрать оговорку", partner: "Editor", scenario: "s-missing-followup",
+      setting: "An editor wants a shorter headline. Only the graduates who returned the survey reported their outcomes.", settingRu: "Редактору нужен короткий заголовок. О своих результатах сообщили только выпускники, вернувшие анкеты.",
+      start: "a",
+      nodes: {
+        a: { npc: "Can we drop “among respondents”? It's taking up half the headline.", ru: "Уберём «среди ответивших»? Это занимает половину заголовка.", options: [
+          O("best", "We could use the count instead. “Thirty graduates report using the skills” fits on one line.", "Можно указать число. «Тридцать выпускников сообщили, что применяют навыки» помещается в строку.", "Количество позволяет сократить заголовок без переноса доли на всех выпускников.", "b"),
+          O("awkward", "Readers probably know who we mean.", "Читатели, вероятно, и так поймут, кого мы имеем в виду.", "Доля без указания группы допускает неверное прочтение.", "clarify")] },
+        clarify: { npc: "Would it matter if they took it to mean the entire class?", ru: "А если они решат, что речь обо всём выпуске, разве это существенно?", options: [
+          O("best", "Yes. We have no outcomes for the people who didn't reply.", "Да. У нас нет данных о результатах тех, кто не ответил.", "Вы прямо объясняете, почему обобщение изменит смысл.", "b"),
+          O("wrong", "No. A missing reply counts as a positive outcome.", "Нет. Отсутствие ответа считается положительным результатом.", "Из отсутствия ответа нельзя вывести результат участника.", "pause")] },
+        b: { npc: "Where do we put the number who were invited?", ru: "Где указать, сколько человек пригласили?", options: [
+          O("best", "In the first sentence, alongside the number who actually answered.", "В первом предложении, рядом с числом тех, кто действительно ответил.", "Два числа дают возможность оценить охват опроса.", "end"),
+          O("wrong", "Leave it out so the success rate looks higher.", "Опустите его, чтобы показатель успеха выглядел выше.", "Так читателю будет труднее правильно понять долю ответивших.", "pause")] },
+        end: { npc: "That keeps the headline short and the figures in view.", ru: "Так заголовок останется коротким, а числа будут на виду.", end: true },
+        pause: { npc: "Let's hold the headline until we can agree on what it claims.", ru: "Отложим заголовок, пока не договоримся, что именно он утверждает.", end: true }
+      }
+    },
+    {
+      id: "d-verse-credit", topic: "work", level: "C1", title: "Согласовать подпись в аудиоверсии", partner: "Producer", scenario: "s-verse-credit",
+      setting: "A producer wants to read a translated poem on air. The print version names the poet and translator beneath the title.", settingRu: "Продюсер хочет прочитать переводное стихотворение в эфире. В печати под заголовком указаны поэт и переводчица.",
+      start: "a",
+      nodes: {
+        a: { npc: "The names are on our website. Could we go straight into the reading?", ru: "Имена есть на нашем сайте. Можно сразу перейти к чтению?", options: [
+          O("best", "Listeners may never see that page. Could the introduction name both the poet and the translator?", "Слушатели могут не увидеть страницу. Можно во вступлении назвать и поэта, и переводчицу?", "Предложение учитывает, какие сведения получит именно слушатель.", "b"),
+          O("awkward", "Perhaps the website is enough.", "Может быть, сайта достаточно.", "Так остаётся неясно, как слушатель узнает, чью версию он слышит.", "clarify")] },
+        clarify: { npc: "Do you mean listeners can work it out from the voice?", ru: "Вы имеете в виду, что слушатели сами догадаются по голосу?", options: [
+          O("best", "No. The reader's voice doesn't identify whose translation is being read.", "Нет. Голос чтеца не сообщает, чей перевод звучит.", "Вы различаете исполнителя и автора перевода.", "b"),
+          O("wrong", "Yes. A reader is always the translator.", "Да. Чтец всегда сам переводчик.", "В этом нет необходимой связи.", "pause")] },
+        b: { npc: "We have room for one short sentence. What wording would you use?", ru: "У нас есть время на одну короткую фразу. Как бы вы её сформулировали?", options: [
+          O("best", "“A poem by Lian Wu, translated by Eva Moss” would cover both roles.", "«Стихотворение Лянь У в переводе Евы Мосс» отразит обе роли.", "By и translated by ясно распределяют авторство.", "end"),
+          O("wrong", "“Thanks to everyone who helped” will do.", "Достаточно сказать «Спасибо всем, кто помог».", "Общая благодарность оставляет вклад обоих неназванным.", "pause")] },
+        end: { npc: "I'll add that line to the presenter's script.", ru: "Добавлю эту фразу в текст ведущего.", end: true },
+        pause: { npc: "Let's check the credit with the translator before the recording.", ru: "Уточним у переводчицы, как её представить, прежде чем записывать.", end: true }
+      }
+    },
+    {
+      id: "d-access-route", topic: "opinions", level: "C1", title: "Сформулировать проверяемое обещание", partner: "Manager", scenario: "s-access-route",
+      setting: "A theatre wants to describe a route that was tried at a matinee. Staff have not yet tested it after dark.", settingRu: "Театр хочет описать маршрут, которым уже воспользовались на дневном спектакле. В темноте сотрудники его пока не проверяли.",
+      start: "a",
+      nodes: {
+        a: { npc: "If it worked at two in the afternoon, why qualify the description at all?", ru: "Если всё получилось в два часа дня, зачем оговаривать условия?", options: [
+          O("best", "The route is the same, but we haven't established whether the signs can be read after dark.", "Маршрут тот же, но мы не установили, видны ли указатели в темноте.", "Вы называете конкретное условие, которое могло измениться.", "b"),
+          O("ok", "Night visits are a different matter.", "С вечерними посещениями всё иначе.", "Без уточнения это не объясняет, что именно остаётся проверить.", "clarify")] },
+        clarify: { npc: "Are you saying the side entrance is closed in the evening?", ru: "Вы хотите сказать, что по вечерам боковой вход закрыт?", options: [
+          O("best", "We don't know that. My concern is whether visitors can find it after dark.", "У нас нет таких сведений. Вопрос в том, смогут ли посетители найти его в темноте.", "Вы не выдаёте непроверенное препятствие за установленный факт.", "b"),
+          O("wrong", "Yes, assume it's closed whenever the sun sets.", "Да, считайте, что он закрыт после захода солнца.", "Для утверждения о часах работы данных нет.", "pause")] },
+        b: { npc: "What could we publish while the evening check is pending?", ru: "Что можно опубликовать, пока вечерняя проверка ещё впереди?", options: [
+          O("best", "Describe the daytime route, date the account and give a contact for evening enquiries.", "Опишите дневной маршрут, поставьте дату и дайте контакт для вопросов о вечере.", "Читатель понимает границы проверки и знает, куда обратиться.", "end"),
+          O("wrong", "Guarantee that all signs are equally visible at night.", "Гарантируйте, что ночью все указатели видны так же хорошо.", "Такое обещание требует проверки освещения на месте.", "pause")] },
+        end: { npc: "I'll arrange the evening visit and publish the daytime details now.", ru: "Организую вечерний визит, а сведения о дневном маршруте опубликую сейчас.", end: true },
+        pause: { npc: "Let's postpone the announcement until the wording has been checked.", ru: "Отложим объявление до проверки формулировки.", end: true }
       }
     }
   ];

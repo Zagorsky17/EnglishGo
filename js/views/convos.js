@@ -33,7 +33,7 @@
       h('span', { class: 'scene-body' },
         h('strong', { lang: 'en' }, c.title),
         h('span', { class: 'muted small' }, c.titleRu),
-        h('span', { class: 'muted small' }, topic.emoji + ' ' + topic.name + ' · ' + c.lines.length + ' реплик · ' + c.questions.length + ' вопросов'),
+        h('span', { class: 'muted small' }, topic.emoji + ' ' + topic.name + ' · ' + c.lines.length + ' реплик · ' + c.questions.length + ' ' + EG.util.plural(c.questions.length, 'вопрос', 'вопроса', 'вопросов')),
         h('span', { class: 'cv-grams' }, c.grammar.map(function (g) {
           return h('span', { class: 'badge cv-gram' }, EG.data.convoGrammar[g] || g);
         }))),

@@ -492,6 +492,96 @@
         Q('What is wrong with the lamp?', ['It needs a new bulb', 'The switch is broken', 'It has no cable'], 1, 'Пэт говорит: «The switch is broken».', 'Что случилось с лампой?', ['Нужна новая лампочка', 'Сломался выключатель', 'У неё нет кабеля']),
         Q('How does Pat offer to help Noor find the right part?', ['By writing down its number', 'By lending her another lamp', 'By ordering a new lamp'], 0, 'Пэт предлагает записать номер детали.', 'Как Пэт предлагает помочь с поиском детали?', ['Записать её номер', 'Одолжить другую лампу', 'Заказать новую лампу'])
       ], 's-repair-cafe'),
+    C("cv-pool-locker", "A2", "daily", "Do I Get It Back?", "Мне вернут монету?",
+      "Ada is choosing a locker at the pool.", "Ада выбирает шкафчик в бассейне.", [
+      L("Ada", "Can I put my shoes in here too?", "Сюда можно положить и обувь?"),
+      L("Sam", "Yes. Have you got a pound coin?", "Да. У тебя есть монета в один фунт?"),
+      L("Ada", "I've got two fifty-pence coins. Can I use them?", "У меня две монеты по пятьдесят пенсов. Они подойдут?"),
+      L("Sam", "It only takes one pound coin. Here, you can use mine.", "Шкафчик принимает только монету в один фунт. Вот, можешь взять мою."),
+      L("Ada", "Thanks. Where does the key go when I'm swimming?", "Спасибо. А куда девать ключ, пока я плаваю?"),
+      L("Sam", "It goes on your wrist. Look, it has a blue band.", "Надень его на запястье. Видишь синий ремешок?"),
+      L("Ada", "Oh, I see. I'll give you the coin back after our swim.", "А, понятно. Я верну тебе монету после плавания."),
+      L("Sam", "Great. My locker is next to yours.", "Хорошо. Мой шкафчик рядом с твоим.")
+    ], [
+      N("Can I use them", "can-could", "Them заменяет две уже названные монеты."),
+      N("It only takes", "present-simple", "Ада узнаёт постоянное правило работы замка."),
+      N("I'll give you", "future-simple", "С помощью will Ада обещает вернуть монету.")
+    ], [["wrist", "запястье"], ["blue band", "синий ремешок"]], [
+      Q("Why can't Ada use her own money in the locker?", ["The locker takes cards only", "The locker needs one coin of the right size", "She has less than a pound"], 1, "Две монеты вместе стоят фунт, но замок принимает только одну фунтовую монету.", "Почему Ада не может использовать свои монеты?", ["Замок принимает только карты", "Для замка нужна одна монета нужного размера", "У неё меньше фунта"]),
+      Q("Ada can wear the key while she swims.", TFE, 0, "Сэм показывает ремешок для запястья.", "Ада может плавать с ключом на руке.")
+    ], "s-pool-locker"),
+    C("cv-egg-stall", "A2", "food", "How Many Are Left?", "Сколько осталось?",
+      "Lily needs eggs for lunch.", "Лили покупает яйца к обеду.", [
+      L("Lily", "I'd like six eggs, please.", "Мне шесть яиц, пожалуйста."),
+      L("Mo", "I've only got four big ones left. Would you like those?", "У меня осталось только четыре крупных. Вам подойдут?"),
+      L("Lily", "Are there any small ones?", "А маленькие есть?"),
+      L("Mo", "Yes. Six small eggs are the same price as four big ones.", "Да. Шесть маленьких стоят столько же, сколько четыре больших."),
+      L("Lily", "Great. I'll take the six small ones. I have a box with me.", "Отлично. Возьму шесть маленьких. Коробка у меня с собой."),
+      L("Mo", "Good. Can you open it for me?", "Хорошо. Откройте её, пожалуйста."),
+      L("Lily", "Here you are. Can I pay by card?", "Вот, пожалуйста. Можно картой?"),
+      L("Mo", "Yes, just hold your card here.", "Да, приложите карту вот сюда.")
+    ], [
+      N("Are there any", "present-simple", "В вопросе о наличии нескольких предметов используется are there any."),
+      N("I'll take", "future-simple", "Лили принимает решение у прилавка."),
+      N("Can I pay", "can-could", "Так покупатель уточняет, можно ли расплатиться выбранным способом.")
+    ], [["same price", "одинаковая цена"], ["hold your card here", "приложите карту сюда"]], [
+      Q("Why does Lily choose small eggs?", ["They come with a free box", "There are no large eggs left", "She can get the six she needs"], 2, "Крупных осталось четыре, а Лили пришла за шестью яйцами.", "Почему Лили выбирает маленькие яйца?", ["К ним прилагается бесплатная коробка", "Крупных яиц совсем не осталось", "Она может купить нужные шесть штук"]),
+      Q("Lily brings her own box.", TFE, 0, "Она говорит I have a box with me, а продавец просит её открыть.", "Лили приносит свою коробку.")
+    ], "s-egg-stall"),
+    C("cv-day-ticket", "A2", "travel", "Does It Work on This Bus?", "Билет действует в этом автобусе?",
+      "Max shows the driver his ticket.", "Макс показывает водителю билет.", [
+      L("Max", "Does this ticket work on the green bus?", "Этот билет действует в зелёном автобусе?"),
+      L("Driver", "Yes, it works on all our city buses today.", "Да, сегодня он действует во всех наших городских автобусах."),
+      L("Max", "Good. I'm going to the river. Is this the right bus?", "Хорошо. Я еду к реке. Это нужный автобус?"),
+      L("Driver", "Yes. Get off after the bridge, near the flower shop.", "Да. Выйдите после моста, рядом с цветочным магазином."),
+      L("Max", "Sorry, did you say before the bridge?", "Простите, вы сказали «до моста»?"),
+      L("Driver", "After the bridge. I'll tell you when we get there.", "После моста. Я скажу вам, когда мы приедем."),
+      L("Max", "Thank you. I'll sit near the front.", "Спасибо. Я сяду ближе к водителю."),
+      L("Driver", "That's fine. There's a seat on the left.", "Хорошо. Слева есть свободное место.")
+    ], [
+      N("Does this ticket work", "present-simple", "Для вопроса с ticket нужен does, а work остаётся в начальной форме."),
+      N("did you say", "past-simple", "Макс переспрашивает о том, что только что сказал водитель."),
+      N("I'll tell you", "future-simple", "Водитель обещает предупредить пассажира.")
+    ], [["get off", "выйти из транспорта"], ["near the front", "ближе к передней части салона"]], [
+      Q("What detail does Max check twice?", ["Which side of the bridge to get off on", "The colour of the ticket", "The price of the journey"], 0, "Он повторяет before, и водитель поправляет его на after.", "Какую деталь Макс уточняет повторно?", ["До моста или после него нужно выйти", "Цвет билета", "Стоимость поездки"]),
+      Q("Max has to buy another ticket for this bus.", TFE, 1, "Водитель подтвердил, что билет сегодня действует на всех городских автобусах их компании.", "Максу придётся купить ещё один билет на этот автобус.")
+    ], "s-day-ticket"),
+    C("cv-wash-bag", "A2", "daily", "Is This Machine Free?", "Эта машина свободна?",
+      "May is doing her washing away from home.", "Мэй стирает вещи в прачечной.", [
+      L("May", "Is this machine free? The door is open.", "Эта машина свободна? Дверца открыта."),
+      L("Rosa", "Look inside. There are still some towels in it.", "Загляните внутрь. Там ещё лежат полотенца."),
+      L("May", "Oh, yes. Can I use the one by the window?", "Точно. А можно взять ту, что у окна?"),
+      L("Rosa", "Yes. I used it this morning. It works well.", "Да. Я стирала в ней утром. Она хорошо работает."),
+      L("May", "Where do I put the soap?", "Куда класть средство для стирки?"),
+      L("Rosa", "In the little drawer on the left.", "В маленький ящичек слева."),
+      L("May", "Thanks. I'm washing my shirts for work.", "Спасибо. Я стираю рубашки для работы."),
+      L("Rosa", "Then try this short wash. It takes thirty minutes.", "Тогда попробуйте эту короткую программу. Она занимает тридцать минут.")
+    ], [
+      N("Can I use", "can-could", "Мэй спрашивает разрешения воспользоваться другой машиной."),
+      N("I used it", "past-simple", "Указание this morning относится к уже законченной стирке."),
+      N("I'm washing", "present-continuous", "Мэй объясняет, чем занимается сейчас.")
+    ], [["by the window", "у окна"], ["drawer", "выдвижной ящик"]], [
+      Q("Why does May move to the machine by the window?", ["The window machine is free to use without paying", "Someone's towels are in the first machine", "The first door won't open"], 1, "Открытая дверца ещё не означает, что машину освободили.", "Почему Мэй переходит к машине у окна?", ["За стирку у окна не надо платить", "В первой машине лежат чьи-то полотенца", "Дверца первой машины не открывается"]),
+      Q("Rosa tells May to put soap in the drum with the shirts.", TFE, 1, "Роза показывает ящичек слева.", "Роза советует положить средство прямо в барабан к рубашкам.")
+    ], "s-wash-bag"),
+    C("cv-picnic-map", "A2", "city", "Which Tree?", "Какое дерево?",
+      "Eli phones Nina from a park gate.", "Илай звонит Нине от входа в парк.", [
+      L("Eli", "I'm at the gate near the shops. Can you see me?", "Я у входа рядом с магазинами. Ты меня видишь?"),
+      L("Nina", "No. We're sitting near the pond. Can you see the water?", "Нет. Мы сидим у пруда. Ты видишь воду?"),
+      L("Eli", "Not yet. There's a little path on my right.", "Пока нет. Справа от меня узкая дорожка."),
+      L("Nina", "Take that path. It goes past the playground.", "Иди по ней. Она проходит мимо детской площадки."),
+      L("Eli", "I can see two tables now. Which one is yours?", "Теперь вижу два столика. Какой ваш?"),
+      L("Nina", "Ours is under the tree. My bag is on the table.", "Наш под деревом. Моя сумка лежит на столе."),
+      L("Eli", "Is it yellow? I can see a yellow bag.", "Жёлтая? Я вижу жёлтую сумку."),
+      L("Nina", "That's mine! I'll wave to you.", "Это моя! Сейчас помашу тебе.")
+    ], [
+      N("We're sitting", "present-continuous", "Нина описывает, где они находятся в момент звонка."),
+      N("It goes past", "present-simple", "Положение дорожки описывают в Present Simple."),
+      N("I'll wave", "future-simple", "Нина решает помахать прямо во время разговора.")
+    ], [["goes past", "проходит мимо"], ["wave to you", "помашу тебе"]], [
+      Q("What helps Eli recognise the right table?", ["A sign near the shops", "A map on the playground", "Nina's yellow bag"], 2, "Илай видит жёлтую сумку, и Нина подтверждает, что это её вещь.", "Как Илай узнаёт нужный столик?", ["По табличке у магазинов", "По карте на детской площадке", "По жёлтой сумке Нины"]),
+      Q("Eli sees the pond as soon as the call starts.", TFE, 1, "На вопрос про воду он отвечает Not yet.", "Илай видит пруд уже в начале звонка.")
+    ], "s-picnic-map"),
 
     /* ================= B1 ================= */
     C('cv-b1-late', 'B1', 'people', 'Sorry I\'m Late', 'Прости, я опоздал',
@@ -803,6 +893,96 @@
         Q('Why does Ana ask Sam to repeat himself?', ["She did not hear the end of Sam's message", 'She disagrees with the plan', 'She wants to move the meeting'], 0, 'Часть реплики не было слышно из-за пропавшего звука.', 'Почему Ана просит Сэма повторить?', ['Она не услышала конец его реплики', 'Она не согласна с планом', 'Она хочет перенести встречу']),
         Q('What will Ana post in the group chat?', ['The new date of the clean-up', 'The name of the van driver', 'The confirmed meeting details'], 2, 'Ана сверила время и место и собирается написать их в чат.', 'Что Ана напишет в общем чате?', ['Новую дату уборки', 'Имя водителя', 'Подтверждённые детали встречи'])
       ], 's-call-cut-out'),
+    C("cv-costume-loan", "B1", "education", "Can We Keep It Overnight?", "Можно оставить до утра?",
+      "The club needs a coat for a second performance.", "Кружку нужно пальто для второго спектакля.", [
+      L("Maya", "We've added a Saturday show. Could we keep the coat overnight?", "У нас появился ещё один спектакль в субботу. Можно оставить пальто на ночь?"),
+      L("Kit", "Another group is picking it up at ten on Saturday.", "В субботу в десять его забирает другая группа."),
+      L("Maya", "I see. Have you got anything similar in my size?", "Понятно. Есть что-нибудь похожее моего размера?"),
+      L("Kit", "There's a brown jacket. Nobody has booked it this weekend.", "Есть коричневый пиджак. На эти выходные его никто не бронировал."),
+      L("Maya", "Would it be all right if I tried it on now?", "Можно я сейчас его примерю?"),
+      L("Kit", "Of course. The sleeves look a little long on you.", "Конечно. Кажется, рукава вам чуть длинноваты."),
+      L("Maya", "I can turn them up. I'll bring the coat back at nine and take the jacket then.", "Я могу их подвернуть. Принесу пальто в девять и тогда же заберу пиджак."),
+      L("Kit", "I'll put your name on the jacket so nobody else takes it.", "Я подпишу пиджак вашим именем, чтобы его никто не взял.")
+    ], [
+      N("We've added", "present-perfect", "Новый спектакль уже добавили, поэтому пальто требуется дольше."),
+      N("is picking it up", "present-continuous", "Форма сообщает о договорённости другой группы."),
+      N("Nobody has booked it", "present-perfect", "Бронирований до сих пор нет, поэтому пиджак свободен.")
+    ], [["overnight", "на ночь"], ["tried it on", "примерить (в вежливой просьбе с if)"], ["turn them up", "подвернуть их"]], [
+      Q("Why can't Maya keep the coat for the extra show?", ["The sleeves are too long", "The owner needs it on Friday", "Another group has arranged to collect it"], 2, "В субботу в десять у пальто следующая бронь. Длинные рукава у другого предмета одежды.", "Почему Майя не может оставить пальто для дополнительного спектакля?", ["Рукава слишком длинные", "Оно нужно владельцу в пятницу", "Другая группа уже договорилась его забрать"]),
+      Q("Maya plans to collect the jacket when she returns the coat.", TFE, 0, "Она объединяет обе операции в одну поездку в девять утра.", "Майя собирается забрать пиджак, когда вернёт пальто.")
+    ], "s-costume-loan"),
+    C("cv-book-hold", "B1", "daily", "Could You Hold It Until Friday?", "Подержите до пятницы?",
+      "Omar calls about a book held at the library.", "Омар звонит насчёт отложенной для него книги.", [
+      L("Omar", "I got your message, but I'm working late tonight. When does my hold end?", "Я получил ваше сообщение, но сегодня работаю допоздна. До какого дня действует моя бронь?"),
+      L("Beth", "It ends on Thursday. We're open until eight that day.", "До четверга. В четверг мы открыты до восьми."),
+      L("Omar", "I'm away on Thursday too. Could my sister collect the book for me?", "В четверг меня тоже не будет в городе. Может ли сестра забрать за меня книгу?"),
+      L("Beth", "She can if she brings the collection email and her own library card.", "Сможет, если принесёт письмо о выдаче и свой читательский билет."),
+      L("Omar", "Does she need my card as well?", "Мой билет ей тоже понадобится?"),
+      L("Beth", "No. The email has your booking number on it.", "Нет. В письме есть номер вашей брони."),
+      L("Omar", "Great, I'll forward it to her and ask her to go tomorrow.", "Отлично, я перешлю ей письмо и попрошу сходить завтра."),
+      L("Beth", "That'll work. Tell her to come straight to the desk.", "Хорошо. Пусть подходит сразу к стойке.")
+    ], [
+      N("I'm working late tonight", "present-continuous", "Омар объясняет свои планы на сегодняшний вечер."),
+      N("if she brings", "conditional", "После if действие, от которого зависит выдача, выражено в Present Simple."),
+      N("I'll forward it", "future-simple", "Омар решает переслать письмо, услышав условия.")
+    ], [["my hold", "моя бронь"], ["collection email", "письмо о выдаче заказа"]], [
+      Q("What should Omar's sister take?", ["The email and her own library card", "Both library cards", "Only Omar's library card"], 0, "Свой билет она предъявит как читатель, а номер брони найдёт в письме.", "Что следует взять сестре Омара?", ["Письмо и свой читательский билет", "Оба читательских билета", "Только читательский билет Омара"]),
+      Q("Beth agrees to keep the book until Friday.", TFE, 1, "Срок остаётся прежним. Книгу вовремя заберёт сестра.", "Бет соглашается хранить книгу до пятницы.")
+    ], "s-book-hold"),
+    C("cv-dog-walk", "B1", "people", "The Lead by the Door", "Поводок у двери",
+      "Lena checks a few details before walking Pip.", "Лена уточняет несколько деталей перед прогулкой с Пипом.", [
+      L("Lena", "You left two leads by the door. Which one should I take?", "Вы оставили у двери два поводка. Какой взять?"),
+      L("Jo", "Use the short blue one today. The long one got wet this morning.", "Сегодня возьмите короткий синий. Длинный утром намок."),
+      L("Lena", "All right. How long does Pip usually like to walk?", "Хорошо. Как долго Пип обычно любит гулять?"),
+      L("Jo", "About half an hour, unless he looks tired. Then come back early.", "Около получаса, если он не устанет. Если устанет, возвращайтесь пораньше."),
+      L("Lena", "If we get back early, shall I give him his dinner?", "Если мы вернёмся рано, мне его покормить?"),
+      L("Jo", "Just leave him some water. He's already eaten.", "Только оставьте ему воды. Он уже поел."),
+      L("Lena", "Got it. I'll text you when we're home.", "Понятно. Напишу, когда вернёмся."),
+      L("Jo", "Thanks. I won't be able to answer until my class finishes.", "Спасибо. Я смогу ответить только после занятия.")
+    ], [
+      N("got wet", "past-simple", "Поводок намок в конкретное время утром."),
+      N("If we get back", "conditional", "В условии о возможном возвращении используется get."),
+      N("He's already eaten", "present-perfect", "Пип уже поел, поэтому ещё один ужин ему не нужен.")
+    ], [["leads", "поводки"], ["come back early", "вернуться раньше"]], [
+      Q("What should Lena do if Pip gets tired?", ["Wait until Jo texts her", "End the walk early", "Use the longer lead"], 1, "Обычные полчаса можно сократить, если пёс устал.", "Что должна сделать Лена, если Пип устанет?", ["Дождаться сообщения от Джо", "Закончить прогулку раньше", "Взять длинный поводок"]),
+      Q("Pip needs water after the walk, but he has already had dinner.", TFE, 0, "Джо просит оставить воду и поясняет, что Пип поел.", "После прогулки Пипу понадобится вода, а ужин он уже съел.")
+    ], "s-dog-walk"),
+    C("cv-pottery-list", "B1", "education", "The Missed Lesson", "Пропущенное занятие",
+      "Nora joins a pottery group after the course has started.", "Нора присоединяется к гончарной группе после начала курса.", [
+      L("Nora", "I missed the first class. Will I need to make the same cup as everyone else?", "Я пропустила первое занятие. Мне нужно сделать такую же чашку, как у остальных?"),
+      L("Ali", "They made a cup to practise joining two pieces of clay.", "Они делали чашку, чтобы научиться соединять два куска глины."),
+      L("Nora", "Could I make a small dish instead? I don't drink much tea.", "А можно вместо этого сделать небольшую тарелку? Я редко пью чай."),
+      L("Ali", "A dish is fine if you add a little foot underneath.", "Можно, если приделаете снизу небольшую ножку."),
+      L("Nora", "So the important part is making the two pieces stay together?", "Значит, главное, чтобы две детали крепко держались?"),
+      L("Ali", "Exactly. Watch how I scratch both sides before I press them together.", "Именно. Посмотрите, как я делаю насечки с обеих сторон, прежде чем их соединить."),
+      L("Nora", "I think I see. Can I try it with some spare clay first?", "Кажется, поняла. Можно сначала попробовать на остатках глины?"),
+      L("Ali", "Help yourself. There's a box of small pieces on the shelf.", "Берите. На полке есть коробка с небольшими кусочками.")
+    ], [
+      N("I missed", "past-simple", "Нора говорит о конкретном пропущенном занятии."),
+      N("if you add", "conditional", "Разрешение зависит от того, добавит ли Нора ножку."),
+      N("Can I try it", "can-could", "Нора просит разрешения попробовать приём.")
+    ], [["underneath", "снизу"], ["spare clay", "оставшаяся глина"]], [
+      Q("Why will a dish with a foot meet the aim of the lesson?", ["It uses exactly as much clay as a cup", "The class is making dishes next week", "Nora will still practise joining pieces"], 2, "Цель занятия связана со способом соединения, поэтому форму можно изменить.", "Почему тарелка с ножкой подходит для занятия?", ["На неё уходит столько же глины, сколько на чашку", "На следующей неделе группа будет делать тарелки", "Нора всё равно потренируется соединять детали"]),
+      Q("Ali asks Nora to use fresh clay for her first try.", TFE, 1, "Преподаватель показывает коробку с оставшимися кусочками.", "Али просит Нору взять для первой попытки новую глину.")
+    ], "s-pottery-list"),
+    C("cv-last-ferry", "B1", "travel", "Is the Return Included?", "Обратный рейс входит в билет?",
+      "Jo checks her ticket before boarding the ferry.", "Джо проверяет билет перед посадкой на паром.", [
+      L("Jo", "My ticket says “return”. Does that mean I have a seat on the last boat?", "На билете написано «туда и обратно». Значит, на последнем пароме у меня есть место?"),
+      L("Lee", "It pays for both trips, but you haven't chosen a return time yet.", "Обе поездки оплачены, но время обратного рейса вы пока не выбрали."),
+      L("Jo", "Can I book a place now, before I go across?", "Можно забронировать место сейчас, до отплытия?"),
+      L("Lee", "Yes. There are seats at four, but the five-thirty boat is full.", "Да. На четыре места есть, а на половину шестого всё занято."),
+      L("Jo", "What happens if someone cancels the later trip?", "А если кто-то отменит бронь на поздний рейс?"),
+      L("Lee", "We can put you on a list. For now, I'd keep the four o'clock seat.", "Можем добавить вас в лист ожидания. Пока я бы сохранил место на четыре."),
+      L("Jo", "Let's do that. I'd rather get back early than miss the last boat.", "Давайте так. Лучше я вернусь пораньше, чем пропущу последний паром."),
+      L("Lee", "Here's your booking. Check with us after lunch about the waiting list.", "Вот ваша бронь. После обеда уточните у нас, как дела с листом ожидания.")
+    ], [
+      N("you haven't chosen", "present-perfect", "Выбор времени до сих пор не сделан."),
+      N("if someone cancels", "conditional", "Речь о возможной отмене в будущем. После if употребляется cancels."),
+      N("I'd rather get back", "unreal-past", "После would rather при одном действующем лице следует глагол без to. Джо выражает предпочтение.")
+    ], [["go across", "переправиться на другой берег"], ["waiting list", "список ожидания"]], [
+      Q("What does Jo's ticket already cover?", ["The price of both journeys", "A reserved seat on the last boat", "Any change to the waiting list"], 0, "Билет оплачивает две поездки, но для места на конкретное время нужна бронь.", "Что уже включено в билет Джо?", ["Стоимость обеих поездок", "Забронированное место на последнем пароме", "Любое изменение списка ожидания"]),
+      Q("Jo leaves the desk with a confirmed seat at four.", TFE, 0, "Она принимает предложение сохранить место на четыре и позже спросить о более позднем рейсе.", "После разговора у Джо есть подтверждённое место на четыре.")
+    ], "s-last-ferry"),
 
     /* ================= B2 ================= */
     C('cv-b2-breakin', 'B2', 'society', 'The Break-In', 'Взлом',
@@ -1122,6 +1302,96 @@
         Q('What is Robin’s first concern?', ['The films will be too long', "Customers won't know the show is captioned", 'There will be no staff on Saturday'], 1, 'Робин опасается, что зрители увидят субтитры только на сеансе.', 'Что сначала беспокоит Робин?', ['Фильмы будут слишком длинными', 'Зрители не будут знать о субтитрах', 'В субботу не будет персонала']),
         Q('What will the two colleagues review before changing the schedule?', ['Tuesday ticket sales only', 'The wording of two emails', 'Ticket sales and audience comments'], 2, 'Они договорились оценить продажи и отзывы.', 'Что коллеги оценят, прежде чем менять расписание?', ['Только продажи во вторник', 'Формулировки двух писем', 'Продажи билетов и отзывы зрителей'])
       ], 's-caption-trial'),
+    C("cv-repair-limit", "B2", "money", "What Does the Estimate Cover?", "Что входит в предварительную цену?",
+      "Eve discusses a repair before leaving her amplifier.", "Ив уточняет условия ремонта, прежде чем оставить усилитель.", [
+      L("Eve", "Your note says forty pounds. Is that a fixed price or an estimate?", "У вас записано сорок фунтов. Это окончательная цена или предварительная?"),
+      L("Dan", "An estimate. Until I've opened the case, I can't tell whether the switch is the only problem.", "Предварительная. Пока я не открою корпус, не узнаю, только ли в переключателе дело."),
+      L("Eve", "Suppose you find something else. Would you go ahead without calling me?", "Допустим, обнаружится ещё что-то. Вы продолжите ремонт, не позвонив мне?"),
+      L("Dan", "Only if you've put a higher limit on the form. That's up to you.", "Только если вы укажете в бланке более высокий предел. Вы сами решаете."),
+      L("Eve", "Then put forty down as my limit, please. What would I owe if I decided against the repair?", "Тогда запишите сорок как мой предел. Сколько я буду должна, если откажусь от ремонта?"),
+      L("Dan", "Just the inspection fee. It's included in the price if you go ahead.", "Только плату за диагностику. Если согласитесь на ремонт, она войдёт в общую цену."),
+      L("Eve", "In that case, could you put the inspection fee on the form as well?", "В таком случае укажите, пожалуйста, в бланке и стоимость диагностики."),
+      L("Dan", "Of course. It's ten pounds. Here's your copy.", "Конечно. Десять фунтов. Вот ваш экземпляр.")
+    ], [
+      N("I've opened", "present-perfect", "После until эта форма подчёркивает, что осмотр должен сначала закончиться."),
+      N("if I decided", "conditional", "Ив рассматривает гипотетический отказ от ремонта."),
+      N("It's included", "passive", "Пассивная форма сообщает, что плата входит в общую цену.")
+    ], [["fixed price", "фиксированная цена"], ["inspection fee", "плата за диагностику"]], [
+      Q("Which decision requires another call?", ["Spending more than forty pounds", "Opening the case", "Writing down the inspection fee"], 0, "Ив устанавливает предел в сорок фунтов.", "Для какого решения потребуется новый звонок?", ["Расходы свыше сорока фунтов", "Открытие корпуса", "Запись платы за диагностику"]),
+      Q("If Eve approves the repair, the inspection fee is added on top of its price.", TFE, 1, "Dan says it is included. Плата уже учтена.", "Если Ив одобрит ремонт, диагностику прибавят к его цене сверху.")
+    ], "s-repair-limit"),
+    C("cv-rota-swap", "B2", "work", "Who Has Confirmed the Swap?", "Кто подтвердил обмен сменами?",
+      "Two colleagues have agreed to swap shifts but need to confirm the arrangement.", "Двое коллег договорились обменяться сменами и уточняют, как закрепить договорённость.", [
+      L("Bea", "I thought our swap was settled, but my name's still down for Saturday.", "Я думала, что мы уже договорились об обмене, но в субботу в графике всё ещё стою я."),
+      L("Luis", "I've agreed to cover it. Has anyone told the manager about Monday, though?", "Я согласился подменить тебя. Но кто-нибудь сообщил управляющей о понедельнике?"),
+      L("Bea", "I told her you could do Saturday. I didn't mention what I was taking in return.", "Я сказала, что ты можешь выйти в субботу. А про то, когда я выйду за тебя, не упомянула."),
+      L("Luis", "That might explain why she hasn't changed the rota.", "Возможно, поэтому она и не поменяла график."),
+      L("Bea", "Would it help if I sent her both shifts in one message?", "Будет удобнее, если я укажу обе смены в одном сообщении?"),
+      L("Luis", "Yes. Copy me in so I can confirm the dates.", "Да. Добавь меня в копию, чтобы я подтвердил даты."),
+      L("Bea", "Done. Until she replies, let's treat it as a request.", "Отправила. Пока она не ответит, будем считать это заявкой."),
+      L("Luis", "Agreed. I'll check the rota again after lunch.", "Договорились. После обеда ещё раз проверю график.")
+    ], [
+      N("I've agreed", "present-perfect", "Луис уже дал согласие, оно по-прежнему в силе."),
+      N("I didn't mention", "past-simple", "Беа уточняет, что именно пропустила в прошлом разговоре."),
+      N("if I sent", "conditional", "Форма sent смягчает предложение в конструкции Would it help if…?")
+    ], [["down for Saturday", "в графике на субботу"], ["copy me in", "поставь меня в копию"]], [
+      Q("What was missing from Bea's first message to the manager?", ["The manager's reply", "The shift Bea would take in return", "The name of the person covering Saturday"], 1, "Про субботу управляющей сообщили, а про вторую часть обмена забыли.", "Чего не хватало в первом сообщении Беа управляющей?", ["Ответа управляющей", "Смены, на которую взамен выйдет Беа", "Имени того, кто выйдет в субботу"]),
+      Q("The colleagues consider the change final as soon as Bea sends the email.", TFE, 1, "До ответа управляющей это только заявка.", "Коллеги считают изменение окончательным сразу после отправки письма.")
+    ], "s-rota-swap"),
+    C("cv-print-proof", "B2", "work", "The Map Looks Fine on My Screen", "На экране карта выглядит хорошо",
+      "An organiser and a printer compare two versions of a poster.", "Организатор и печатник сравнивают две версии плаката.", [
+      L("Ivy", "The route was easy to see on my laptop, but it disappears near the bridge on this copy.", "На ноутбуке маршрут был хорошо виден, а на этом экземпляре он теряется у моста."),
+      L("Cal", "The paper absorbs more ink than the glossy stock we normally use.", "Эта бумага впитывает больше краски, чем наша обычная глянцевая."),
+      L("Ivy", "Could we keep the paper and change the line instead?", "А можно оставить бумагу и изменить саму линию?"),
+      L("Cal", "We could use a dotted line. It would still stand out if the poster were copied in black and white.", "Можно сделать линию пунктирной. Тогда она будет заметна и на чёрно-белой копии."),
+      L("Ivy", "That matters. Some of the smaller clubs only have black-and-white printers.", "Это важно. В небольших клубах бывают только чёрно-белые принтеры."),
+      L("Cal", "Shall I run off a single sheet before we commit to the whole batch?", "Мне отпечатать один лист, прежде чем мы утвердим весь тираж?"),
+      L("Ivy", "Please do. I'll ask someone who hasn't seen the map to try it.", "Да, пожалуйста. Попрошу проверить человека, который ещё не видел карту."),
+      L("Cal", "I'll leave the sample at reception for you this afternoon.", "Оставлю вам образец на стойке администратора сегодня после обеда.")
+    ], [
+      N("we normally use", "present-simple", "Normally указывает на обычный выбор бумаги."),
+      N("if the poster were copied", "conditional", "Условие описывает возможное последующее копирование плаката."),
+      N("hasn't seen", "present-perfect", "Для проверки нужен человек, который до сих пор не видел карты.")
+    ], [["dotted line", "пунктирная линия"], ["whole batch", "весь тираж"]], [
+      Q("Why does Cal propose changing the pattern of the line?", ["It will use the rest of the glossy paper", "It removes the need for a sample", "It can be recognised without colour"], 2, "Пунктир останется отличимым на чёрно-белой копии.", "Зачем Кэл предлагает изменить рисунок линии?", ["Будут израсходованы остатки глянцевой бумаги", "Образец больше не понадобится", "Её можно будет распознать без цвета"]),
+      Q("Ivy wants an unfamiliar reader to test the sample.", TFE, 0, "Так маршрут придётся искать по самому листу.", "Айви хочет дать образец тому, кто раньше не видел карту.")
+    ], "s-print-proof"),
+    C("cv-quiet-hour", "B2", "people", "Twenty Minutes of Quiet", "Двадцать минут тишины",
+      "Two teachers share rehearsal space in the same building.", "Двое преподавателей ведут репетиции в одном здании.", [
+      L("Rob", "The microphones are picking up the bass from downstairs, even with the windows shut.", "Микрофоны улавливают басы снизу даже при закрытых окнах."),
+      L("Liz", "I can turn the music down, but the dancers still need to hear the beat.", "Я могу убавить громкость, но танцорам нужно слышать ритм."),
+      L("Rob", "Would it make a difference if we recorded before your main routine?", "Поможет ли, если мы запишемся до вашего основного номера?"),
+      L("Liz", "It might. We usually finish with stretches, but there's no reason we couldn't start with them.", "Возможно. Обычно мы заканчиваем растяжкой, но можно и начать с неё."),
+      L("Rob", "If that gives us twenty minutes, we can do the song in two takes.", "Если у нас будут двадцать минут, мы успеем записать песню за два дубля."),
+      L("Liz", "What if the second take runs over?", "А если второй дубль затянется?"),
+      L("Rob", "We'll keep what we've got and try again another day.", "Оставим то, что записали, и попробуем ещё раз в другой день."),
+      L("Liz", "That's fair. I'll tell the dancers when they arrive.", "Справедливо. Объясню танцорам, когда они придут.")
+    ], [
+      N("are picking up", "present-continuous", "Проблема слышна на записи прямо сейчас."),
+      N("if we recorded", "conditional", "Прошедшая форма помогает Робу мягко предложить вариант."),
+      N("what we've got", "present-perfect", "Музыканты сохранят тот результат, который накопится к концу отведённого времени.")
+    ], [["two takes", "два дубля"], ["runs over", "выходит за пределы отведённого времени"]], [
+      Q("What does Rob promise if the recording takes too long?", ["To stop and continue another day", "To cancel the dance class", "To record the dancers instead"], 0, "Хор уложится в выделенное время или вернётся к записи в другой день.", "Что обещает Роб, если запись затянется?", ["Остановиться и продолжить в другой день", "Отменить занятие танцами", "Записать вместо песни танцоров"]),
+      Q("Liz usually starts her class with stretches.", TFE, 1, "Она предлагает поставить в начало то, чем обычно заканчивает.", "Обычно Лиз начинает занятие с растяжки.")
+    ], "s-quiet-hour"),
+    C("cv-survey-window", "B2", "society", "Is Eighty Per Cent Enough?", "Достаточно ли восьмидесяти процентов?",
+      "A pool manager and an instructor discuss a survey at closing time.", "Управляющая бассейном и инструктор обсуждают опрос в конце рабочего дня.", [
+      L("Mel", "Eighty per cent want a later closing time. Can we put the new hours on the website?", "Восемьдесят процентов хотят более позднего закрытия. Можно публиковать новые часы на сайте?"),
+      L("Vic", "Before we do that, who was actually asked?", "Прежде чем публиковать, кого именно опросили?"),
+      L("Mel", "Everyone who came through the door after six was offered a form.", "Анкету предложили всем, кто вошёл после шести."),
+      L("Vic", "Then we can say evening visitors would welcome the change. What about the early swimmers?", "Тогда можно сказать, что вечерние посетители поддерживают изменение. А что скажут утренние?"),
+      L("Mel", "If we repeat it tomorrow morning, how do we handle people who've already answered?", "Если повторим опрос завтра утром, что делать с теми, кто уже ответил?"),
+      L("Vic", "Ask them at the top of the form and count only first responses.", "Спросим об этом в начале анкеты и учтём только первые ответы."),
+      L("Mel", "That sounds manageable. I'll wait for both sets of replies before changing the hours.", "Это выполнимо. Прежде чем менять часы, дождусь ответов обеих групп."),
+      L("Vic", "I'll take the first batch of forms to reception before the pool opens.", "Я отнесу первую стопку анкет на стойку администратора до открытия.")
+    ], [
+      N("was offered", "passive", "Пассивная форма переносит внимание на людей, которым предложили анкету."),
+      N("If we repeat it", "conditional", "Условие касается реального возможного действия завтра."),
+      N("who've already answered", "present-perfect", "Предыдущий ответ имеет значение для нового подсчёта.")
+    ], [["closing time", "время закрытия"], ["first responses", "первые ответы"]], [
+      Q("What problem does Vic's question at the top of the form address?", ["Finding out the visitor's age", "Counting one visitor twice", "Making the pool open on time"], 1, "Вопрос позволяет отделить первый ответ от повторного.", "Какую проблему решает вопрос Вика в начале анкеты?", ["Выяснение возраста посетителя", "Двойной учёт одного посетителя", "Своевременное открытие бассейна"]),
+      Q("Mel decides to publish the revised hours immediately.", TFE, 1, "Она дождётся результатов обоих опросов.", "Мел решает немедленно опубликовать новое расписание.")
+    ], "s-survey-window"),
 
     /* ================= C1 ================= */
     C('cv-c1-investor', 'C1', 'money', 'The Investor Meeting', 'Встреча с инвестором',
@@ -1421,7 +1691,97 @@
       ], [['a different story', 'другое дело'], ['final cut', 'окончательный монтаж'], ['hold off', 'повременить, отложить']], [
         Q("Why isn't Ruth ready to approve the first clip?", ['It could misrepresent what she meant', 'She opposes the radio broadcast', 'She wants to be paid first'], 0, 'Без контекста фрагмент может прозвучать как обвинение.', 'Почему Рут пока не согласна на первый отрывок?', ['Он может исказить её смысл', 'Она против радиоэфира', 'Она хочет сначала получить оплату']),
         Q('What does Mina agree to do before publishing anything online?', ['Record the entire interview again', 'Remove the complete programme', 'Wait for Ruth to review the edit and the caption'], 2, 'Мина согласилась отложить публикацию до проверки отрывка и подписи.', 'Что Мина соглашается сделать до публикации в интернете?', ['Перезаписать всё интервью', 'Убрать передачу целиком', 'Дождаться, пока Рут проверит монтаж и подпись'])
-      ], 's-voice-archive')
+      ], 's-voice-archive'),
+    C("cv-photo-credit", "C1", "history", "Whose Name Goes on the Label?", "Чьё имя поставить на этикетке?",
+      "An editor and a curator are checking the wording of a photograph label.", "Редактор и куратор проверяют подпись к музейной фотографии.", [
+      L("Ada", "You've crossed out “photographed by Bell”. Is there evidence that somebody else took it?", "Вы зачеркнули «фотограф — Белл». Есть свидетельства, что снимал кто-то другой?"),
+      L("Finn", "Not that I know of. The entry tells us how the print reached us, not who was behind the camera.", "Мне таких не попадалось. Из записи ясно, как к нам попал отпечаток, но автор снимка из неё неизвестен."),
+      L("Ada", "Would “probably by Bell” acknowledge the uncertainty without discarding the name?", "Может быть, «вероятно, Белл» отразит сомнение и позволит сохранить имя?"),
+      L("Finn", "It would if there were some basis for preferring Bell. At present, even that preference is an inference too far.", "Это подошло бы, будь у нас основания выделить Белл среди возможных авторов. Сейчас даже такое предпочтение выходит за пределы имеющихся данных."),
+      L("Ada", "So what we can stand behind is that Bell gave the print to the museum?", "То есть мы можем подтвердить, что Белл передала отпечаток музею?"),
+      L("Finn", "Precisely. “Gift of Iris Bell. Photographer unknown” keeps both pieces of information visible.", "Именно. «Дар Айрис Белл. Фотограф неизвестен» сохраняет оба сведения."),
+      L("Ada", "I'll put that on the wall label. Shall I log the earlier wording as well?", "Так и напишу на этикетке. Сохранить в каталоге также прежний текст?"),
+      L("Finn", "Please do, along with the reason for the correction. Otherwise it might resurface as independent evidence.", "Да, вместе с причиной исправления. Иначе он может вновь всплыть как якобы независимое свидетельство.")
+    ], [
+      N("You've crossed out", "present-perfect", "Редактор видит результат уже внесённой правки."),
+      N("if there were", "conditional", "Форма were вводит гипотетическое условие, для которого пока нет оснований."),
+      N("I'll put that", "future-simple", "Редактор берёт на себя конкретную правку.")
+    ], [["stand behind", "подтвердить и обосновать"], ["resurface", "появиться вновь"]], [
+      Q("Why does “probably by Bell” still go too far?", ["It contradicts proof that Bell could not use a camera", "It ranks Bell above other candidates without a basis", "It fails to tell visitors there is a photographer"], 1, "Данных для предпочтения конкретного автора у куратора нет.", "Почему даже «вероятно, Белл» было бы слишком сильным утверждением?", ["Это противоречит доказанной неспособности Белл пользоваться камерой", "Это без оснований выделяет Белл среди других возможных авторов", "Это не сообщает посетителям о существовании фотографа"]),
+      Q("Finn distinguishes a lack of support for Bell's authorship from proof against it.", TFE, 0, "На вопрос о свидетельствах в пользу другого автора он отвечает, что таких не видел.", "Финн различает отсутствие подтверждения авторства Белл и опровержение её авторства.")
+    ], "s-photo-credit"),
+    C("cv-panel-recusal", "C1", "society", "Stepping Out of the Discussion", "Выйти на время обсуждения",
+      "A panel chair asks a member how to handle a former student's application.", "Председатель совета обсуждает с участницей, как поступить с заявкой её бывшего ученика.", [
+      L("Tess", "I disclosed the connection in my email. Would abstaining from the vote be sufficient?", "Я сообщила об этой связи в письме. Достаточно ли будет воздержаться от голосования?"),
+      L("Ari", "That takes care of the ballot. The discussion beforehand is where I'd value your judgement on the boundary.", "С голосованием тогда всё ясно. Мне хотелось бы обсудить границы вашего участия в предшествующей дискуссии."),
+      L("Tess", "Suppose I confined myself to correcting factual errors. Would that get in anyone's way?", "Допустим, я ограничусь исправлением фактических ошибок. Это кому-нибудь помешает?"),
+      L("Ari", "The other applicants wouldn't have someone on hand to correct errors about them. Could we gather those corrections ahead of time?", "У других кандидатов рядом не будет человека, который исправил бы ошибки о них. Можно ли собрать уточнения заранее?"),
+      L("Tess", "I could supply a dated list of the performances I actually attended.", "Я могу прислать список с датами тех выступлений, на которых сама присутствовала."),
+      L("Ari", "That would help, provided the same opportunity is offered to every applicant.", "Это поможет, при условии что такую же возможность получит каждый кандидат."),
+      L("Tess", "Then I'll send the list and step outside when that application comes up.", "Тогда я пришлю список и выйду, когда дойдёт очередь до этой заявки."),
+      L("Ari", "Thank you. The minutes will record when you left and when you rejoined us.", "Спасибо. В протоколе мы укажем, когда вы вышли и когда вернулись.")
+    ], [
+      N("I disclosed", "past-simple", "Тесс ссылается на конкретное отправленное письмо."),
+      N("Suppose I confined myself", "conditional", "После suppose прошедшая форма предлагает рассмотреть гипотетическую границу участия."),
+      N("is offered", "passive", "Условие касается равного доступа всех кандидатов к уточнениям.")
+    ], [["confined myself to", "ограничилась бы"], ["ahead of time", "заранее"], ["minutes", "протокол заседания"]], [
+      Q("What worries Ari about Tess correcting facts during the discussion?", ["Tess did not declare the connection", "The minutes would be too long", "Other applicants would lack the same opportunity"], 2, "Даже достоверные исправления могут поставить одного кандидата в привилегированное положение.", "Что беспокоит Ари в предложении исправлять факты во время дискуссии?", ["Тесс скрыла связь с кандидатом", "Протокол окажется слишком длинным", "У остальных кандидатов не будет такой же возможности"]),
+      Q("Ari accepts dated information on condition that other applicants get the same chance.", TFE, 0, "Именно это условие вводит provided.", "Ари принимает сведения с датами при условии, что другие кандидаты получат такую же возможность.")
+    ], "s-panel-recusal"),
+    C("cv-missing-followup", "C1", "science", "What Can the Headline Say?", "Что можно вынести в заголовок?",
+      "A researcher and an editor revise a headline about a training course.", "Исследовательница и редактор правят заголовок о результатах курса.", [
+      L("Rae", "“Most graduates use their training at work” reads well. Does it survive a closer look?", "«Большинство выпускников применяют навыки на работе» хорошо звучит. А при внимательной проверке выдержит?"),
+      L("Jon", "Only if we know something about the graduates who didn't reply. We heard from fewer than half.", "Только если нам что-то известно о тех, кто не ответил. Мы получили ответы меньше чем от половины."),
+      L("Rae", "Could we say “at least thirty graduates” without implying anything about the others?", "Можно ли написать «не менее тридцати выпускников», не подразумевая ничего об остальных?"),
+      L("Jon", "Yes, as long as we say they reported using the skills. We didn't observe them at work.", "Да, если укажем, что это с их слов. Мы не наблюдали за ними на рабочем месте."),
+      L("Rae", "Had we visited some of them, would that have settled the question?", "Если бы мы посетили некоторых из них, это сняло бы вопрос?"),
+      L("Jon", "It might have strengthened the evidence for those individuals. It wouldn't tell us what happened to the rest.", "Это могло бы подкрепить данные об этих людях. Об остальных мы бы ничего не узнали."),
+      L("Rae", "Then let's use the count in the headline and explain the missing replies in the first paragraph.", "Тогда вынесем в заголовок число, а в первом абзаце объясним, от скольких человек нет ответа."),
+      L("Jon", "That gives readers a finding they can use and the information they need to interpret it.", "Так читатели получат и результат, и сведения, нужные для его интерпретации.")
+    ], [
+      N("who didn't reply", "past-simple", "Опрос завершился, поэтому речь идёт о конкретном случае отсутствия ответа."),
+      N("Had we visited", "inversion", "Had + подлежащее заменяет if we had в условии о несостоявшемся прошлом."),
+      N("might have strengthened", "modal-perfect", "Might have с причастием передаёт возможный результат несостоявшейся проверки.")
+    ], [["survive a closer look", "выдержать более тщательную проверку"], ["as long as", "при условии что"]], [
+      Q("Why does Rae insist on the word “reported”?", ["It distinguishes people's accounts from direct observation", "It shows that the graduates were mistaken", "It says the employer answered for the graduate"], 0, "Исследователи знают, что люди сообщили, и не наблюдали их работу.", "Почему Рэй настаивает на слове reported?", ["Оно отделяет слова участников от непосредственного наблюдения", "Оно указывает на ошибку выпускников", "Оно означает, что отвечал работодатель"]),
+      Q("Visiting a few respondents would reveal what happened to the non-respondents.", TFE, 1, "Наблюдение укрепило бы сведения только о посещённых участниках.", "Посещение нескольких ответивших показало бы, что произошло с неответившими.")
+    ], "s-missing-followup"),
+    C("cv-verse-credit", "C1", "education", "Where the Credit Travels", "Где сохранится имя переводчицы",
+      "A translator discusses a credit with a magazine editor.", "Переводчица обсуждает с редактором журнала, где указать её имя.", [
+      L("Pia", "Thank you for adding my name to the contents page. Could we revisit where it appears?", "Спасибо, что добавили моё имя в оглавление. Можно ещё обсудить его расположение?"),
+      L("Ed", "Certainly. I had assumed readers would always see the contents before the poem.", "Конечно. Я исходил из того, что читатели всегда видят оглавление перед стихотворением."),
+      L("Pia", "In print they might. Online, someone may arrive at the poem through a direct link.", "В печатной версии возможно. А в интернете человек может сразу попасть на стихотворение по ссылке."),
+      L("Ed", "Would a note explaining the final rhyme make your contribution clearer?", "Может, примечание о финальной рифме яснее покажет ваш вклад?"),
+      L("Pia", "It would draw attention to one choice at the expense of the rest. I'd rather the credit applied to the translation as a whole.", "Оно выделило бы одно решение в ущерб остальным. Я бы предпочла, чтобы указание авторства относилось ко всему переводу."),
+      L("Ed", "So a line beneath the title would do more for you than a paragraph beside the last stanza?", "Значит, строка под заголовком подошла бы вам лучше, чем абзац рядом с последней строфой?"),
+      L("Pia", "Exactly. If the poem is reprinted, that line should go with it.", "Именно. Если стихотворение перепечатают, эта строка должна его сопровождать."),
+      L("Ed", "I'll amend the page and include the wording in the file we supply to other magazines.", "Я поправлю страницу и внесу эту формулировку в файл, который мы передаём другим журналам.")
+    ], [
+      N("I had assumed", "past-perfect", "Редактор описывает предположение, сделанное до нынешнего разговора."),
+      N("I'd rather the credit applied", "unreal-past", "После I'd rather с другим подлежащим прошедшая форма applied выражает желаемое положение дел."),
+      N("is reprinted", "passive", "Говорящая рассматривает будущую перепечатку без указания исполнителя.")
+    ], [["direct link", "прямая ссылка"], ["at the expense of", "в ущерб"], ["beneath", "под"]], [
+      Q("What does Pia see as a drawback of explaining the rhyme?", ["It would stop magazines from reprinting the poem", "It would make a single choice stand for the whole translation", "It would credit the wrong poet"], 1, "Примечание выделило бы только одно из многих переводческих решений.", "Какой недостаток Пиа видит в примечании о рифме?", ["Оно помешало бы перепечаткам", "Одно решение стало бы представлять весь перевод", "Оно приписало бы текст другому поэту"]),
+      Q("Ed agrees to change the file for future reprints too.", TFE, 0, "Строка с именем войдёт в файл, который журнал передаёт другим изданиям.", "Эд соглашается изменить и файл для будущих перепечаток.")
+    ], "s-verse-credit"),
+    C("cv-access-route", "C1", "city", "A Description People Can Use", "Описание, по которому можно решить",
+      "A theatre editor checks a visitor's account before publication.", "Редактор театра уточняет рассказ посетительницы перед публикацией.", [
+      L("Meg", "Our draft says “easy access throughout”. Is that consistent with your visit?", "В черновике написано «всё здание легкодоступно». Это соответствует вашему опыту?"),
+      L("Lou", "I can vouch for the route I took, within limits. “Throughout” suggests I checked rooms I never entered.", "Я могу поручиться за пройденный маршрут с некоторыми оговорками. Слово throughout создаёт впечатление, что я проверяла и те залы, куда не заходила."),
+      L("Meg", "If we remove that word, would “easy access” on its own be fair?", "А если его убрать, будет ли корректно написать просто «легкодоступно»?"),
+      L("Lou", "Easy for whom? I made the turn outside the lift, but only after backing up once.", "Для кого именно? Я прошла поворот у лифта, но для этого пришлось раз сдать назад."),
+      L("Meg", "We could give the width of the turn instead. Has anyone measured it?", "Вместо этого можно указать ширину поворота. Его кто-нибудь измерил?"),
+      L("Lou", "Not that I know of. Until it's been measured, describe what I actually had to do.", "Насколько мне известно, нет. Пока ширину не измерили, опишите, что мне пришлось сделать."),
+      L("Meg", "I'll quote that detail and say which entrance you used. May readers contact us about other routes?", "Я процитирую эту деталь и укажу вход. Предложить читателям обращаться к нам по поводу других путей?"),
+      L("Lou", "Please do. It gives them somewhere to take the questions my visit couldn't answer.", "Да. Тогда им будет куда обратиться с вопросами, на которые мой визит не дал ответа.")
+    ], [
+      N("I never entered", "past-simple", "Речь о конкретном посещении и залах, куда Лу тогда не заходила."),
+      N("If we remove", "conditional", "Редактор проверяет, будет ли достаточно одной конкретной правки."),
+      N("it's been measured", "passive", "В Present Perfect Passive важен будущий результат измерения, а не личность исполнителя.")
+    ], [["vouch for", "поручиться за"], ["backing up", "движение задним ходом"], ["within limits", "с оговорками"]], [
+      Q("Why wouldn't removing “throughout” solve the whole problem?", ["The visitor never used the lift", "The turn had already been measured", "“Easy” would still depend on the person using the route"], 2, "Даже на опробованном пути разным людям поворот может даваться по-разному.", "Почему одного удаления слова throughout недостаточно?", ["Посетительница не пользовалась лифтом", "Поворот уже измерили", "Оценка «легко» по-прежнему зависит от человека, который пройдёт маршрут"]),
+      Q("Lou wants the editor to estimate the width from her account.", TFE, 1, "До измерения она предлагает описать манёвр, который ей пришлось выполнить.", "Лу хочет, чтобы редактор по рассказу примерно оценил ширину прохода.")
+    ], "s-access-route")
   ];
 
   D.convosById = Object.create(null); // без прототипа: id «constructor» из backup не найдёт Object
