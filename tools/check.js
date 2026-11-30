@@ -24,6 +24,16 @@ console.warn=ow;
 let errors = 0;
 const err = (...a) => { errors++; console.log('ERR', ...a); };
 
+// Все эти задания сохраняют результат по id в одном хранилище dialogues.
+const activityIds = new Set();
+for (const catalog of ['dialogues', 'scenarios', 'stories', 'episodes', 'texts', 'convos']) {
+  for (const activity of EG.data[catalog]) {
+    if (activityIds.has(activity.id)) err('duplicate activity id', catalog, activity.id);
+    activityIds.add(activity.id);
+  }
+}
+if (EG.progress.overallProgress().dlgTotal !== activityIds.size) err('activity total in overall progress', activityIds.size);
+
 console.log('vocab', EG.data.vocab.length, 'dialogues', EG.data.dialogues.length, 'scenarios', EG.data.scenarios.length, 'lessons', EG.data.lessons.length);
 const lv = {}; EG.data.vocab.forEach(v => lv[v.level] = (lv[v.level] || 0) + 1); console.log('levels', JSON.stringify(lv));
 const ids = new Set();
@@ -155,7 +165,7 @@ console.log('  exercise availability:', JSON.stringify(cnt));
   console.log('words', W.length, JSON.stringify(pos), '| boxes', boxes.join(','));
 }
 
-// тексты для чтения: ответы, глоссарий встречается в тексте, покрытие словарём
+// тексты для чтения: переводы, ответы, глоссарий встречается в тексте, покрытие словарём
 {
   const ids = new Set();
   let tokens = 0, known = 0;
@@ -165,6 +175,10 @@ console.log('  exercise availability:', JSON.stringify(cnt));
     if (!EG.LEVELS.includes(t.level)) err('text level', t.id);
     if (!EG.data.textTopics[t.topic]) err('text topic', t.id, t.topic);
     if (!t.paragraphs.length || !t.questions.length) err('text empty', t.id);
+    if (!Array.isArray(t.paragraphsRu) || t.paragraphsRu.length !== t.paragraphs.length ||
+        t.paragraphs.some((_, i) => typeof t.paragraphsRu[i] !== 'string' || !/[а-яё]/i.test(t.paragraphsRu[i]))) {
+      err('text paragraph translation', t.id);
+    }
     if (t.practice && EG.data.convosById[t.practice]?.level !== t.level) err('text practice link', t.id, t.practice);
     t.questions.forEach((q, i) => {
       if (!(q.answer >= 0 && q.answer < q.options.length)) err('text answer idx', t.id, i);

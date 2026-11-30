@@ -28,7 +28,7 @@
       h('span', { class: 'scene-body' },
         h('strong', { lang: 'en' }, t.title),
         h('span', { class: 'muted small' }, t.titleRu),
-        h('span', { class: 'muted small' }, topic.name + ' · ' + t.words + ' слов · ~' + minutes(t) + ' мин · ' + t.questions.length + ' вопросов')),
+        h('span', { class: 'muted small' }, topic.name + ' · ' + t.words + ' слов · ~' + minutes(t) + ' мин · ' + t.questions.length + ' ' + EG.util.plural(t.questions.length, 'вопрос', 'вопроса', 'вопросов'))),
       h('span', { class: 'scene-meta' }, EG.ui.levelBadge(t.level),
         rec ? h('span', { class: 'badge st-mastered' }, icon('check'), rec.bestScore + '%') : null));
   }
@@ -61,7 +61,7 @@
     draw();
 
     root.append(
-      EG.ui.pageHead('Чтение', 'Тексты разных уровней и тем. Читайте целиком, нажимайте на незнакомые слова — перевод появится сразу, а слово можно отправить в тренажёр. После чтения — тест на понимание.'),
+      EG.ui.pageHead('Чтение', 'Нажимайте на незнакомые слова или открывайте перевод целиком под текстом. Слова можно отправлять в тренажёр. После чтения — тест на понимание.'),
       h('div', { class: 'row between wrap reading-bar' }, seg, h('span', { class: 'muted small' }, 'Прочитано ' + done + ' из ' + EG.data.texts.length)),
       grid);
   };
@@ -249,6 +249,19 @@
           var p = renderParagraph(para);
           return h('div', { class: 'reading-para' }, p);
         }));
+      var translation = null, translationButton = null;
+      if (!isDialogue) {
+        translation = h('article', { id: 'reading-translation', class: 'card reading-text', lang: 'ru', hidden: true },
+          t.paragraphsRu.map(function (para) { return h('p', { class: 'reading-p reading-para' }, para); }));
+        translationButton = h('button', {
+          class: 'btn ghost sm reading-bar', type: 'button', 'aria-controls': translation.id, 'aria-expanded': 'false',
+          onclick: function (e) {
+            translation.hidden = !translation.hidden;
+            e.currentTarget.setAttribute('aria-expanded', String(!translation.hidden));
+            e.currentTarget.textContent = translation.hidden ? 'Показать весь перевод' : 'Скрыть перевод';
+          }
+        }, 'Показать весь перевод');
+      }
       // озвучка — одной кнопкой над текстом, чтобы в самом тексте не было ничего лишнего
       var listen = EG.ui.canSpeak() ? h('button', { class: 'btn ghost sm', type: 'button', onclick: function () {
         EG.ui.speak(isDialogue ? t.lines.map(function (l) { return l.en; }).join(' ') : t.paragraphs.join(' '));
@@ -266,15 +279,17 @@
         h('div', { class: 'gloss-list' }, t.glossary.map(function (g) {
           return h('div', { class: 'gloss-row' }, h('strong', { lang: 'en' }, g[0]), EG.ui.speakBtn(g[0], true), h('span', { class: 'muted' }, g[1]));
         }))) : null;
-      body.replaceChildren(
+      EG.ui.fill(body,
         h('div', { class: 'row between wrap reading-bar' },
           h('span', { class: 'muted small' }, isDialogue ? 'Нажмите на любое слово — появится перевод. «RU» — перевод всей реплики.' : 'Нажмите на любое слово — появится перевод.'),
           listen),
         article,
+        translationButton,
+        translation,
         notes,
         glossary,
         h('div', { class: 'row gap wrap story-actions' },
-          h('button', { class: 'btn primary', type: 'button', onclick: startQuiz }, 'Проверить понимание (' + t.questions.length + ' вопросов)', icon('arrow'))));
+          h('button', { class: 'btn primary', type: 'button', onclick: startQuiz }, 'Проверить понимание (' + t.questions.length + ' ' + EG.util.plural(t.questions.length, 'вопрос', 'вопроса', 'вопросов') + ')', icon('arrow'))));
     }
 
     /* ---------- тест ---------- */
