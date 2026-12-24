@@ -863,7 +863,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .unit-tile .bar.thin { margin: 2px 0; }
 .unit-preview { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .unit-ok { color: var(--good); }
-.unit-action.primary { border-color: var(--accent); background: var(--accent-soft); }
 .unit-nav { margin-bottom: var(--gap); }
 .word-example { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 12px; border-radius: var(--radius-sm);
   background: var(--surface-2); font-size: .95rem; margin-top: 8px; }

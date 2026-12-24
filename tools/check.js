@@ -301,6 +301,15 @@ async function checkBackup() {
 async function checkPractice() {
   const assert = require('node:assert/strict');
   const { wordTrainer: wt, progress, state, data } = EG;
+  for (const level of EG.LEVELS) {
+    for (const block of wt.units(level)) {
+      const expected = [...block.words];
+      const list = wt.unitSession(block);
+      assert.equal(list.length, expected.length);
+      assert.deepEqual(new Set(list), new Set(expected));
+      assert.deepEqual([...block.words], expected);
+    }
+  }
   const unit = wt.unit('C1', 1);
   const [hard, easy] = unit.words;
   const all = wt.buildSession('all', data.words.length);
@@ -321,14 +330,19 @@ async function checkPractice() {
     if (w !== hard) state.words.set(w.id, { id: w.id, box: 4, due: Date.now() + 86400000 });
   }
   assert.equal(wt.buildSession('all').length, 1);
+  assert.deepEqual([...wt.unitSession(unit)], [hard]);
   for (let i = 0; i < wt.LEARNED_BOX; i++) await wt.grade(hard.id, true, 1000);
   assert.equal(wt.unitStats(unit).learned, unit.words.length);
   assert.equal(wt.counts().learned, data.words.length);
   assert.equal(wt.dueAll().length, 0);
+  const blockReview = wt.unitSession(unit);
+  assert.deepEqual(new Set(blockReview), new Set(unit.words));
   const review = wt.buildSession('all');
   assert.equal(review.length, wt.SESSION_SIZE);
-  await wt.grade(review[0].id, false, 1000);
-  assert.equal(wt.buildSession('all')[0], review[0]);
+  await wt.grade(blockReview[0].id, false, 1000);
+  assert.deepEqual([...wt.unitSession(unit)], [blockReview[0]]);
+  assert.deepEqual([...wt.buildSession('all')], [blockReview[0]]);
+  assert.equal(wt.unitStats(unit).learned, unit.words.length - 1);
 
   state.words.clear();
   const lesson = data.lessons[0].id, text = data.texts[0].id;
@@ -336,6 +350,8 @@ async function checkPractice() {
   await progress.setPassed('lesson', lesson, true);
   await progress.setPassed('text', text, true);
   assert.equal(wt.nextUnit().n, 2);
+  const skipped = wt.unit('A1', 1);
+  assert.deepEqual(new Set(wt.unitSession(skipped)), new Set(skipped.words));
   assert.equal(wt.counts().fresh, data.words.length);
   assert.equal(progress.overallProgress().lessonsDone, 1);
   assert.equal(progress.overallProgress().dlgDone, 1);

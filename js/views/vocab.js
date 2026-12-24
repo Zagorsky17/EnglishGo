@@ -43,6 +43,11 @@
 
   function backLink(href, label) { return h('a', { class: 'back-link', href: href }, icon('back'), label); }
 
+  function practiceButton(href, learned) {
+    return h('a', { class: 'btn primary', href: href }, icon(learned ? 'review' : 'arrow'),
+      learned ? 'Повторять слова' : 'Учить все слова');
+  }
+
   /* ================= Обзор ================= */
   function overview(root) {
     var all = WT().counts();
@@ -60,7 +65,7 @@
           : 'Выбирайте перевод слов из всех блоков. После ошибки слово появится снова в этом занятии.'),
         h('p', { class: 'muted small' }, 'До ' + WT().SESSION_SIZE + ' слов за занятие · начато сегодня ' + today)),
       h('div', { class: 'row gap wrap' },
-        h('a', { class: 'btn primary', href: '#/vocab/all' }, icon(learned ? 'review' : 'arrow'), learned ? 'Повторять слова' : 'Учить все слова'),
+        practiceButton('#/vocab/all', learned),
         due && !learned ? h('a', { class: 'btn ghost', href: '#/vocab/review' }, icon('review'), 'Повторить ' + words(Math.min(due, WT().REVIEW_SIZE))) : null));
 
     var classes = h('div', { class: 'class-grid' }, EG.LEVELS.map(function (level) {
@@ -88,7 +93,7 @@
       plan,
       h('div', { class: 'row between wrap' },
         h('h2', { class: 'section-title' }, 'По блокам'),
-        next ? h('a', { class: 'btn ghost sm', href: '#/vocab/learn/' + cls + '/' + next.n }, 'Продолжить · ' + cls + ' · блок ' + next.n, icon('arrow')) : null),
+        next ? h('a', { class: 'btn ghost sm', href: '#/vocab/all/' + cls + '/' + next.n }, 'Продолжить · ' + cls + ' · блок ' + next.n, icon('arrow')) : null),
       classes,
       freeTraining(),
       wordList());
@@ -174,7 +179,7 @@
           h('div', null,
             h('strong', null, 'Выучено ' + c.learned + ' из ' + c.total + ' слов'),
             h('div', { class: 'muted small' }, 'Изучается ' + c.learning + ' · новых ' + c.fresh + ' · к повторению ' + c.due)),
-          cur ? h('a', { class: 'btn primary', href: '#/vocab/learn/' + level + '/' + cur.n }, icon('arrow'), 'Продолжить: блок ' + cur.n)
+          cur ? h('a', { class: 'btn primary', href: '#/vocab/all/' + level + '/' + cur.n }, icon('arrow'), 'Продолжить: блок ' + cur.n)
             : h('span', { class: 'badge st-mastered' }, icon('check'), 'Все блоки пройдены')),
         EG.ui.bar(c.total ? c.learned / c.total * 100 : 0)),
       h('div', { class: 'unit-grid' }, list.map(function (u) {
@@ -200,19 +205,28 @@
     if (!u) { root.append(EG.ui.empty('vocab', 'Блок не найден', null, h('a', { class: 'btn', href: '#/vocab' }, 'К словарю'))); return; }
     var total = WT().units(level).length;
     var st = WT().unitStats(u);
+    var learned = st.learned === st.total;
     var base = '#/vocab/drill/' + level + '/' + n + '/';
 
-    function action(href, emoji, title, desc, primary) {
-      return h('a', { class: 'game-card unit-action' + (primary ? ' primary' : ''), href: href },
+    function action(href, emoji, title, desc) {
+      return h('a', { class: 'game-card unit-action', href: href },
         h('span', { class: 'vocab-mode-emoji' }, emoji), h('strong', null, title), h('span', { class: 'muted small' }, desc));
     }
 
     root.append(
       backLink('#/vocab/level/' + level, level + ' · ' + levelName(level)),
-      EG.ui.pageHead('Блок ' + n + ' из ' + total, st.total + ' слов · выучено ' + st.learned + ' · изучается ' + st.learning + (st.fresh ? ' · новых ' + st.fresh : '')),
+      EG.ui.pageHead('Блок ' + n + ' из ' + total, words(st.total) + ' · новых ' + st.fresh + ' · изучается ' + st.learning),
+      h('section', { class: 'card vocab-plan' },
+        h('div', { class: 'vocab-plan-text' },
+          h('h3', { class: 'card-title' }, 'Выучено ' + st.learned + ' из ' + st.total),
+          h('p', { class: 'muted' }, learned
+            ? 'Повторяйте весь блок в любое время. После ошибки слово вернётся в изучение.'
+            : 'Учите оставшиеся слова блока. После ошибки слово появится снова. Ответы учитываются и в общем режиме.'),
+          EG.ui.bar(st.learned / st.total * 100)),
+        practiceButton('#/vocab/all/' + level + '/' + n, learned)),
       h('div', { class: 'vocab-modes' },
         action('#/vocab/learn/' + level + '/' + n, '📘', st.fresh ? 'Учить новые слова' : 'Закрепить блок',
-          st.fresh ? 'Следующие ' + words(Math.min(LEARN_BATCH, st.fresh)) + ': сразу варианты ответа в обе стороны, ошибки повторяются.' : 'Повторим самые слабые слова блока с написанием.', true),
+          st.fresh ? 'За занятие вы разберёте ' + words(Math.min(LEARN_BATCH, st.fresh)) + ' с переводом в обе стороны.' : 'Выберите перевод и напишите по памяти слова, в которых чаще ошибаетесь.'),
         action(base + 'mix', '⚡', 'Проверить себя', 'Все слова блока вперемешку в обе стороны. Знакомые слова сразу отметятся как известные.'),
         action(base + 'en-ru', '🇬🇧 → 🇷🇺', 'English → русский', 'Карточка: английское слово, варианты ответа на русском.'),
         action(base + 'ru-en', '🇷🇺 → 🇬🇧', 'Русский → English', 'Карточка: русское слово, варианты ответа на английском.'),
@@ -619,19 +633,20 @@
     });
   }
 
-  function allWords(root) {
-    var list = WT().buildSession('all');
+  function allWords(root, u) {
+    var list = u ? WT().unitSession(u) : WT().buildSession('all');
     var review = list.every(function (w) { return WT().isLearned(w.id); });
+    var back = u ? '#/vocab/unit/' + u.level + '/' + u.n : '#/vocab';
     return runSession(root, {
-      title: (review ? 'Повторение' : 'Все слова') + ' · A1–C1',
-      back: '#/vocab', steps: stepsFor(list, 'mix'), words: list, learn: true,
+      title: (review ? 'Повторение' : 'Все слова') + ' · ' + (u ? u.level + ' · блок ' + u.n : 'A1–C1'),
+      back: back, steps: stepsFor(list, 'mix'), words: list, learn: true,
       finishActions: function () {
-        var c = WT().counts();
+        var c = u ? WT().unitStats(u) : WT().counts();
         return [
           h('strong', null, 'Выучено ' + c.learned + ' из ' + c.total),
-          h('button', { class: 'btn primary', type: 'button', onclick: function () { EG.router.go('vocab/all'); } },
+          h('button', { class: 'btn primary', type: 'button', onclick: EG.router.refresh },
             c.learned === c.total ? 'Повторять слова' : 'Продолжить', icon('arrow')),
-          h('a', { class: 'btn ghost', href: '#/vocab' }, 'К словарю')];
+          h('a', { class: 'btn ghost', href: back }, u ? 'К блоку' : 'К словарю')];
       }
     });
   }
@@ -682,7 +697,11 @@
     var p = params[0];
     var lv = EG.LEVELS.indexOf(params[1]) >= 0 ? params[1] : null;
     var n = parseInt(params[2], 10);
-    if (p === 'all') return allWords(root);
+    if (p === 'all') {
+      if (params.length === 1) return allWords(root);
+      var u = lv && params.length === 3 && String(n) === params[2] && WT().unit(lv, n);
+      return u ? allWords(root, u) : emptySession(root, 'Блок не найден', null);
+    }
     if (p === 'play') return play(root, params[1]);
     if (p === 'review') return review(root);
     if (p === 'level' && lv) return levelPage(root, lv);
