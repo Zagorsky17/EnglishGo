@@ -135,13 +135,44 @@
   }
 
   /* ---------- уроки и диалоги ---------- */
+  // Ноль прохождений — ручная отметка без оценки, ответов и XP.
+  function hasResult(rec) { return !!rec && rec.completions !== 0; }
+
+  async function setPassed(kind, id, on) {
+    if (kind === 'unit') {
+      var before = S().meta.passedUnits || [];
+      var units = before.filter(function (key) { return key !== id; });
+      if (on) units.push(id);
+      try {
+        await S().setMeta('passedUnits', units);
+      } catch (e) {
+        S().meta.passedUnits = before;
+        throw e;
+      }
+      return;
+    }
+    var store = kind === 'lesson' ? 'lessons' : 'dialogues';
+    var records = S()[store];
+    var prev = records.get(id);
+    if (hasResult(prev)) return;
+    if (on) {
+      var mark = kind === 'lesson' ? { id, status: 'done', completions: 0, completedAt: Date.now() }
+        : { id, kind, completions: 0, lastTs: Date.now() };
+      await EG.db.put(store, mark);
+      records.set(id, mark);
+    } else {
+      await EG.db.del(store, id);
+      records.delete(id);
+    }
+  }
+
   function completeLesson(id, score) {
     var prev = S().lessons.get(id);
     var rec = {
       id: id, status: 'done', score: Math.max(score, prev ? prev.score || 0 : 0),
       completions: (prev ? prev.completions || 0 : 0) + 1, completedAt: Date.now()
     };
-    return S().saveLesson(rec).then(function () { return addXp(prev ? Math.round(XP.lesson / 3) : XP.lesson); });
+    return S().saveLesson(rec).then(function () { return addXp(hasResult(prev) ? Math.round(XP.lesson / 3) : XP.lesson); });
   }
 
   function completeDialogue(id, kind, score, naturalness) {
@@ -154,7 +185,7 @@
     var t = S().today();
     t.dialogues += 1;
     var xp = (kind === 'talk' ? XP.talk : XP.dialogue) + Math.round(score / 10);
-    if (prev) xp = Math.round(xp / 2);
+    if (hasResult(prev)) xp = Math.round(xp / 2);
     return Promise.all([S().saveDialogue(rec), S().saveToday()]).then(function () { return addXp(xp).then(function () { return xp; }); });
   }
 
@@ -204,7 +235,9 @@
     cand.sort(function (a, b) { return EG.util.levelIndex(b.level) - EG.util.levelIndex(a.level); });
     if (cand.length) return cand[0];
     // всё пройдено — предложить с наименьшим результатом
-    var done = list.filter(function (d) { return EG.util.levelIndex(d.level) <= max; });
+    var done = list.filter(function (d) {
+      return EG.util.levelIndex(d.level) <= max && hasResult(S().dialogues.get(d.id));
+    });
     done.sort(function (a, b) {
       var sa = (S().dialogues.get(a.id) || {}).bestScore || 0, sb = (S().dialogues.get(b.id) || {}).bestScore || 0;
       return sa - sb;
@@ -225,14 +258,14 @@
         text: 'Интервальное повторение закрепляет фразы в долгой памяти. Лучше всего — именно сегодня.', href: '#/review' });
     }
     if (EG.wordTrainer) {
-      var wdue = EG.wordTrainer.dueAll().length;
-      var wnext = EG.wordTrainer.nextUnit();
+      var words = EG.wordTrainer.counts();
+      var wdue = words.due;
       if (wdue > 0) {
         recs.push({ icon: 'vocab', tone: 'accent', title: 'Слова: ' + wdue + ' ' + EG.util.plural(wdue, 'слово ждёт', 'слова ждут', 'слов ждут') + ' повторения',
           text: 'Выбор перевода, написание и аудирование — выученные слова появляются всё реже.', href: '#/vocab/review' });
-      } else if (wnext) {
-        recs.push({ icon: 'vocab', tone: 'accent', title: 'Новые слова: ' + wnext.level + ' · блок ' + wnext.n,
-          text: 'Карточки, перевод в обе стороны и написание — 10 слов примерно за 5 минут.', href: '#/vocab/learn/' + wnext.level + '/' + wnext.n });
+      } else {
+        recs.push({ icon: 'vocab', tone: 'accent', title: words.learned === words.total ? 'Повторять слова' : 'Учить все слова',
+          text: 'Общий режим A1–C1 · выучено ' + words.learned + ' из ' + words.total, href: '#/vocab/all' });
       }
     }
     if (mistakes >= 3) {
@@ -300,6 +333,8 @@
     currentStreak: currentStreak,
     recordAnswer: recordAnswer,
     unresolvedMistakes: unresolvedMistakes,
+    hasResult: hasResult,
+    setPassed: setPassed,
     completeLesson: completeLesson,
     completeDialogue: completeDialogue,
     addMinutes: addMinutes,

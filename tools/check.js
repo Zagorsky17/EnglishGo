@@ -297,7 +297,67 @@ async function checkBackup() {
   if ((await EG.db.getAll('answers')).length !== 2) err('history overwritten after restore');
 }
 
-checkBackup().catch(e => err('backup check', e)).then(() => {
+// Один и тот же словарь в блоках и общем режиме, включая последнее слово и досрочное повторение.
+async function checkPractice() {
+  const assert = require('node:assert/strict');
+  const { wordTrainer: wt, progress, state, data } = EG;
+  const unit = wt.unit('C1', 1);
+  const [hard, easy] = unit.words;
+  const all = wt.buildSession('all', data.words.length);
+  assert.equal(new Set(all.map(w => w.id)).size, data.words.length);
+  assert.ok(all.includes(hard) && !wt.poolFor('A1').includes(hard));
+
+  await wt.grade(easy.id, true, 1000);
+  await wt.grade(hard.id, false, 1000);
+  assert.ok(wt.rec(hard.id).due < wt.rec(easy.id).due);
+  wt.rec(hard.id).due = 1;
+  for (const w of data.words.slice(0, 30)) state.words.set(w.id, { id: w.id, box: 3, due: 0 });
+  const session = wt.buildSession('all');
+  assert.equal(session.length, wt.SESSION_SIZE);
+  assert.ok(session.includes(hard) && !session.includes(easy));
+  assert.equal(wt.unitStats(unit).learning, 2);
+
+  for (const w of data.words) {
+    if (w !== hard) state.words.set(w.id, { id: w.id, box: 4, due: Date.now() + 86400000 });
+  }
+  assert.equal(wt.buildSession('all').length, 1);
+  for (let i = 0; i < wt.LEARNED_BOX; i++) await wt.grade(hard.id, true, 1000);
+  assert.equal(wt.unitStats(unit).learned, unit.words.length);
+  assert.equal(wt.counts().learned, data.words.length);
+  assert.equal(wt.dueAll().length, 0);
+  const review = wt.buildSession('all');
+  assert.equal(review.length, wt.SESSION_SIZE);
+  await wt.grade(review[0].id, false, 1000);
+  assert.equal(wt.buildSession('all')[0], review[0]);
+
+  state.words.clear();
+  const lesson = data.lessons[0].id, text = data.texts[0].id;
+  await progress.setPassed('unit', 'A1/1', true);
+  await progress.setPassed('lesson', lesson, true);
+  await progress.setPassed('text', text, true);
+  assert.equal(wt.nextUnit().n, 2);
+  assert.equal(wt.counts().fresh, data.words.length);
+  assert.equal(progress.overallProgress().lessonsDone, 1);
+  assert.equal(progress.overallProgress().dlgDone, 1);
+  assert.equal(state.meta.totalXp + state.meta.totalAnswers + state.today().dialogues, 0);
+  assert.equal(state.cards.size, 0);
+  assert.equal(EG.db.sanitizeMeta('passedUnits', state.meta.passedUnits)[0], 'A1/1');
+  await progress.setPassed('unit', 'A1/1', false);
+  await progress.setPassed('text', text, false);
+  assert.equal(wt.nextUnit().n, 1);
+  assert.equal(progress.overallProgress().dlgDone, 0);
+  await progress.setPassed('text', text, true);
+  await progress.completeDialogue(text, 'text', 80);
+  await progress.completeLesson(lesson, 90);
+  assert.equal(state.meta.totalXp, progress.XP.lesson + progress.XP.dialogue + 8);
+  await progress.setPassed('text', text, false);
+  await progress.setPassed('lesson', lesson, false);
+  assert.equal(state.dialogues.get(text).bestScore, 80);
+  assert.equal(state.lessons.get(lesson).score, 90);
+  console.log('Общий режим, повторение и ручные отметки — OK');
+}
+
+checkBackup().then(checkPractice).catch(e => err('backup or practice', e)).then(() => {
   console.log(errors ? `\n${errors} ERRORS` : '\nOK');
   process.exitCode = errors ? 1 : 0;
 });

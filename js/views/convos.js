@@ -28,7 +28,7 @@
   function convoCard(c, isNext) {
     var rec = statusOf(c);
     var topic = EG.data.textTopics[c.topic] || { name: c.topic, emoji: '💬' };
-    return h('a', { class: 'scene text-card' + (rec ? ' done' : '') + (isNext ? ' cv-next' : ''), href: '#/convo/' + c.id },
+    var link = h('a', { class: 'scene text-card' + (rec ? ' done' : '') + (isNext ? ' cv-next' : ''), href: '#/convo/' + c.id },
       h('span', { class: 'cv-num' }, String(c.order + 1)),
       h('span', { class: 'scene-body' },
         h('strong', { lang: 'en' }, c.title),
@@ -38,8 +38,9 @@
           return h('span', { class: 'badge cv-gram' }, EG.data.convoGrammar[g] || g);
         }))),
       h('span', { class: 'scene-meta' }, EG.ui.levelBadge(c.level),
-        rec ? h('span', { class: 'badge st-mastered' }, icon('check'), rec.bestScore + '%')
+        EG.progress.hasResult(rec) ? h('span', { class: 'badge st-mastered' }, icon('check'), rec.bestScore + '%')
           : isNext ? h('span', { class: 'badge st-learning' }, 'следующий') : null));
+    return EG.ui.completionCard(link, 'convo', c.id, rec);
   }
 
   EG.views.convos = function (root) {
@@ -75,7 +76,7 @@
         h('span', null, h('span', { class: 'muted small' }, done ? 'Продолжить с диалога ' + (next.order + 1) : 'Начните с первого диалога'),
           h('br'), h('strong', { lang: 'en' }, next.title), h('span', { class: 'muted' }, ' — ' + next.titleRu)),
         h('a', { class: 'btn primary', href: '#/convo/' + next.id }, done ? 'Продолжить' : 'Начать', icon('arrow'))) : null,
-      h('div', { class: 'row between wrap reading-bar' }, seg, h('span', { class: 'muted small' }, 'Прочитано ' + done + ' из ' + all.length)),
+      h('div', { class: 'row between wrap reading-bar' }, seg, h('span', { class: 'muted small' }, 'Пройдено ' + done + ' из ' + all.length)),
       grid);
   };
 

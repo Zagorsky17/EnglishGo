@@ -302,6 +302,7 @@
   var META_TYPES = {
     totalXp: 'number', streak: 'number', bestStreak: 'number', skill: 'number', totalAnswers: 'number',
     totalCorrect: 'number', createdAt: 'number', lastExportTs: 'number', lastActiveDate: 'date', levelHintShown: 'string',
+    passedUnits: 'ids',
     favorites: 'ids', // избранные выражения (id из словаря), новые — в начале
     favPhrases: 'phrases' // избранные ответы из чатов и «Разговора»: [{en, ru, ask, askRu, ts}], новые — в начале
   };

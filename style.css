@@ -485,7 +485,7 @@ button.chip:hover:not(:disabled) { border-color: var(--accent); }
 
 /* ---------- чтение ---------- */
 .reading-bar { margin-bottom: 12px; gap: 10px; }
-.text-card.done { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
+.scene.done { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
 .reading-text { padding: 22px 24px; max-width: 760px; }
 .reading-para + .reading-para { margin-top: 1em; }
 .reading-p { font-size: 1.12rem; line-height: 1.75; margin: 0; }
@@ -529,6 +529,13 @@ a.cv-gram:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- диалоги и разговор ---------- */
 .scene-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-bottom: 22px; }
+.pass-card { display: grid; min-width: 0; }
+.pass-card > a, .pass-toggle { grid-area: 1 / 1; }
+.pass-card > a { min-width: 0; padding-bottom: 48px; }
+.pass-toggle { position: relative; align-self: end; justify-self: start; display: flex; align-items: center;
+  gap: 8px; padding: 0 14px; min-height: 48px; cursor: pointer; color: var(--muted); }
+.pass-toggle input { margin: 0; width: 18px; height: 18px; accent-color: var(--good); cursor: pointer; }
+.pass-toggle:hover { color: var(--text); }
 .level-section.dim { opacity: .7; }
 .section-title { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; }
 .scene {
@@ -803,7 +810,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .play-btn { box-shadow: 0 6px 20px rgba(79, 70, 229, .35); }
   .danger-zone { border-color: var(--bad); }
   .item-info { border-top-color: var(--border); }
-  .unit-tile.done, .text-card.done { border-color: var(--good); }
+  .unit-tile.done, .scene.done { border-color: var(--good); }
 }
 
 /* ---------- баннер о проблемах с сохранением ---------- */
@@ -832,6 +839,12 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .vocab-plan { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .vocab-plan-text { flex: 1; min-width: 240px; }
 .vocab-plan-text p { margin: 4px 0; }
+@media (max-width: 520px) {
+  .vocab-summary { gap: 14px; }
+  .vocab-summary .ring { width: 90px; height: 90px; }
+  .vocab-summary .finish-nums { gap: 8px 14px; }
+  .vocab-plan .row, .vocab-plan .btn { width: 100%; }
+}
 .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: var(--gap); margin-bottom: var(--gap); }
 .class-card { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: var(--radius); background: var(--surface);
   border: 1.5px solid var(--border); color: var(--text); box-shadow: var(--shadow); transition: border-color .15s, transform .1s; }
