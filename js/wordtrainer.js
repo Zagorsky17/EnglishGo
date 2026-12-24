@@ -188,6 +188,12 @@
 
   function unit(level, n) { return units(level)[n - 1] || null; }
 
+  // Берём весь остаток блока, включая длинный последний блок уровня. После освоения повторяем его целиком.
+  function unitSession(u) {
+    var pending = u.words.filter(function (w) { return !isLearned(w.id); });
+    return EG.util.shuffle(pending.length ? pending : u.words);
+  }
+
   /** Состояние блока: сколько новых, изучаемых, выученных; mastery — 0…1 по «коробкам». */
   function unitStats(u, now) {
     now = now || Date.now();
@@ -348,6 +354,7 @@
     counts: counts,
     units: units,
     unit: unit,
+    unitSession: unitSession,
     unitStats: unitStats,
     currentUnit: currentUnit,
     currentClass: currentClass,
