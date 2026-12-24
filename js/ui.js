@@ -363,7 +363,7 @@
     requestAnimationFrame(function () {
       if (!el.isConnected) return;
       var r = el.getBoundingClientRect();
-      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var vh = (window.innerHeight || document.documentElement.clientHeight) - document.getElementById('bottom-nav').offsetHeight;
       var dy;
       if (r.height + SCROLL_PAD > vh) dy = r.top - SCROLL_PAD;
       else if (r.bottom + SCROLL_PAD > vh) dy = r.bottom + SCROLL_PAD - vh;

@@ -6,7 +6,7 @@
 
 ## Быстрый старт
 
-1. Скачайте [EnglishGo 1.1.0 для браузера](https://github.com/Zagorsky17/EnglishGo/releases/download/v1.1.0/EnglishGo-1.1.0.zip) и распакуйте архив целиком.
+1. Скачайте [EnglishGo 1.1.1 для браузера](https://github.com/Zagorsky17/EnglishGo/releases/download/v1.1.1/EnglishGo-1.1.1.zip) и распакуйте архив целиком.
 2. Откройте `index.html` в браузере (Chrome, Edge, Firefox, Safari) двойным кликом или перетаскиванием файла в окно.
 
 Сборка, менеджер пакетов и локальный сервер не нужны.
