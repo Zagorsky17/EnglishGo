@@ -21,14 +21,10 @@
     return h('div', { class: 'bubble me enter ' + (tone || '') }, h('span', { lang: 'en' }, text));
   }
 
-  function statusBadge(id) {
-    var r = EG.state.dialogues.get(id);
-    return r ? h('span', { class: 'badge st-mastered' }, icon('check'), (r.bestScore || 0) + '%') : null;
-  }
-
   function sceneCard(obj, href, kind) {
     var topic = EG.data.topics[obj.topic] || {};
-    return h('a', { class: 'scene', href: href },
+    var rec = EG.state.dialogues.get(obj.id);
+    var link = h('a', { class: 'scene' + (rec ? ' done' : ''), href: href },
       h('span', { class: 'scene-emoji' }, topic.emoji || '💬'),
       h('span', { class: 'scene-body' },
         h('strong', null, obj.title),
@@ -36,7 +32,9 @@
         h('span', { class: 'muted small' }, kind === 'talk' ? obj.turns.length + ' ' + EG.util.plural(obj.turns.length, 'реплика', 'реплики', 'реплик') + ' · свободный ответ'
           : kind === 'story' ? (obj.kind === 'chat' ? '📱 переписка' : '💬 диалог') + ' · ' + obj.questions.length + ' вопросов на понимание'
           : (topic.title || ''))),
-      h('span', { class: 'scene-meta' }, EG.ui.levelBadge(obj.level), statusBadge(obj.id)));
+      h('span', { class: 'scene-meta' }, EG.ui.levelBadge(obj.level),
+        EG.progress.hasResult(rec) ? h('span', { class: 'badge st-mastered' }, icon('check'), rec.bestScore + '%') : null));
+    return EG.ui.completionCard(link, kind, obj.id, rec);
   }
 
   function groupedList(list, hrefFn, kind) {

@@ -395,7 +395,37 @@
     return rows.length ? h('div', { class: 'fb-lines' }, rows) : null;
   }
 
+  function completionCard(link, kind, id, rec) {
+    if (kind !== 'unit' && EG.progress.hasResult(rec)) return link;
+    var box = h('input', { type: 'checkbox', id: 'passed-' + kind + '-' + id, checked: !!rec,
+      'aria-label': 'Пройдено · ' + link.querySelector('strong').textContent,
+      onchange: async function () {
+        box.disabled = true;
+        try {
+          await EG.progress.setPassed(kind, id, box.checked);
+        } catch (e) {
+          box.checked = !box.checked;
+          box.disabled = false;
+          toast('Не удалось сохранить отметку', 'bad');
+          return;
+        }
+        if (!link.isConnected) return;
+        var y = window.scrollY;
+        var groups = Array.from(document.querySelectorAll('.level-group'), function (g) { return g.open; });
+        EG.router.refresh();
+        requestAnimationFrame(function () {
+          document.querySelectorAll('.level-group').forEach(function (g, i) { g.open = groups[i]; });
+          var target = document.getElementById(box.id);
+          if (target) target.focus({ preventScroll: true });
+          window.scrollTo(0, y);
+        });
+      }
+    });
+    return h('div', { class: 'pass-card' }, link, h('label', { class: 'pass-toggle small' }, box, 'Пройдено'));
+  }
+
   EG.ui = {
+    completionCard: completionCard,
     answerLines: answerLines,
     h: h, fill: fill, icon: icon, toast: toast, modal: modal, confirm: confirmDialog,
     speak: speak, autoSpeak: autoSpeak, stopSpeech: stopSpeech, canSpeak: canSpeak, speakBtn: speakBtn, favBtn: favBtn, phraseFavBtn: phraseFavBtn,

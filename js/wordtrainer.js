@@ -56,9 +56,10 @@
 
   /* ---------- выбор слов ---------- */
 
-  /** Слова выбранного уровня: конкретный уровень или всё до уровня из настроек
+  /** Все блоки, конкретный уровень или всё до уровня из настроек
       (не адаптивного: набор слов не должен «прыгать» от серии ошибок). */
   function poolFor(level) {
+    if (level === 'all') return W();
     if (level) return W().filter(function (w) { return w.level === level; });
     var max = EG.progress.baseLevelIndex();
     return W().filter(function (w) { return EG.util.levelIndex(w.level) <= max; });
@@ -73,11 +74,13 @@
   function buildSession(level, size) {
     size = size || SESSION_SIZE;
     var now = Date.now();
+    var all = level === 'all';
     var pool = poolFor(level);
     var due = [], fresh = [], waiting = [], learned = [];
     pool.forEach(function (w) {
       var r = rec(w.id);
       if (!r) fresh.push(w);
+      else if (all && r.box >= LEARNED_BOX) learned.push(w);
       else if (r.due <= now) due.push(w);
       else if (r.box < LEARNED_BOX) waiting.push(w);
       else learned.push(w);
@@ -85,12 +88,13 @@
     // невыученные раньше выученных, затем по сроку
     due.sort(function (a, b) {
       var ra = rec(a.id), rb = rec(b.id);
+      if (all) return ra.box - rb.box || ra.due - rb.due;
       return (ra.box >= LEARNED_BOX) - (rb.box >= LEARNED_BOX) || ra.due - rb.due;
     });
-    // новые: сначала текущий уровень (при «моём уровне»), затем нижние; внутри — по порядку частотности
-    var max = level ? EG.util.levelIndex(level) : EG.progress.baseLevelIndex();
-    fresh.sort(function (a, b) {
-      return (max - EG.util.levelIndex(a.level)) - (max - EG.util.levelIndex(b.level)) || a.rank - b.rank || a.order - b.order;
+    // В общем режиме перемешиваем все блоки, в свободной тренировке сохраняем порядок по частотности.
+    if (all) fresh = EG.util.shuffle(fresh);
+    else fresh.sort(function (a, b) {
+      return EG.util.levelIndex(b.level) - EG.util.levelIndex(a.level) || a.rank - b.rank || a.order - b.order;
     });
     var byDue = function (a, b) { return rec(a.id).due - rec(b.id).due; };
     waiting.sort(byDue);
@@ -99,11 +103,12 @@
     var out = [];
     function take(list, n) { while (list.length && out.length < size && n-- > 0) out.push(list.shift()); }
     take(due, size - Math.min(NEW_MIN, fresh.length));
-    take(fresh, NEW_MAX);
+    take(fresh, all ? size : NEW_MAX);
     take(due, size);
     take(waiting, size);
     take(fresh, size);
-    take(learned, size);
+    // В общем режиме после последнего слова можно повторять, даже если срок ещё не наступил.
+    if (!all || !out.length) take(learned, size);
     return EG.util.shuffle(out);
   }
 
@@ -197,14 +202,15 @@
     });
     r.mastery = r.total ? sum / (r.total * LEARNED_BOX) : 0;
     r.started = r.fresh < r.total;
-    r.done = r.fresh === 0;
+    r.marked = (S().meta.passedUnits || []).includes(u.level + '/' + u.n);
+    r.done = r.fresh === 0 || r.marked;
     return r;
   }
 
-  /** Текущий блок уровня: первый, где остались новые слова (или null — все пройдены). */
+  /** Текущий блок уровня: первый непропущенный блок с новыми словами (или null — все пройдены). */
   function currentUnit(level) {
     var list = units(level);
-    for (var i = 0; i < list.length; i++) if (unitStats(list[i]).fresh) return list[i];
+    for (var i = 0; i < list.length; i++) if (!unitStats(list[i]).done) return list[i];
     return null;
   }
 

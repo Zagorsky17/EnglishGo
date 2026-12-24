@@ -23,14 +23,15 @@
   function textCard(t) {
     var rec = statusOf(t);
     var topic = EG.data.textTopics[t.topic] || { name: t.topic, emoji: '📄' };
-    return h('a', { class: 'scene text-card' + (rec ? ' done' : ''), href: '#/text/' + t.id },
+    var link = h('a', { class: 'scene text-card' + (rec ? ' done' : ''), href: '#/text/' + t.id },
       h('span', { class: 'scene-emoji' }, topic.emoji),
       h('span', { class: 'scene-body' },
         h('strong', { lang: 'en' }, t.title),
         h('span', { class: 'muted small' }, t.titleRu),
         h('span', { class: 'muted small' }, topic.name + ' · ' + t.words + ' слов · ~' + minutes(t) + ' мин · ' + t.questions.length + ' ' + EG.util.plural(t.questions.length, 'вопрос', 'вопроса', 'вопросов'))),
       h('span', { class: 'scene-meta' }, EG.ui.levelBadge(t.level),
-        rec ? h('span', { class: 'badge st-mastered' }, icon('check'), rec.bestScore + '%') : null));
+        EG.progress.hasResult(rec) ? h('span', { class: 'badge st-mastered' }, icon('check'), rec.bestScore + '%') : null));
+    return EG.ui.completionCard(link, 'text', t.id, rec);
   }
 
   EG.views.reading = function (root) {
@@ -62,7 +63,7 @@
 
     root.append(
       EG.ui.pageHead('Чтение', 'Нажимайте на незнакомые слова или открывайте перевод целиком под текстом. Слова можно отправлять в тренажёр. После чтения — тест на понимание.'),
-      h('div', { class: 'row between wrap reading-bar' }, seg, h('span', { class: 'muted small' }, 'Прочитано ' + done + ' из ' + EG.data.texts.length)),
+      h('div', { class: 'row between wrap reading-bar' }, seg, h('span', { class: 'muted small' }, 'Пройдено ' + done + ' из ' + EG.data.texts.length)),
       grid);
   };
 

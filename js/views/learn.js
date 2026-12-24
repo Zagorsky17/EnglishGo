@@ -27,12 +27,13 @@
   function lessonRow(l) {
     var rec = EG.state.lessons.get(l.id);
     var learned = l.items.filter(EG.progress.isLearned).length;
-    return h('a', { class: 'list-row' + (rec ? ' done' : ''), href: '#/lesson/' + l.id },
+    var link = h('a', { class: 'list-row' + (rec ? ' done' : ''), href: '#/lesson/' + l.id },
       h('span', { class: 'row-ic' }, rec ? icon('check') : h('span', { class: 'emoji' }, (EG.data.topics[l.topic] || {}).emoji || '•')),
       h('span', { class: 'row-main' }, h('strong', null, l.title),
         h('span', { class: 'muted small' }, l.items.length + ' ' + EG.util.plural(l.items.length, 'выражение', 'выражения', 'выражений') +
-          ' · изучено ' + learned + (rec ? ' · результат ' + rec.score + '%' : ''))),
+          ' · изучено ' + learned + (EG.progress.hasResult(rec) ? ' · результат ' + rec.score + '%' : ''))),
       EG.ui.levelBadge(l.level));
+    return EG.ui.completionCard(link, 'lesson', l.id, rec);
   }
 
   EG.views.today = function (root) {
@@ -124,8 +125,8 @@
         h('p', null, topic.intro || ''),
         tip ? h('div', { class: 'tip' }, h('strong', null, icon('bulb'), 'Для разговора'), h('p', null, tip)) : null,
         h('div', { class: 'row gap wrap' },
-          h('a', { class: 'btn primary', href: '#/lesson/' + l.id + '/start' }, rec ? 'Пройти ещё раз' : 'Начать урок', icon('arrow')),
-          rec ? h('span', { class: 'muted small' }, 'Пройден · лучший результат ' + rec.score + '%') : null)),
+          h('a', { class: 'btn primary', href: '#/lesson/' + l.id + '/start' }, EG.progress.hasResult(rec) ? 'Пройти ещё раз' : 'Начать урок', icon('arrow')),
+          rec ? h('span', { class: 'muted small' }, rec.completions === 0 ? 'Пройдено' : 'Пройден · лучший результат ' + rec.score + '%') : null)),
       h('section', { class: 'card' },
         h('h3', { class: 'card-title' }, 'Выражения урока'),
         h('div', { class: 'phrase-list' }, items.map(function (it) {
