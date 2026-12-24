@@ -71,16 +71,16 @@
   }
 
   /** Состав сессии: сначала слова «к повторению», затем новые, затем ближайшие по сроку; выученные — только в крайнем случае. */
-  function buildSession(level, size) {
+  function buildSession(level, size, mode) {
     size = size || SESSION_SIZE;
     var now = Date.now();
-    var all = level === 'all';
+    var mixed = mode !== 'free';
     var pool = poolFor(level);
     var due = [], fresh = [], waiting = [], learned = [];
     pool.forEach(function (w) {
       var r = rec(w.id);
       if (!r) fresh.push(w);
-      else if (all && r.box >= LEARNED_BOX) learned.push(w);
+      else if (mixed && r.box >= LEARNED_BOX) learned.push(w);
       else if (r.due <= now) due.push(w);
       else if (r.box < LEARNED_BOX) waiting.push(w);
       else learned.push(w);
@@ -88,11 +88,11 @@
     // невыученные раньше выученных, затем по сроку
     due.sort(function (a, b) {
       var ra = rec(a.id), rb = rec(b.id);
-      if (all) return ra.box - rb.box || ra.due - rb.due;
+      if (mixed) return ra.box - rb.box || ra.due - rb.due;
       return (ra.box >= LEARNED_BOX) - (rb.box >= LEARNED_BOX) || ra.due - rb.due;
     });
-    // В общем режиме перемешиваем все блоки, в свободной тренировке сохраняем порядок по частотности.
-    if (all) fresh = EG.util.shuffle(fresh);
+    // Для словаря и уровня перемешиваем весь набор до отбора. В свободной тренировке сохраняем порядок по частотности.
+    if (mixed) fresh = EG.util.shuffle(fresh);
     else fresh.sort(function (a, b) {
       return EG.util.levelIndex(b.level) - EG.util.levelIndex(a.level) || a.rank - b.rank || a.order - b.order;
     });
@@ -103,12 +103,12 @@
     var out = [];
     function take(list, n) { while (list.length && out.length < size && n-- > 0) out.push(list.shift()); }
     take(due, size - Math.min(NEW_MIN, fresh.length));
-    take(fresh, all ? size : NEW_MAX);
+    take(fresh, mixed ? size : NEW_MAX);
     take(due, size);
     take(waiting, size);
     take(fresh, size);
-    // В общем режиме после последнего слова можно повторять, даже если срок ещё не наступил.
-    if (!all || !out.length) take(learned, size);
+    // После последнего слова уровня или словаря можно повторять, даже если срок ещё не наступил.
+    if (!mixed || !out.length) take(learned, size);
     return EG.util.shuffle(out);
   }
 

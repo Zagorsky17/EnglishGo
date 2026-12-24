@@ -297,11 +297,16 @@ async function checkBackup() {
   if ((await EG.db.getAll('answers')).length !== 2) err('history overwritten after restore');
 }
 
-// Один и тот же словарь в блоках и общем режиме, включая последнее слово и досрочное повторение.
+// Один и тот же словарь в блоках, на уровне и в общем режиме, включая последнее слово и досрочное повторение.
 async function checkPractice() {
   const assert = require('node:assert/strict');
   const { wordTrainer: wt, progress, state, data } = EG;
   for (const level of EG.LEVELS) {
+    const pool = wt.units(level).flatMap(u => u.words);
+    const mixed = wt.buildSession(level);
+    assert.equal(new Set(mixed).size, wt.SESSION_SIZE);
+    assert.ok(mixed.every(w => w.level === level));
+    assert.deepEqual(new Set(wt.buildSession(level, pool.length)), new Set(pool));
     for (const block of wt.units(level)) {
       const expected = [...block.words];
       const list = wt.unitSession(block);
@@ -310,6 +315,15 @@ async function checkPractice() {
       assert.deepEqual([...block.words], expected);
     }
   }
+  // Фиксируем перемешивание, чтобы отличить выбор из всего уровня от первых 20 слов.
+  const shuffle = EG.util.shuffle;
+  EG.util.shuffle = list => [...list].reverse();
+  try {
+    const tail = wt.poolFor('A2').at(-1);
+    assert.ok(wt.buildSession('A2').includes(tail));
+    assert.ok(!wt.buildSession('A2', wt.SESSION_SIZE, 'free').includes(tail));
+  } finally { EG.util.shuffle = shuffle; }
+
   const unit = wt.unit('C1', 1);
   const [hard, easy] = unit.words;
   const all = wt.buildSession('all', data.words.length);
@@ -325,16 +339,22 @@ async function checkPractice() {
   assert.equal(session.length, wt.SESSION_SIZE);
   assert.ok(session.includes(hard) && !session.includes(easy));
   assert.equal(wt.unitStats(unit).learning, 2);
+  assert.ok(wt.buildSession('C1').includes(hard));
+  assert.equal(wt.counts('C1').learning, 2);
 
   for (const w of data.words) {
     if (w !== hard) state.words.set(w.id, { id: w.id, box: 4, due: Date.now() + 86400000 });
   }
   assert.equal(wt.buildSession('all').length, 1);
   assert.deepEqual([...wt.unitSession(unit)], [hard]);
+  assert.deepEqual([...wt.buildSession('C1')], [hard]);
   for (let i = 0; i < wt.LEARNED_BOX; i++) await wt.grade(hard.id, true, 1000);
   assert.equal(wt.unitStats(unit).learned, unit.words.length);
   assert.equal(wt.counts().learned, data.words.length);
   assert.equal(wt.dueAll().length, 0);
+  const levelReview = wt.buildSession('C1');
+  assert.equal(levelReview.length, wt.SESSION_SIZE);
+  assert.ok(levelReview.every(w => w.level === 'C1' && wt.isLearned(w.id)));
   const blockReview = wt.unitSession(unit);
   assert.deepEqual(new Set(blockReview), new Set(unit.words));
   const review = wt.buildSession('all');
@@ -342,7 +362,9 @@ async function checkPractice() {
   await wt.grade(blockReview[0].id, false, 1000);
   assert.deepEqual([...wt.unitSession(unit)], [blockReview[0]]);
   assert.deepEqual([...wt.buildSession('all')], [blockReview[0]]);
+  assert.deepEqual([...wt.buildSession('C1')], [blockReview[0]]);
   assert.equal(wt.unitStats(unit).learned, unit.words.length - 1);
+  assert.equal(wt.counts('C1').learning, 1);
 
   state.words.clear();
   const lesson = data.lessons[0].id, text = data.texts[0].id;
@@ -352,6 +374,7 @@ async function checkPractice() {
   assert.equal(wt.nextUnit().n, 2);
   const skipped = wt.unit('A1', 1);
   assert.deepEqual(new Set(wt.unitSession(skipped)), new Set(skipped.words));
+  assert.ok(wt.buildSession('A1', data.words.length).includes(skipped.words[0]));
   assert.equal(wt.counts().fresh, data.words.length);
   assert.equal(progress.overallProgress().lessonsDone, 1);
   assert.equal(progress.overallProgress().dlgDone, 1);
