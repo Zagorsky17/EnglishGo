@@ -112,6 +112,7 @@
   /**
    * Короткая сессия упражнений.
    * opts: { title, exitHref, onAnswer(ex, ok), finish: { title, actions:[{label, href, primary}] } }
+   * opts.test задаёт разбор, подбор замены и итог теста фиксированной длины.
    * Возвращает функцию очистки (снимает обработчик клавиш).
    */
   function run(root, items, opts) {
@@ -141,6 +142,7 @@
     }
 
     function next() {
+      window.scrollTo(0, 0);
       keyHandler = null;
       foot.replaceChildren();
       if (pos >= queue.length) return finish();
@@ -154,7 +156,7 @@
       else if (ex.type === 'fix') body = fixView(ex);
       else body = choiceView(ex);
       stage.replaceChildren(h('div', { class: 'card gr-card enter' },
-        h('div', { class: 'ex-label' }, TYPE_LABEL[ex.type] || '', ex.retry ? h('span', { class: 'gr-again' }, 'ещё раз') : null),
+        !opts.test ? h('div', { class: 'ex-label' }, TYPE_LABEL[ex.type] || '', ex.retry ? h('span', { class: 'gr-again' }, 'ещё раз') : null) : null,
         body));
     }
 
@@ -178,7 +180,7 @@
       var opts2 = shuffle(ex.options);
       var right = ex.options[0];
       var btns = [];
-      var isEn = ex.type === 'choose' || ex.type === 'situation';
+      var isEn = ex.type === 'choose' || ex.type === 'situation' || ex.type === 'tense';
       var list = h('div', { class: 'options' + (isEn ? ' en' : '') }, opts2.map(function (o, i) {
         var b = h('button', { class: 'option', type: 'button', onclick: function () { pick(i); } },
           h('span', { class: 'opt-key' }, String(i + 1)), h('span', { class: 'opt-text', lang: isEn ? 'en' : null }, o));
@@ -198,6 +200,7 @@
         // в задании с пропуском показываем фразу целиком
         if (ex.type === 'choose') EG.ui.fill(q, mark(ex.text, right), speak(ex.text.replace('___', right)));
         showBtn.disabled = true;
+        if (opts.test) stage.firstElementChild.replaceChildren(q);
         answered(ex, ok, i >= 0 ? opts2[i] : '', right);
       }
       var showBtn = h('button', { class: 'btn ghost', type: 'button', onclick: function () { pick(-1); } }, 'Показать ответ');
@@ -205,7 +208,7 @@
         var n = parseInt(e.key, 10);
         if (n >= 1 && n <= btns.length) { e.preventDefault(); pick(n - 1); }
       };
-      return [h('p', { class: 'prompt' }, TYPE_PROMPT[ex.type]), q, ruToggle(ex), list,
+      return [!opts.test ? h('p', { class: 'prompt' }, TYPE_PROMPT[ex.type]) : null, q, ruToggle(ex), list,
         h('div', { class: 'row gap wrap gr-actions' }, showBtn)];
     }
 
@@ -287,22 +290,31 @@
     function answered(ex, ok, user, right, note) {
       keyHandler = null;
       if (!ex.retry) { if (ok) firstOk++; }
+      if (opts.test) ex.correct = ok;
       if (opts.onAnswer) { try { opts.onAnswer(ex, ok); } catch (e) { console.error(e); } }
-      if (!ok && !ex.retry) queue.push(Object.assign({}, ex, { retry: true }));
+      if (!ok && !ex.retry) {
+        if (opts.test) opts.test.reinforce(queue, pos);
+        else queue.push(Object.assign({}, ex, { retry: true }));
+      }
       var tone = ok ? 'good' : 'bad';
+      const verdict = !ok ? 'Не совсем' : ex.retry ? 'Теперь верно!' : 'Верно!';
       var btn = h('button', { class: 'btn primary block', type: 'button', onclick: go }, pos + 1 >= queue.length ? 'Завершить' : 'Дальше', icon('arrow'));
       function go() { pos++; next(); }
       foot.replaceChildren(h('div', { class: 'feedback gr-fb ' + tone },
-        h('div', { class: 'fb-head' }, h('span', { class: 'fb-verdict ' + tone }, icon(ok ? 'check' : 'bulb'), ok ? (ex.retry ? 'Теперь верно!' : 'Верно!') : 'Не совсем')),
+        h('div', { class: 'fb-head' }, h('span', { class: 'fb-verdict ' + tone }, icon(ok ? 'check' : 'bulb'), verdict, ok && opts.test ? right : null)),
         !ok ? h('p', { class: 'fb-answer' }, h('span', { class: 'muted' }, 'Правильно: '), h('strong', { lang: /[a-z]/i.test(right) ? 'en' : null }, right)) : null,
         ex.ru ? h('p', { class: 'gr-ex-ru' }, h('span', { class: 'muted' }, 'Перевод: '), ex.ru) : null,
-        ex.explain ? h('p', { class: 'gr-explain' }, ex.explain) : null,
+        opts.test && !ok ? opts.test.feedback(ex, user) : ex.explain ? h('p', { class: 'gr-explain' }, ex.explain) : null,
         note ? h('p', { class: 'muted small' }, note) : null,
-        !ok && !ex.retry ? h('p', { class: 'muted small' }, 'Ничего страшного — это задание вернётся в конце.') : null
+        !ok && !ex.retry && !opts.test ? h('p', { class: 'muted small' }, 'Ничего страшного — это задание вернётся в конце.') : null
       ), btn);
       keyHandler = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
       setTimeout(function () { try { btn.focus({ preventScroll: true }); } catch (e) { /* нет фокуса */ } }, 30);
-      if (EG.ui.scrollToEnd) EG.ui.scrollToEnd(foot);
+      if (opts.test) {
+        window.scrollTo(0, 0);
+        const nav = document.getElementById('bottom-nav');
+        if (foot.getBoundingClientRect().bottom > innerHeight - nav.offsetHeight) foot.scrollIntoView({ block: 'start' });
+      } else if (EG.ui.scrollToEnd) EG.ui.scrollToEnd(foot);
     }
 
     function finish() {
@@ -314,10 +326,12 @@
       var f = opts.finish || {};
       stage.replaceChildren(h('div', { class: 'card gr-card gr-finish enter' },
         h('h2', null, f.title || 'Готово!'),
-        h('p', { class: 'gr-finish-score' }, h('strong', null, firstOk + ' из ' + firstTotal), ' с первого раза'),
-        h('p', { class: 'muted' }, mood),
+        h('p', { class: 'gr-finish-score' }, h('strong', null, firstOk + ' из ' + firstTotal), opts.test ? ' верно' : ' с первого раза'),
+        h('p', { class: 'muted' }, opts.test ? opts.test.summary(queue) : mood),
         h('div', { class: 'row gap wrap gr-actions' }, (f.actions || [{ label: 'К грамматике', href: '#/grammar', primary: true }]).map(function (a) {
-          return h('a', { class: 'btn' + (a.primary ? ' primary' : ' ghost'), href: a.href }, a.label);
+          const cls = 'btn' + (a.primary ? ' primary' : ' ghost');
+          return a.href === location.hash ? h('button', { type: 'button', class: cls, onclick: EG.router.refresh }, a.label)
+            : h('a', { class: cls, href: a.href }, a.label);
         }))));
       foot.replaceChildren();
       if (opts.onFinish) { try { opts.onFinish({ correct: firstOk, total: firstTotal }); } catch (e) { console.error(e); } }

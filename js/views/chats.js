@@ -91,9 +91,8 @@
     });
 
     function insert(txt) {
-      var p = input.selectionStart || input.value.length;
-      input.value = input.value.slice(0, p) + txt + input.value.slice(p);
-      input.focus();
+      input.setRangeText(txt, input.selectionStart, input.selectionEnd, 'end');
+      input.dispatchEvent(new Event('input'));
     }
 
     function later(fn, ms) { var t = setTimeout(function () { if (alive) fn(); }, ms); timers.push(t); }
@@ -197,7 +196,7 @@
           h('span', { class: 'intent-text' }, node.reply.intent));
         intentEl.classList.remove('hidden', 'open');
       } else intentEl.classList.add('hidden');
-      if (on) { shownAt = Date.now(); setTimeout(function () { input.focus(); }, 50); }
+      if (on) shownAt = Date.now();
     }
 
     function typingDelay(text) { return Math.min(2600, 700 + text.length * 35); }
@@ -279,6 +278,7 @@
     function toggleQuick() {
       var node = ep && rec && ep.nodes[rec.nodeId];
       if (!node || !node.reply || busy) return;
+      input.blur();
       if (!quick.classList.contains('hidden')) { quick.classList.add('hidden'); return; }
       usedHint = true;
       quick.replaceChildren.apply(quick, EG.dialogue.hintOptions(node.reply).map(function (o) {
@@ -297,6 +297,7 @@
       if (ev.verdict === 'russian') { EG.ui.toast(ev.message, 'warn'); return; }
       if (ev.verdict === 'empty') return;
       var ms = Date.now() - shownAt;
+      input.blur();
       input.value = ''; input.style.height = 'auto';
       quick.classList.add('hidden'); emojiPanel.classList.add('hidden');
 

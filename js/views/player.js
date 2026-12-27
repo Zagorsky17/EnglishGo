@@ -283,13 +283,13 @@
     }
 
     function typedInput(ex, check, placeholder) {
-      var input = h('input', { type: 'text', class: 'input big', placeholder: placeholder || 'Ваш ответ по-английски…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'data-autofocus': true, lang: 'en' });
+      var input = h('input', { type: 'text', class: 'input big', placeholder: placeholder || 'Ваш ответ по-английски…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'data-autofocus': ex.type !== 'turn', lang: 'en' });
       var hintLevel = 0;
       var hintEl = h('p', { class: 'hint muted' });
       function submit() {
         if (locked) return;
         var v = input.value.trim();
-        if (!v) { input.focus(); input.classList.add('shake'); setTimeout(function () { input.classList.remove('shake'); }, 400); return; }
+        if (!v) { if (ex.type !== 'turn') input.focus(); input.classList.add('shake'); setTimeout(function () { input.classList.remove('shake'); }, 400); return; }
         input.disabled = true;
         check(v);
       }

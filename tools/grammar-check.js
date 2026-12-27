@@ -22,7 +22,8 @@ const files = ['js/storage.js', 'js/database.js', 'js/state.js', 'js/exercises.j
 for (const f of files) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 // DOM нет — хватает заглушек: при загрузке модуль только берёт ссылки на хелперы
 vm.runInContext('EG.ui = { h: function () { return {}; }, icon: function () { return {}; } };', ctx);
-for (const f of ['grammar/grammar-data.js', 'grammar/grammar-ui.js', 'grammar/grammar.js']) {
+for (const f of ['grammar/grammar-data.js', 'grammar/grammar-ui.js', 'grammar/grammar.js',
+  'tenses/tenses-data.js', 'gtoday/gtoday-data.js', 'grammar/tense-bank.js', 'grammar/tense-test.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const EG = ctx.EG;
@@ -132,6 +133,64 @@ L.store.load().then(() => {
   const mix = L.mixItems();
   if (!mix.length || mix.length > 8) err('mixItems size', mix.length);
   if (L.mastery(null) !== 0 || L.status(null).key !== 'new') err('empty record status');
+
+  // Распознавание времён учитывается независимо от прогресса одноимённого урока.
+  const assert = require('node:assert/strict');
+  const drill = G.tenseTest, pool = G.tenseBank();
+  const byId = EG.tenses.data.byId;
+  assert.ok(pool.length >= 1000);
+  assert.equal(new Set(pool.map(x => G.ui.plain(x.text).toLowerCase())).size, pool.length);
+  for (const x of pool) {
+    assert.ok(byId[x.tense] && x.scene && x.explain && /[а-яё]/i.test(x.ru), x.text);
+    assert.match(x.text, /^[^\[\]]*\[[^\[\]]+\][^\[\]]*$/);
+    assert.doesNotMatch(x.text + x.ru, /undefined|\||  /);
+    assert.doesNotMatch(x.text, /[а-яё]/i);
+    assert.match(x.ru, /^«?[А-ЯЁ].*[.!?]$/);
+    assert.ok(x.text.split(' ').length <= 20, x.text);
+  }
+  for (const id of Object.keys(byId)) assert.ok(pool.filter(x => x.tense === id).length >= 80);
+  vm.runInContext('let seed=73; Math.random=()=> (seed=(1664525*seed+1013904223)>>>0)/4294967296', ctx);
+  function checkRound(q) {
+    assert.equal(q.length, 20);
+    assert.equal(new Set(q.map(x => x.scene)).size, 20);
+    assert.equal(new Set(q.map(x => x.tense)).size, 12);
+    q.forEach((x, i) => {
+      assert.equal(x.options[0], byId[x.tense].name);
+      assert.equal(new Set(x.options).size, 4);
+      assert.ok(x.options.every(name => EG.tenses.data.list.some(t => t.name === name)));
+      assert.notEqual(x.tense, q[i-1]?.tense);
+      assert.ok(q.filter(y => y.tense === x.tense).length <= 5);
+    });
+  }
+  const firstRound = drill.plan();
+  checkRound(firstRound);
+  const target = firstRound.find(x => x.tense === 'past-simple');
+  const attempts = rec.attempts;
+  function frequency() {
+    let count = 0;
+    for (let i = 0; i < 80; i++) {
+      const q = drill.plan();
+      checkRound(q);
+      count += q.filter(x => x.tense === target.tense).length;
+      for (let pos = 0; pos < 20; pos++) drill.reinforce(q, pos);
+      checkRound(q);
+    }
+    return count / 80;
+  }
+  const initial = frequency();
+  for (let i = 0; i < 10; i++) L.record(target, false);
+  const weak = frequency();
+  for (let i = 0; i < 10; i++) L.record(target, true);
+  const recovered = frequency();
+  assert.ok(weak > initial + 1 && weak > recovered + 1, [initial, weak, recovered].join(', '));
+  const result = drill.progress().find(x => x.t.id === target.tense);
+  assert.equal(result.n, 10);
+  assert.equal(result.right, 10);
+  assert.equal(result.rec.attempts, 20);
+  assert.equal(result.rec.correct, 10);
+  assert.equal(rec.attempts, attempts);
+  assert.equal(L.mixItems().some(x => x.topic === target.topic), false);
+  console.log('Распознавание времён', pool.length, 'фраз, 240 занятий. Частота Past Simple', initial, weak, recovered);
 
   console.log('topics', JSON.stringify(counts), 'exercises', exN);
   if (errors) { console.log(errors + ' error(s)'); process.exit(1); }

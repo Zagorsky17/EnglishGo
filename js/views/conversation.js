@@ -214,10 +214,11 @@
       function submit() {
         if (sent) return;
         var ev = EG.dialogue.evaluateTurn(turn, input.value);
-        if (ev.verdict === 'empty' || ev.verdict === 'russian') { EG.ui.toast(ev.message, 'warn'); input.focus(); return; }
+        if (ev.verdict === 'empty' || ev.verdict === 'russian') { EG.ui.toast(ev.message, 'warn'); return; }
         done(input.value.trim(), ev);
       }
       function showHints() {
+        input.blur();
         if (usedHint) return;
         usedHint = true;
         hintsBox.classList.remove('hidden');
@@ -237,6 +238,7 @@
       function done(text, ev) {
         if (sent) return;
         sent = true;
+        input.blur();
         input.disabled = true;
         controls.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
         keyHandler = null;
@@ -285,7 +287,6 @@
           h('button', { class: 'btn ghost', onclick: giveUp }, 'Не знаю')),
         h('p', { class: 'muted small' }, 'Enter — отправить, Shift+Enter — новая строка.'),
         hintsBox);
-      setTimeout(function () { input.focus({ preventScroll: true }); }, 60);
       scroll();
     }
 
