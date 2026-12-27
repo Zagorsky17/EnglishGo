@@ -143,7 +143,7 @@
     var nameInput = h('input', { class: 'input', type: 'text', maxlength: 30, value: EG.storage.get('name'), placeholder: 'Как к вам обращаться', onchange: function () { EG.storage.set('name', nameInput.value.trim()); } });
 
     root.append(
-      EG.ui.pageHead('Настройки'),
+      EG.ui.pageHead('Настройки', 'EnglishGo · версия 1.4.1'),
       h('div', { class: 'grid-2' },
         h('section', { class: 'card' },
           h('h3', { class: 'card-title' }, 'Обучение'),
