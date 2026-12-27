@@ -137,3 +137,29 @@ mark.gr-key { background: var(--mark); color: inherit; padding: 0 1px; border-ra
   .gr-q { font-size: 1.2rem; }
   .gr-cta .btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* Определение времени */
+.gr-test { border-color: var(--accent); }
+.gr-test-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.gr-test-head > div { flex: 1 1 320px; }
+.gr-test-head h2 { margin: 0; font-size: 1.2rem; }
+.gr-test-head p, .gr-analysis p { margin: 4px 0 0; }
+.gr-test .gr-fold, .gr-finish .gr-fold { margin-top: 14px; text-align: left; }
+.gr-tense-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr)); gap: 12px 20px; }
+.gr-tense-row { display: grid; gap: 4px 10px; grid-template-columns: 1fr auto; align-items: center; min-height: 48px; color: var(--text); }
+.gr-tense-row:hover strong { color: var(--accent); }
+.gr-tense-row .bar { grid-column: 1 / -1; height: 6px; }
+.gr-test-run .gr-q > span { flex: 1 1 180px; }
+.gr-test-run .option { min-height: 48px; }
+.gr-test-run .gr-contrast { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; }
+.gr-test-run .gr-ex { padding-bottom: 0; }
+@media (min-width: 560px) {
+  .gr-test-run .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 559px) {
+  .gr-test-head .btn { width: 100%; }
+  .gr-tense-row { grid-template-columns: 1fr; }
+  .gr-test-run .gr-q { font-size: 1.1rem; }
+  .gr-test-run .option { padding: 8px 10px; }
+  .gr-test-run .gr-actions .btn { flex: 1 1 auto; }
+}
