@@ -150,6 +150,8 @@ mark.gr-key { background: var(--mark); color: inherit; padding: 0 1px; border-ra
 .gr-tense-row:hover strong { color: var(--accent); }
 .gr-tense-row .bar { grid-column: 1 / -1; height: 6px; }
 .gr-test-run .gr-q > span { flex: 1 1 180px; }
+.gr-test-run .gr-card .gr-fold { background: var(--surface-2); margin-bottom: 12px; }
+.gr-test-run .gr-card .gr-fold > summary { min-height: 48px; }
 .gr-test-run .option { min-height: 48px; }
 .gr-test-run .gr-contrast { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; }
 .gr-test-run .gr-ex { padding-bottom: 0; }

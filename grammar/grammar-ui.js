@@ -208,7 +208,8 @@
         var n = parseInt(e.key, 10);
         if (n >= 1 && n <= btns.length) { e.preventDefault(); pick(n - 1); }
       };
-      return [!opts.test ? h('p', { class: 'prompt' }, TYPE_PROMPT[ex.type]) : null, q, ruToggle(ex), list,
+      return [!opts.test ? h('p', { class: 'prompt' }, TYPE_PROMPT[ex.type]) : null, q, ruToggle(ex),
+        opts.test ? opts.test.hint(ex) : null, list,
         h('div', { class: 'row gap wrap gr-actions' }, showBtn)];
     }
 
@@ -301,7 +302,7 @@
       var btn = h('button', { class: 'btn primary block', type: 'button', onclick: go }, pos + 1 >= queue.length ? 'Завершить' : 'Дальше', icon('arrow'));
       function go() { pos++; next(); }
       foot.replaceChildren(h('div', { class: 'feedback gr-fb ' + tone },
-        h('div', { class: 'fb-head' }, h('span', { class: 'fb-verdict ' + tone }, icon(ok ? 'check' : 'bulb'), verdict, ok && opts.test ? right : null)),
+        h('div', { class: 'fb-head' }, h('span', { class: 'fb-verdict ' + tone }, icon(ok ? 'check' : 'bulb'), verdict, ok && opts.test ? ' ' + right : null)),
         !ok ? h('p', { class: 'fb-answer' }, h('span', { class: 'muted' }, 'Правильно: '), h('strong', { lang: /[a-z]/i.test(right) ? 'en' : null }, right)) : null,
         ex.ru ? h('p', { class: 'gr-ex-ru' }, h('span', { class: 'muted' }, 'Перевод: '), ex.ru) : null,
         opts.test && !ok ? opts.test.feedback(ex, user) : ex.explain ? h('p', { class: 'gr-explain' }, ex.explain) : null,

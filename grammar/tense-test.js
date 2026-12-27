@@ -63,6 +63,12 @@
     if (slot !== -1) queue[slot] = question(EG.tenses.data.byId[id], queue, false);
   }
 
+  function hint(ex) {
+    const t = EG.tenses.data.byId[ex.tense];
+    const pair = t.ex.find(([text]) => U.plain(text) !== ex.key);
+    return U.fold('Подсказка', [h('p', null, t.ru), U.example(pair)]);
+  }
+
   function feedback(ex, user) {
     const t = EG.tenses.data.byId[ex.tense];
     const verb = ex.text.match(/\[([^\]]+)\]/)[1];
@@ -117,7 +123,7 @@
     const box = h('div', { class: 'gr-test-run' });
     root.append(box);
     return U.run(box, plan(), {
-      title: 'Определите время', onAnswer: record, test: { reinforce, feedback, summary },
+      title: 'Определите время', onAnswer: record, test: { reinforce, hint, feedback, summary },
       finish: { title: 'Тест завершён', actions: [
         { label: 'Ещё 20 заданий', href: route, primary: true },
         { label: 'К грамматике', href: '#/grammar' }

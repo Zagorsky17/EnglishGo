@@ -147,6 +147,10 @@ L.store.load().then(() => {
     assert.doesNotMatch(x.text, /[а-яё]/i);
     assert.match(x.ru, /^«?[А-ЯЁ].*[.!?]$/);
     assert.ok(x.text.split(' ').length <= 20, x.text);
+    const t = byId[x.tense];
+    const pair = t.ex.find(([text]) => G.ui.plain(text) !== G.ui.plain(x.text));
+    assert.ok(t.ru && pair?.[0] && pair[1], 'Нет отдельного примера для ' + x.text);
+    assert.doesNotMatch([t.ru, ...pair].join(' '), /(?:Past|Present|Future) (?:Simple|Continuous|Perfect)/i);
   }
   for (const id of Object.keys(byId)) assert.ok(pool.filter(x => x.tense === id).length >= 80);
   vm.runInContext('let seed=73; Math.random=()=> (seed=(1664525*seed+1013904223)>>>0)/4294967296', ctx);
