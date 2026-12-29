@@ -21,7 +21,7 @@ const err = (...a) => { errors++; console.log('ERR', ...a); };
 
 const times = new Set(D.times.map(x => x.id));
 const aspects = new Set(D.aspects.map(x => x.id));
-const TL = new Set(['habit', 'point', 'span', 'upto', 'spanUpto']);
+const TL = { continuous: 'span', perfect: 'upto', perfcont: 'spanUpto' };
 const cells = new Set();
 const ids = new Set();
 
@@ -39,8 +39,10 @@ for (const t of D.list) {
   if (!aspects.has(t.aspect)) err(w, 'неизвестный aspect', t.aspect);
   const key = t.time + '/' + t.aspect;
   if (cells.has(key)) err(w, 'клетка занята дважды', key); cells.add(key);
-  for (const f of ['name', 'ru', 'pitfall', 'level']) if (!t[f]) err(w, 'нет поля', f);
-  if (!TL.has(t.tl)) err(w, 'неизвестная схема tl', t.tl);
+  for (const f of ['name', 'ru', 'pitfall', 'level', 'tlCaption']) if (!t[f]) err(w, 'нет поля', f);
+  const expected = t.aspect === 'simple' ? (t.time === 'present' ? 'habit' : 'point') : TL[t.aspect];
+  if (t.tl !== expected) err(w, 'неверная схема', t.tl);
+  if (D.list.some(x => t.tlCaption?.includes(x.name))) err(w, 'подпись раскрывает ответ');
   if (!Array.isArray(t.when) || t.when.length < 2) err(w, 'when: нужно хотя бы 2 пункта');
   if (!Array.isArray(t.formula) || t.formula.length !== 3) err(w, 'formula: нужно [+, −, ?]');
   else if (!/\?$/.test(t.formula[2])) err(w, 'formula[2] — вопрос должен заканчиваться «?»');
