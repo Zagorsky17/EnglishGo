@@ -43,6 +43,25 @@
 
   function backLink(href, label) { return h('a', { class: 'back-link', href: href }, icon('back'), label); }
 
+  function directionPicker(onChange) {
+    var current = EG.storage.get('wordDirection');
+    var choices = [
+      ['ru-en', 'RU → EN', 'С русского на английский'],
+      ['en-ru', 'EN → RU', 'С английского на русский'],
+      ['mix', 'Вперемешку', 'Оба направления вперемешку']
+    ];
+    return h('div', { class: 'segmented word-direction', role: 'radiogroup', 'aria-label': 'Направление перевода' },
+      choices.map(function ([id, label, title]) {
+        return h('label', { title: title },
+          h('input', { class: 'visually-hidden', type: 'radio', name: 'wordDirection', value: id,
+            checked: current === id, 'aria-label': title, onchange: function () {
+              EG.storage.set('wordDirection', id);
+              if (onChange) onChange();
+            } }),
+          h('span', null, label));
+      }));
+  }
+
   function practiceButton(href, learned, level) {
     return h('a', { class: 'btn primary', href: href }, icon(learned ? 'review' : 'arrow'),
       (learned ? 'Повторять слова' : 'Учить все слова') + (level ? ' ' + level : ''));
@@ -63,7 +82,8 @@
         h('p', { class: 'muted' }, learned
           ? 'Повторяйте в любое время. Если ошибётесь, слово вернётся в изучение.'
           : 'Выбирайте перевод слов из всех блоков. После ошибки слово появится снова в этом занятии.'),
-        h('p', { class: 'muted small' }, 'До ' + WT().SESSION_SIZE + ' слов за занятие · начато сегодня ' + today)),
+        h('p', { class: 'muted small' }, 'До ' + WT().SESSION_SIZE + ' слов за занятие · начато сегодня ' + today),
+        directionPicker()),
       h('div', { class: 'row gap wrap' },
         practiceButton('#/vocab/all', learned),
         due && !learned ? h('a', { class: 'btn ghost', href: '#/vocab/review' }, icon('review'), 'Повторить ' + words(Math.min(due, WT().REVIEW_SIZE))) : null));
@@ -181,7 +201,8 @@
             ? 'Повторяйте слова ' + level + ' в любое время. После ошибки слово вернётся в изучение.'
             : 'До ' + WT().SESSION_SIZE + ' слов за занятие вперемешку из всех ' + list.length + ' блоков уровня ' + level + '.'),
           h('p', { class: 'muted small' }, 'Изучается ' + c.learning + ' · новых ' + c.fresh + ' · к повторению ' + c.due),
-          EG.ui.bar(c.learned / c.total * 100)),
+          EG.ui.bar(c.learned / c.total * 100),
+          directionPicker()),
         practiceButton('#/vocab/all/' + level, learned, level)),
       h('div', { class: 'row between wrap' },
         h('h2', { class: 'section-title' }, 'По блокам'),
@@ -228,7 +249,8 @@
           h('p', { class: 'muted' }, learned
             ? 'Повторяйте весь блок в любое время. После ошибки слово вернётся в изучение.'
             : 'Учите оставшиеся слова блока. После ошибки слово появится снова. Ответы учитываются и в общем режиме.'),
-          EG.ui.bar(st.learned / st.total * 100)),
+          EG.ui.bar(st.learned / st.total * 100),
+          directionPicker()),
         practiceButton('#/vocab/all/' + level + '/' + n, learned)),
       h('div', { class: 'vocab-modes' },
         action('#/vocab/learn/' + level + '/' + n, '📘', st.fresh ? 'Учить новые слова' : 'Закрепить блок',
@@ -319,6 +341,9 @@
         h('a', { class: 'icon-btn', href: cfg.back, title: 'Завершить', 'aria-label': 'Завершить' }, icon('x')),
         progressEl, counter),
       h('div', { class: 'player-title muted small' }, cfg.title),
+      cfg.chooseDirection ? directionPicker(function () {
+        if (stage.querySelector('.option:enabled')) show();
+      }) : null,
       stage, foot));
 
     function onKey(e) { if (keyHandler && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.altKey) keyHandler(e); }
@@ -367,6 +392,9 @@
     function showChoice(item) {
       var w = item.w, listen = item.kind === 'listen';
       var dir = listen ? 'en-ru' : item.dir;
+      // Применяем выбор и к повторам ошибок, сохраняя исходный порядок для смешанного режима.
+      var direction = cfg.chooseDirection && EG.storage.get('wordDirection');
+      if (direction && direction !== 'mix') dir = direction;
       var q = WT().question(w, dir);
       var en = dir === 'en-ru';
       var btns = [], locked = false;
@@ -646,7 +674,7 @@
     var scope = u ? level + ' · блок ' + u.n : level || 'A1–C1';
     return runSession(root, {
       title: (review ? 'Повторение' : 'Все слова') + ' · ' + scope,
-      back: back, steps: stepsFor(list, 'mix'), words: list, learn: true,
+      back: back, steps: stepsFor(list, 'mix'), words: list, learn: true, chooseDirection: true,
       finishActions: function () {
         var c = u ? WT().unitStats(u) : WT().counts(level);
         return [

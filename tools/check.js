@@ -301,6 +301,13 @@ async function checkBackup() {
 async function checkPractice() {
   const assert = require('node:assert/strict');
   const { wordTrainer: wt, progress, state, data } = EG;
+  assert.equal(EG.storage.get('wordDirection'), 'mix');
+  for (const dir of ['ru-en', 'en-ru', 'mix']) {
+    assert.equal(EG.storage.sanitize({ wordDirection: dir }).wordDirection, dir);
+  }
+  for (const invalid of ['', 'listen', 'type', 'unknown']) {
+    assert.equal(EG.storage.sanitize({ wordDirection: invalid }).wordDirection, undefined);
+  }
   for (const level of EG.LEVELS) {
     const pool = wt.units(level).flatMap(u => u.words);
     const mixed = wt.buildSession(level);

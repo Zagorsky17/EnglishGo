@@ -594,8 +594,8 @@ a.cv-gram:hover { border-color: var(--accent); color: var(--accent); }
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
 .field-label { font-weight: 600; font-size: .92rem; }
 .segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2); }
-.segmented button { border: 0; background: transparent; padding: 7px 14px; border-radius: 9px; font-weight: 600; color: var(--muted); }
-.segmented button.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
+.segmented button, .word-direction span { border: 0; background: transparent; padding: 7px 14px; border-radius: 9px; font-weight: 600; color: var(--muted); }
+.segmented button.active, .word-direction input:checked + span { background: var(--surface); color: var(--accent); box-shadow: var(--shadow); }
 .toggle { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; cursor: pointer; }
 .toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .toggle-ui { width: 44px; height: 26px; border-radius: 99px; background: var(--border); position: relative; flex-shrink: 0; transition: background .2s; }
@@ -839,6 +839,15 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .vocab-plan { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .vocab-plan-text { flex: 1; min-width: 240px; }
 .vocab-plan-text p { margin: 4px 0; }
+.word-direction { max-width: 100%; margin-top: 10px; font-size: .875rem; }
+.word-direction label { flex: 1 1 auto; cursor: pointer; }
+.word-direction span { display: grid; place-items: center; min-height: 48px; padding-inline: 8px; white-space: nowrap; }
+.word-direction input:focus-visible + span { outline: 2px solid var(--accent); }
+.player .word-direction { display: flex; width: fit-content; margin: 0 auto 10px; }
+@media (max-width: 420px) {
+  .word-direction, .player .word-direction { width: 100%; }
+  .word-direction span { padding-inline: 3px; }
+}
 @media (max-width: 520px) {
   .vocab-summary { gap: 14px; }
   .vocab-summary .ring { width: 90px; height: 90px; }
