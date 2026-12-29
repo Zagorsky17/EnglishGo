@@ -22,6 +22,7 @@
     chatFeedback: false,  // в мессенджере показывать разбор сразу после ответа
     chatHintShown: false, // подсказка про значок разбора уже показана
     wordLevel: '',        // уровень в тренажёре слов ('' — по уровню пользователя)
+    wordDirection: 'mix', // «Учить все слова» в словаре, уровне и блоке
     wordMode: 'mix',      // режим свободной тренировки: mix | ru-en | en-ru | type | listen
     onboarded: false
   };
@@ -36,6 +37,7 @@
     });
     if (out.level && EG.LEVELS.indexOf(out.level) === -1) delete out.level;
     if (out.wordLevel && EG.LEVELS.indexOf(out.wordLevel) === -1) delete out.wordLevel;
+    if (!['ru-en', 'en-ru', 'mix'].includes(out.wordDirection)) delete out.wordDirection;
     if (out.wordMode && ['ru-en', 'en-ru', 'mix', 'type', 'listen'].indexOf(out.wordMode) === -1) delete out.wordMode;
     if (out.theme && ['auto', 'light', 'dark'].indexOf(out.theme) === -1) delete out.theme;
     // верхнего предела у цели нет — ограничиваем только снизу, чтобы не делить на ноль в кольцах прогресса
