@@ -155,11 +155,15 @@ mark.gr-key { background: var(--mark); color: inherit; padding: 0 1px; border-ra
 .gr-test-run .option { min-height: 48px; }
 .gr-test-run .gr-contrast { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 10px; }
 .gr-test-run .gr-ex { padding-bottom: 0; }
+.gr-test-run .gr-fold .gr-ex { padding: 0 0 12px; }
 @media (min-width: 560px) {
   .gr-test-run .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 559px) {
   .gr-test-head .btn { width: 100%; }
+  .gr-test-run .gr-card { padding: 12px; }
+  .gr-test-run .gr-ex-en > span { flex: 1 1 150px; }
+  .gr-test-run .tt-tl { margin-inline: -10px; }
   .gr-tense-row { grid-template-columns: 1fr; }
   .gr-test-run .gr-q { font-size: 1.1rem; }
   .gr-test-run .option { padding: 8px 10px; }

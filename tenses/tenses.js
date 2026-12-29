@@ -90,44 +90,58 @@
     return el;
   }
 
-  var TL_NOTE = {
-    habit: 'повторяется регулярно',
-    point: 'одно событие в этот момент',
-    span: 'процесс идёт в этот момент',
-    upto: 'сделано до момента — важен результат',
-    spanUpto: 'длилось вплоть до момента — важна длительность'
-  };
-
-  /** Схема времени: ось «прошлое → будущее», «сейчас» и точка отсчёта. Рисуется через createElementNS (CSP). */
+  /** Точка отсчёта лежит внутри процесса или в конце измеряемого отрезка. */
   function timeline(t) {
-    var Y = 42, NOW = 160;
-    var ref = { past: 80, present: NOW, future: 240 }[t.time];
-    var s = svg('svg', { viewBox: '0 0 320 78', class: 'tt-tl-svg', role: 'img', 'aria-label': 'Схема на линии времени: ' + TL_NOTE[t.tl] });
-    s.appendChild(svg('line', { x1: 8, y1: Y, x2: 306, y2: Y, class: 'tt-axis' }));
-    s.appendChild(svg('path', { d: 'M306 ' + (Y - 5) + ' L314 ' + Y + ' L306 ' + (Y + 5) + 'z', class: 'tt-axis-head' }));
-    s.appendChild(svg('line', { x1: NOW, y1: Y - 22, x2: NOW, y2: Y + 14, class: 'tt-now' }));
-    s.appendChild(svg('text', { x: NOW, y: 72, class: 'tt-tl-text tt-tl-now' }, 'сейчас'));
-    if (ref !== NOW) {
-      s.appendChild(svg('line', { x1: ref, y1: Y - 22, x2: ref, y2: Y + 14, class: 'tt-ref' }));
-      s.appendChild(svg('text', { x: ref, y: 72, class: 'tt-tl-text' }, t.time === 'past' ? 'тогда' : 'потом'));
+    var now = 160, y = 37;
+    var deadline = t.tl === 'upto' || t.tl === 'spanUpto';
+    var ref = { past: deadline ? 110 : 60, present: now, future: deadline ? 284 : 260 }[t.time];
+    var s = svg('svg', { viewBox: '0 0 320 78', class: 'tt-tl-svg', role: 'img',
+      'aria-label': timeOf(t).title + '. ' + aspectOf(t).idea });
+
+    function label(x, text) {
+      s.appendChild(svg('text', { x: x, y: 15, class: 'tt-tl-text tt-act' }, text));
     }
-    function arrowHead(x) { s.appendChild(svg('path', { d: 'M' + (x - 9) + ' ' + (Y - 6) + ' L' + x + ' ' + Y + ' L' + (x - 9) + ' ' + (Y + 6) + 'z', class: 'tt-act' })); }
+    function tick(x, cls) {
+      s.appendChild(svg('line', { x1: x, y1: 21, x2: x, y2: 54, class: cls }));
+    }
+    s.appendChild(svg('path', { d: 'M6 37H314 M307 32L314 37L307 42', class: 'tt-axis' }));
+    s.appendChild(svg('text', { x: 60, y: 71, class: 'tt-tl-text' }, 'прошлое'));
+    s.appendChild(svg('text', { x: now, y: 71, class: 'tt-tl-text tt-tl-now' }, 'сейчас'));
+    s.appendChild(svg('text', { x: 260, y: 71, class: 'tt-tl-text' }, 'будущее'));
+
     if (t.tl === 'habit') {
-      [36, 86, 136, 186, 236, 286].forEach(function (x) { s.appendChild(svg('circle', { cx: x, cy: Y, r: 5, class: 'tt-act' })); });
+      label(now, 'регулярно');
+      [35, 85, 135, 185, 235, 285].forEach(function (x) {
+        s.appendChild(svg('circle', { cx: x, cy: y, r: 5, class: 'tt-act' }));
+      });
     } else if (t.tl === 'point') {
-      s.appendChild(svg('circle', { cx: ref, cy: Y, r: 7, class: 'tt-act' }));
+      label(ref, 'событие');
+      s.appendChild(svg('circle', { cx: ref, cy: y, r: 7, class: 'tt-act' }));
     } else if (t.tl === 'span') {
-      s.appendChild(svg('rect', { x: ref - 42, y: Y - 8, width: 84, height: 16, rx: 8, class: 'tt-band' }));
+      label(ref, 'в процессе');
+      s.appendChild(svg('rect', { x: ref - 42, y: y - 7, width: 84, height: 14, rx: 7, class: 'tt-band' }));
     } else if (t.tl === 'upto') {
-      s.appendChild(svg('line', { x1: ref - 52, y1: Y, x2: ref - 8, y2: Y, class: 'tt-arrow' }));
-      s.appendChild(svg('circle', { cx: ref - 52, cy: Y, r: 7, class: 'tt-act' }));
-      arrowHead(ref);
+      var event = ref - 72;
+      label(event, 'событие');
+      label(ref, 'итог');
+      s.appendChild(svg('circle', { cx: event, cy: y, r: 6, class: 'tt-act' }));
+      s.appendChild(svg('line', { x1: event, y1: y, x2: ref - 10, y2: y, class: 'tt-arrow' }));
+      s.appendChild(svg('path', { d: 'M' + (ref - 12) + ' 31l10 6-10 6z', class: 'tt-act' }));
     } else if (t.tl === 'spanUpto') {
-      s.appendChild(svg('rect', { x: ref - 72, y: Y - 8, width: 64, height: 16, rx: 8, class: 'tt-band' }));
-      arrowHead(ref);
+      if (t.time === 'future') {
+        label(now, 'начало до или после «сейчас»');
+        s.appendChild(svg('rect', { x: 60, y: y - 10, width: ref - 60, height: 7, class: 'tt-band' }));
+        s.appendChild(svg('rect', { x: 200, y: y + 3, width: ref - 200, height: 7, class: 'tt-band' }));
+      } else {
+        label(ref - 48, 'длительность');
+        s.appendChild(svg('rect', { x: ref - 96, y: y - 7, width: 96, height: 14, class: 'tt-band' }));
+      }
     }
-    return h('figure', { class: 'tt-tl' }, s, h('figcaption', { class: 'muted' }, TL_NOTE[t.tl]));
+    if (ref !== now && t.tl !== 'point') tick(ref, 'tt-ref');
+    tick(now, 'tt-now');
+    return h('figure', { class: 'tt-tl' }, s, h('figcaption', { class: 'muted' }, t.tlCaption));
   }
+  T.timeline = timeline;
 
   /* ================= таблица ================= */
 

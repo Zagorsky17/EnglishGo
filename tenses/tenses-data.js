@@ -7,7 +7,7 @@
      ru — суть в двух-трёх словах; when — когда используется (2–3 пункта);
      formula — [+, −, ?]; ex — примеры [английский, перевод]; markers — слова-сигналы;
      vs — главное отличие от похожих времён ({id, text}); pitfall — типичная ошибка;
-     tl — схема на линии времени (см. tenses.js); grammar — id урока в разделе «Грамматика» (если есть). */
+     tl — схема на линии времени; tlCaption — подпись к схеме; grammar — id урока в разделе «Грамматика» (если есть). */
 (function (EG) {
   'use strict';
 
@@ -46,11 +46,11 @@
         { id: 'present-continuous', text: 'Present Simple — обычно: I work from home. Present Continuous — прямо сейчас или временно: I\'m working from home this week.' }
       ],
       pitfall: 'Не теряйте -s у he / she / it: she works. Но после doesn\'t — без -s: she doesn\'t work.',
-      tl: 'habit', grammar: 'present-simple'
+      tl: 'habit', tlCaption: 'Что происходит регулярно?', grammar: 'present-simple'
     },
     {
       id: 'present-continuous', time: 'present', aspect: 'continuous', level: 'A1',
-      name: 'Present Continuous', ru: 'Прямо сейчас, временно',
+      name: 'Present Continuous', ru: 'Процесс сейчас или договорённость на будущее',
       when: ['Действие происходит в момент речи', 'Временная ситуация: на этой неделе, в эти дни', 'Договорённость на ближайшее будущее'],
       formula: ['am / is / are + V-ing', 'am / is / are + not + V-ing', 'Am / Is / Are + подлежащее + V-ing?'],
       ex: [
@@ -64,11 +64,11 @@
         { id: 'future-simple', text: 'Present Continuous о будущем — уже договорились: I\'m seeing the doctor at 5. will — решаю сейчас: I\'ll call the doctor.' }
       ],
       pitfall: 'Глаголы состояния (know, like, want, need, believe, understand) обычно не ставят в -ing: I know, а не I\'m knowing.',
-      tl: 'span', grammar: 'present-continuous'
+      tl: 'span', tlCaption: 'Что происходит сейчас?', grammar: 'present-continuous'
     },
     {
       id: 'present-perfect', time: 'present', aspect: 'perfect', level: 'A2',
-      name: 'Present Perfect', ru: 'Уже сделано — важен результат',
+      name: 'Present Perfect', ru: 'Важен результат или опыт к настоящему моменту',
       when: ['Результат сейчас, а когда именно — неважно', 'Опыт «за жизнь»: ever, never', 'Состояние с прошлого до сейчас: for, since'],
       formula: ['have / has + V3', "haven't / hasn't + V3", 'Have / Has + подлежащее + V3?'],
       ex: [
@@ -82,11 +82,11 @@
         { id: 'present-perfect-continuous', text: 'Present Perfect — итог, сколько сделано: I\'ve written ten emails. Perfect Continuous — процесс, как долго: I\'ve been writing emails all morning.' }
       ],
       pitfall: 'С точным временем в прошлом (yesterday, last year, ago, in 2020) нельзя: I saw him yesterday, а не I have seen him yesterday.',
-      tl: 'upto', grammar: 'present-perfect'
+      tl: 'upto', tlCaption: 'Какой результат есть сейчас?', grammar: 'present-perfect'
     },
     {
       id: 'present-perfect-continuous', time: 'present', aspect: 'perfcont', level: 'B1',
-      name: 'Present Perfect Continuous', ru: 'Длится до сих пор — как долго',
+      name: 'Present Perfect Continuous', ru: 'Длится до сих пор или недавно закончилось',
       when: ['Действие началось в прошлом и длится до сих пор', 'Отвечает на вопрос «как долго?»', 'Недавний процесс, следы которого видны сейчас'],
       formula: ['have / has been + V-ing', "haven't / hasn't been + V-ing", 'Have / Has + подлежащее + been + V-ing?'],
       ex: [
@@ -100,7 +100,7 @@
         { id: 'present-continuous', text: '«Я жду уже час» — по-русски настоящее, а по-английски с for / since нужен Perfect Continuous: I have been waiting, а не I am waiting for an hour.' }
       ],
       pitfall: 'Русское «уже час», «с утра», «третий год» почти всегда подсказывает это время, а не Present Continuous.',
-      tl: 'spanUpto', grammar: 'present-perfect-continuous'
+      tl: 'spanUpto', tlCaption: 'Как долго это уже длится?', grammar: 'present-perfect-continuous'
     },
 
     /* ======================= PAST ======================= */
@@ -121,7 +121,7 @@
         { id: 'past-continuous', text: 'Past Simple — короткое событие: the phone rang. Past Continuous — фон, процесс в тот момент: I was cooking.' }
       ],
       pitfall: 'После did глагол в начальной форме: Did you go? — а не Did you went? То же с didn\'t: I didn\'t see.',
-      tl: 'point', grammar: 'past-simple'
+      tl: 'point', tlCaption: 'Что произошло тогда?', grammar: 'past-simple'
     },
     {
       id: 'past-continuous', time: 'past', aspect: 'continuous', level: 'A2',
@@ -138,11 +138,11 @@
         { id: 'past-simple', text: 'Past Continuous — длинный фон: I was cooking. Past Simple — короткое событие, которое его прервало: when the phone rang.' }
       ],
       pitfall: 'Русское «делал» бывает и тем и другим: процесс в момент — was doing, факт или результат — did.',
-      tl: 'span', grammar: 'past-continuous'
+      tl: 'span', tlCaption: 'Что происходило в тот момент?', grammar: 'past-continuous'
     },
     {
       id: 'past-perfect', time: 'past', aspect: 'perfect', level: 'B1',
-      name: 'Past Perfect', ru: 'Случилось раньше другого прошлого',
+      name: 'Past Perfect', ru: 'Уже произошло к моменту в прошлом',
       when: ['Одно действие в прошлом произошло раньше другого', 'Результат к моменту в прошлом', '«Предпрошедшее» в рассказах и косвенной речи'],
       formula: ['had + V3', "hadn't + V3", 'Had + подлежащее + V3?'],
       ex: [
@@ -156,7 +156,7 @@
         { id: 'past-perfect-continuous', text: 'Past Perfect — итог к моменту: She had run 10 km. Perfect Continuous — как долго длилось: She had been running for an hour.' }
       ],
       pitfall: 'Не ставьте Past Perfect везде, где речь о прошлом, — только когда важно, что одно случилось раньше другого.',
-      tl: 'upto', grammar: 'past-perfect'
+      tl: 'upto', tlCaption: 'Что уже произошло к тому моменту?', grammar: 'past-perfect'
     },
     {
       id: 'past-perfect-continuous', time: 'past', aspect: 'perfcont', level: 'B2',
@@ -174,7 +174,7 @@
         { id: 'present-perfect-continuous', text: 'Это тот же Present Perfect Continuous, только точка отсчёта — не «сейчас», а момент в прошлом.' }
       ],
       pitfall: 'Нужна точка отсчёта в прошлом (before she left, when the bus came). Без неё обычно хватает Past Simple или Past Continuous.',
-      tl: 'spanUpto', grammar: null
+      tl: 'spanUpto', tlCaption: 'Как долго это длилось к тому моменту?', grammar: null
     },
 
     /* ======================= FUTURE ======================= */
@@ -195,7 +195,7 @@
         { id: 'future-continuous', text: 'Future Simple — одно действие или решение: I\'ll call you at 9. Future Continuous — буду в процессе в этот момент: At 9 I\'ll be working.' }
       ],
       pitfall: 'После if / when в значении будущего ставится Present Simple: If it rains, I\'ll stay home — а не If it will rain.',
-      tl: 'point', grammar: 'future-simple'
+      tl: 'point', tlCaption: 'Что произойдёт потом?', grammar: 'future-simple'
     },
     {
       id: 'future-continuous', time: 'future', aspect: 'continuous', level: 'B1',
@@ -213,7 +213,7 @@
         { id: 'future-perfect', text: 'Future Continuous — в этот момент ещё в процессе: At 6 I\'ll be writing the report. Future Perfect — к этому моменту уже готово: By 6 I\'ll have written it.' }
       ],
       pitfall: 'Вопрос Will you be using…? звучит вежливее, чем Will you use…?, — это вопрос о планах, а не просьба.',
-      tl: 'span', grammar: 'future-continuous'
+      tl: 'span', tlCaption: 'Что будет происходить в тот момент?', grammar: 'future-continuous'
     },
     {
       id: 'future-perfect', time: 'future', aspect: 'perfect', level: 'B2',
@@ -231,11 +231,11 @@
         { id: 'future-perfect-continuous', text: 'Future Perfect — итог: I\'ll have read 50 pages. Perfect Continuous — сколько времени: I\'ll have been reading for two hours.' }
       ],
       pitfall: 'Главный сигнал — by («к»): by Monday, by the end of the year. Без «к сроку» обычно хватает will.',
-      tl: 'upto', grammar: 'future-perfect'
+      tl: 'upto', tlCaption: 'Что будет готово к этому сроку?', grammar: 'future-perfect'
     },
     {
       id: 'future-perfect-continuous', time: 'future', aspect: 'perfcont', level: 'C1',
-      name: 'Future Perfect Continuous', ru: 'Сколько будет длиться к моменту',
+      name: 'Future Perfect Continuous', ru: 'Длительность к моменту в будущем',
       when: ['Сколько времени действие будет длиться к моменту в будущем', 'В основном «юбилейные» подсчёты: пять лет как…'],
       formula: ['will have been + V-ing', "won't have been + V-ing", 'Will + подлежащее + have been + V-ing?'],
       ex: [
@@ -248,7 +248,7 @@
         { id: 'future-perfect', text: 'Perfect Continuous — длительность к моменту: will have been running for an hour. Future Perfect — итог: will have run 10 km.' }
       ],
       pitfall: 'В живой речи встречается редко — достаточно узнавать его. Подсказка: by и for в одном предложении.',
-      tl: 'spanUpto', grammar: null
+      tl: 'spanUpto', tlCaption: 'Сколько времени пройдёт с начала действия до этого момента?', grammar: null
     }
   ];
 

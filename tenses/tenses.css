@@ -71,15 +71,14 @@ mark.tt-key { background: var(--mark); color: inherit; padding: 0 2px; border-ra
 .tt-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
 .tt-tl { margin: 0; }
-.tt-tl-svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+.tt-tl-svg { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; }
 .tt-tl figcaption { text-align: center; font-size: .85rem; margin-top: 2px; }
-.tt-axis { stroke: var(--muted); stroke-width: 2; }
-.tt-axis-head { fill: var(--muted); }
+.tt-axis { fill: none; stroke: var(--muted); stroke-width: 1.5; }
 .tt-now { stroke: var(--bad); stroke-width: 2; }
 .tt-ref { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; }
-.tt-tl-text { fill: var(--muted); font-size: 11px; text-anchor: middle; font-family: var(--font); }
+.tt-tl-text { fill: var(--muted); font-size: 15px; text-anchor: middle; font-family: var(--font); }
 .tt-tl-now { fill: var(--bad); font-weight: 700; }
-.tt-act { fill: var(--accent); }
+.tt-act { fill: var(--accent); font-weight: 600; }
 .tt-band { fill: var(--accent); opacity: .55; }
 .tt-arrow { stroke: var(--accent); stroke-width: 3; }
 
@@ -123,5 +122,6 @@ mark.tt-key { background: var(--mark); color: inherit; padding: 0 2px; border-ra
   .tt-nav .btn { flex: 1 1 auto; justify-content: center; }
 }
 @media (max-width: 380px) {
+  .tt-tl-text { font-size: 16px; }
   .tt-row, .tt-aspects { grid-template-columns: 1fr; }
 }

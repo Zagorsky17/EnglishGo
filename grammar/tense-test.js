@@ -66,7 +66,7 @@
   function hint(ex) {
     const t = EG.tenses.data.byId[ex.tense];
     const pair = t.ex.find(([text]) => U.plain(text) !== ex.key);
-    return U.fold('Подсказка', [h('p', null, t.ru), U.example(pair)]);
+    return U.fold('Подсказка', [h('p', null, t.ru), U.example(pair), EG.tenses.timeline(t)]);
   }
 
   function feedback(ex, user) {
