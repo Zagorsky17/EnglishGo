@@ -7,7 +7,6 @@
   var D = EG.data = EG.data || {};
   function A(t, n, note) { return { t: t, n: n, note: note || '' }; }
   function X(t, n, note) { return { t: t, n: n, note: note }; }
-  var DECLINE = ['can not|sorry|busy|unfortunately|no thanks|nah|maybe next time|another time|not really'];
 
   var contacts = [
     { id: 'mia', name: 'Mia', color: '#eab308', role: 'сестра', register: 'casual', about: 'Младшая сестра, учится в Лондоне. Пишет по-простому, любит эмодзи.',
@@ -37,7 +36,7 @@
             distractors: [X('I accept your invitation.', 30, 'Звучит как деловое письмо, а не сообщение другу.')],
             better: "count me in!! 🙌", betterRu: 'Я в деле!! 🙌',
             explain: 'Count me in! — «я с вами!». kickoff — начало матча.',
-            branches: [{ keywords: DECLINE, next: 'x' }] } },
+            branches: [{ keywords: D.chatDecline, next: 'x' }] } },
         c: { them: ['sick', 'meet at the station at 2? ill bring snacks'], ru: ['Круто', 'Встретимся на станции в 2? Я возьму перекус'], next: 'end',
           reply: { intent: 'Согласитесь и скажите, что купите напитки.',
             accepted: [A('perfect, ill get the drinks', 98), A("deal! i'll bring drinks 🥤", 98), A('ok cool, drinks on me', 96), A('sounds good, I will get drinks', 90)],
@@ -181,7 +180,7 @@
             distractors: [],
             better: "I'd love to — thanks for inviting me! 😊", betterRu: 'С удовольствием — спасибо за приглашение! 😊',
             explain: 'I\'d love to / Count me in! — тёплое согласие.',
-            branches: [{ keywords: DECLINE, next: 'x' }] } },
+            branches: [{ keywords: D.chatDecline, next: 'x' }] } },
         b: { them: ['Great! Around 2 pm.'], ru: ['Отлично! Около двух.'], next: 'c',
           reply: { intent: 'Спросите, принести ли что-нибудь.',
             accepted: [A('Should I bring anything?', 98), A('Can I bring something? Maybe a salad?', 98), A('What can I bring?', 96)],
@@ -221,7 +220,7 @@
             distractors: [],
             better: "i'd love to! sounds so cute 😍", betterRu: 'С удовольствием! Звучит так мило 😍',
             explain: 'Эмоции и эмодзи в переписке на свидании уместны.',
-            branches: [{ keywords: DECLINE, next: 'x' }] } },
+            branches: [{ keywords: D.chatDecline, next: 'x' }] } },
         c: { them: ['yay! i will bring a blanket 🧺', 'you bring the snacks?'], ru: ['Ура! Я возьму плед 🧺', 'С тебя закуски?'], next: 'end',
           reply: { intent: 'Согласитесь и скажите, что возьмёте попкорн и шоколад.',
             accepted: [A("deal! i'll bring popcorn and chocolate 🍿", 98), A('of course! popcorn and chocolate sound good?', 97), A("You got it — popcorn and chocolate!", 96)],
@@ -259,7 +258,7 @@
             distractors: [],
             better: "perfect! let's go get it together on thursday 🛍️", betterRu: 'Идеально! Давай купим вместе в четверг 🛍️',
             explain: 'go get — «сходить купить» (разговорное).' } },
-        end: { them: ['it’s a date 😘'], ru: ['Договорились — это свидание 😘'], end: true }
+        end: { them: ["thursday works! let's pick out the game together 😘"], ru: ["В четверг могу! Давай вместе выберем игру 😘"], end: true }
       }
     },
 
@@ -628,7 +627,7 @@
     D.episodesById[e.id] = e;
     Object.keys(e.nodes).forEach(function (nid) {
       var n = e.nodes[nid];
-      if (n.reply) { n.reply.npc = n.them[n.them.length - 1]; n.reply.npcRu = (n.ru || [])[n.them.length - 1] || ''; }
+      if (n.reply) { n.reply.npc = n.them.join(' '); n.reply.npcRu = n.ru.join(' '); }
     });
   });
 })(window.EG = window.EG || {});

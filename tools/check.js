@@ -48,17 +48,38 @@ for (const v of EG.data.vocab) {
   if (!m.ok) err('self-match fail', v.en);
 }
 for (const d of EG.data.dialogues) {
-  if (!d.nodes[d.start]) err('no start', d.id);
+  const visited = new Set(), active = new Set();
+  function visit(id) {
+    if (active.has(id)) return err('dialogue cycle', d.id, id);
+    if (visited.has(id)) return;
+    const node = d.nodes[id];
+    if (!node) return err('missing node', d.id, id);
+    if (!node.npc || !node.ru) err('missing line or translation', d.id, id);
+    active.add(id);
+    (node.options || []).forEach((o, i) => {
+      const run = EG.dialogue.createRun(d);
+      run.nodeId = id;
+      const result = EG.dialogue.choose(run, i);
+      if (!!result.reply !== !!result.replyRu) err('reply translation', d.id, id, i);
+      visit(run.nodeId);
+    });
+    active.delete(id);
+    visited.add(id);
+  }
+  visit(d.start);
+  if (visited.size !== Object.keys(d.nodes).length) err('unreachable nodes', d.id);
   for (const [nid, n] of Object.entries(d.nodes)) {
     if (!n.end && (!n.options || !n.options.length)) err('dead node', d.id, nid);
-    (n.options || []).forEach(o => { if (o.next && !d.nodes[o.next]) err('bad next', d.id, nid, o.next); if (!EG.dialogue.QUALITY[o.q]) err('bad q', d.id, nid); });
+    (n.options || []).forEach(o => { if (!EG.dialogue.QUALITY[o.q]) err('bad q', d.id, nid); });
     if (n.options && !n.options.some(o => o.q === 'best')) err('no best', d.id, nid);
   }
   (d.learn || []).forEach(en => { if (!EG.data.byId[EG.data.slug(en)]) err('dlg learn missing', d.id, en); });
   if (d.scenario && !EG.data.scenariosById[d.scenario]) err('bad scenario link', d.id);
 }
 for (const s of EG.data.scenarios) {
+  if (!s.closing || !s.closingRu) err('missing closing', s.id);
   s.turns.forEach((t, i) => {
+    if (!t.npc || !t.npcRu || !EG.dialogue.evaluateTurn(t, t.better).correct) err('invalid model reply', s.id, i);
     (t.learn || []).forEach(en => { if (!EG.data.byId[EG.data.slug(en)]) err('scn learn missing', s.id, en); });
     t.accepted.forEach(a => {
       const ev = EG.dialogue.evaluateTurn(t, a.t);
@@ -71,6 +92,16 @@ for (const s of EG.data.scenarios) {
       if (ev.correct) err('distractor accepted', s.id, i, dd.t, ev.verdict);
     });
   });
+}
+// Ответ должен следовать сразу за вопросом, в том числе при выборе другого варианта.
+const taxi = EG.data.scenariosById['s-taxi'].turns;
+if (EG.dialogue.evaluateTurn(taxi[2], 'I already paid by card.').correct) err('statement mistaken for a question');
+if (!taxi[2].accepted.every(a => /card/i.test(a.t)) || !/pay by card/i.test(taxi[3].npc) || !/карт/.test(taxi[3].npcRu)) err('taxi card payment');
+if (!/faster/.test(taxi[4].npc) || !/quiet music/.test(taxi[5].npc)) err('taxi route or music');
+const returns = EG.data.dialoguesById['d-return'].nodes;
+for (const o of returns.d.options) {
+  const ending = returns[o.next];
+  if (/exchange/i.test(o.en) ? !/обмен/.test(ending.ru) : !/refund/.test(ending.npc)) err('return outcome', o.en);
 }
 // Свободные ответы: проверим несколько реалистичных вариантов
 const sc = EG.data.scenariosById['s-coffee'];
@@ -122,6 +153,15 @@ for (const ep of EG.data.episodes) {
   Object.keys(ep.nodes).forEach(id=>{ if(!seen.has(id)) err('unreachable node', ep.id, id); });
   (ep.learn||[]).forEach(en=>{ if(!EG.data.byId[EG.data.slug(en)]) err('episode learn missing', ep.id, en); });
   Object.entries(ep.nodes).forEach(([id,n])=>{ if(!n.reply) return;
+    if (n.reply.npc !== n.them.join(' ') || n.reply.npcRu !== n.ru.join(' ')) err('incomplete chat context', ep.id, id);
+    if (n.reply.branches) {
+      for (const text of ['No, thanks.', "Sorry, I can't make it.", 'sorry cant tonight, busy']) {
+        if (EG.chat.nextNode(n, text) !== n.reply.branches[0].next) err('missed refusal', ep.id, id, text);
+      }
+      for (const text of ["Can't wait!", "I'm not busy, I'm in!", 'No problem!']) {
+        if (EG.chat.nextNode(n, text) !== n.next) err('false refusal', ep.id, id, text);
+      }
+    }
     n.reply.accepted.forEach(a=>{ const ev=EG.chat.evaluate(n.reply,a.t,c); if(!ev.correct) err('chat accepted not correct', ep.id,id,a.t,ev.verdict,ev.note||'');
       const nx=EG.chat.nextNode(n,a.t); if(nx!==n.next) err('accepted goes to branch', ep.id, id, a.t, nx); });
     (n.reply.distractors||[]).forEach(d=>{ const ev=EG.chat.evaluate(n.reply,d.t,c); if(ev.verdict==='great'||ev.verdict==='good') err('chat distractor accepted', ep.id,id,d.t); });
@@ -131,6 +171,8 @@ for (const ep of EG.data.episodes) {
 const dv=EG.data.contactsById['davis'], ep1=EG.data.episodesById['davis-1'];
 console.log('  davis slang:', JSON.stringify(EG.chat.evaluate(ep1.nodes.c.reply,'thx u r the best',dv)));
 const jk=EG.data.contactsById['jake'], je=EG.data.episodesById['jake-1'];
+if (!EG.chat.evaluate(je.nodes.b.reply, "Can't wait!", EG.data.contactsById.jake).correct) err('enthusiastic acceptance');
+if (EG.chat.evaluate(je.nodes.b.reply, 'да', EG.data.contactsById.jake).verdict !== 'russian') err('chat language check');
 console.log('  jake branch decline:', EG.chat.nextNode(je.nodes.b, "sorry cant tonight, busy"), '| accept:', EG.chat.nextNode(je.nodes.b, "i'm down!"));
 console.log('  decode:', JSON.stringify(EG.chat.decodeMessage('ngl idk if i can make it 2nite, lmk if u guys r still going')));
 // генераторы игр

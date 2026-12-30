@@ -187,7 +187,7 @@
     {
       id: 's-phone-friend', topic: 'phone', level: 'A1', title: 'Звонок другу', partner: "Tom's brother",
       setting: 'You call your friend Tom. His brother answers the phone.', settingRu: 'Вы звоните другу Тому. Трубку берёт его брат.',
-      closing: "Okay, I'll tell him. Bye!", closingRu: 'Хорошо, передам. Пока!',
+      closing: "Bye!", closingRu: "Пока!",
       turns: [
         { npc: 'Hello?', npcRu: 'Алло?', intent: 'Поздоровайтесь, представьтесь и попросите Тома.',
           accepted: [A('Hi, this is Anna. Can I speak to Tom, please?', 98), A('Hello, this is Anna. Can I speak to Tom?', 97), A('Hi, this is Anna. Is Tom there?', 93, 'Разговорно и нормально для друга.')],
@@ -207,7 +207,7 @@
           distractors: [X('Yes he have.', 15, 'Ошибка: Yes, he does.')],
           better: 'Yes, he does. My number is 555 3421.', betterRu: 'Да, есть. Мой номер 555 3421.',
           explain: 'Короткий ответ на Does he…? — Yes, he does. Номер называют по цифрам.' },
-        { npc: 'Got it. Sorry, can you repeat the last two numbers?', npcRu: 'Записал. Простите, повторите последние две цифры?', intent: 'Спокойно повторите: два, один.',
+        { npc: "Sorry, I missed the last two digits. Could you repeat them?", npcRu: "Извините, не расслышал последние две цифры. Повторите их, пожалуйста.", intent: 'Спокойно повторите: два, один.',
           accepted: [A('Of course — two, one.', 96), A('Sure. Two, one.', 95), A('No problem: two, one.', 94)],
           keywords: ['two'],
           distractors: [X('I said already.', 10, 'Невежливо. Просто повторите: Sure — two, one.')],
@@ -219,7 +219,7 @@
           distractors: [X('Say him about seven.', 20, 'say him — ошибка. Tell him we are meeting at seven.')],
           better: 'Could you tell him we are meeting at seven?', betterRu: 'Передайте, пожалуйста, что мы встречаемся в семь.',
           explain: 'tell somebody — сказать кому-то; say something — сказать что-то. Say him — ошибка.' },
-        { npc: 'No problem. Talk to you later!', npcRu: 'Без проблем. До связи!', intent: 'Поблагодарите и попрощайтесь.',
+        { npc: "Sure, I'll tell him you're meeting at seven.", npcRu: "Конечно, передам, что вы встречаетесь в семь.", intent: 'Поблагодарите и попрощайтесь.',
           accepted: [A('Thanks a lot. Bye!', 97), A('Thank you! See you later.', 96), A('Thanks! Bye for now.', 92)],
           keywords: ['thank|thanks'],
           distractors: [X('Ok. End.', 10, 'Так не прощаются. Thanks, bye!')],
@@ -274,7 +274,7 @@
     {
       id: 's-restaurant-order', topic: 'cafe', level: 'A2', title: 'Ужин в ресторане', partner: 'Waiter',
       setting: 'You arrive at a restaurant for dinner without a booking.', settingRu: 'Вы пришли ужинать в ресторан без брони.',
-      closing: 'Enjoy your meal!', closingRu: 'Приятного аппетита!',
+      closing: "Thanks for telling me. I'll check with the chef before placing your order.", closingRu: "Спасибо, что предупредили. Я уточню у повара, прежде чем передать заказ на кухню.",
       turns: [
         { npc: 'Good evening! Do you have a reservation?', npcRu: 'Добрый вечер! У вас есть бронь?', intent: 'Скажите, что нет, и спросите столик на двоих.',
           accepted: [A("No, we don't. Do you have a table for two?", 98), A('No, but do you have a table for two?', 97), A('No reservation — a table for two, please.', 90)],
@@ -317,7 +317,7 @@
     {
       id: 's-airport-checkin', topic: 'travel', level: 'A2', title: 'Регистрация на рейс', partner: 'Check-in agent',
       setting: 'You are checking in for a flight to Rome.', settingRu: 'Вы регистрируетесь на рейс в Рим.',
-      closing: 'Have a nice flight!', closingRu: 'Приятного полёта!',
+      closing: "You should have time if you go straight to security. Have a good flight!", closingRu: "Если сразу пойдёте на досмотр, должны успеть. Хорошего полёта!",
       turns: [
         { npc: 'Good afternoon. Where are you flying today?', npcRu: 'Добрый день. Куда летите?', intent: 'Скажите, что в Рим, и отдайте паспорт.',
           accepted: [A("I'm flying to Rome. Here's my passport.", 98), A("To Rome. Here's my passport.", 97), A("Rome. Here's my passport.", 93)],
@@ -368,7 +368,7 @@
           distractors: [X('I lost. Station where?', 20, 'Правильно: I\'m lost. I\'m looking for the train station.')],
           better: "Yes, I'm lost. I'm looking for the train station.", betterRu: 'Да, я заблудился. Ищу вокзал.',
           explain: 'I\'m lost — «я заблудился» (не I lost). look for — искать.', learn: ["I'm lost.", 'How do I get to'] },
-        { npc: "It's about fifteen minutes on foot. Or you can take bus 9.", npcRu: 'Пешком минут пятнадцать. Или можно на автобусе 9.', intent: 'Спросите, где остановка автобуса.',
+        { npc: "It's straight down this street, about fifteen minutes on foot. Or you can take bus 9.", npcRu: "Идите прямо по этой улице, пешком минут пятнадцать. Или можно сесть на автобус № 9.", intent: 'Спросите, где остановка автобуса.',
           accepted: [A('Where is the bus stop?', 97), A('Thanks. Where is the bus stop?', 97), A('And where is the bus stop, please?', 96)],
           keywords: ['bus stop'],
           distractors: [X('Where bus stays?', 15, 'Остановка — a bus stop: Where is the bus stop?')],
@@ -662,7 +662,7 @@
     {
       id: 's-delivery', topic: 'problems', level: 'B1', title: 'Заказ не доставили', partner: 'Customer service',
       setting: 'An order that should have arrived on Monday never came. You call the shop.', settingRu: 'Заказ должен был прийти в понедельник, но не пришёл. Вы звоните в магазин.',
-      closing: 'Thanks for your patience. Have a good day.', closingRu: 'Спасибо за терпение. Хорошего дня.',
+      closing: "Of course. I'll email you the delivery date and the refund confirmation now.", closingRu: "Конечно. Сейчас пришлю на почту дату доставки и подтверждение возврата денег.",
       turns: [
         { npc: 'Customer service, how can I help?', npcRu: 'Служба поддержки, чем могу помочь?', intent: 'Скажите, что заказ должен был прийти в понедельник, но не пришёл.',
           accepted: [A("Hi, I'm calling about an order that was due on Monday but hasn't arrived.", 98), A("Hello, my order was supposed to arrive on Monday, but it hasn't.", 97), A("Hi — my order should have arrived on Monday and it hasn't.", 95)],
@@ -748,7 +748,7 @@
     {
       id: 's-film-opinion', topic: 'opinions', level: 'B1', title: 'Обсуждение фильма', partner: 'Ben',
       setting: 'You have just left the cinema with a friend who loved the film.', settingRu: 'Вы вышли из кино с другом, которому фильм очень понравился.',
-      closing: 'Fair enough! Next time you choose.', closingRu: 'Ладно, справедливо! В следующий раз выбираешь ты.',
+      closing: "Great! There's a café across the street. Next time you pick the film.", closingRu: "Отлично! Через дорогу есть кафе. В следующий раз фильм выбираешь ты.",
       turns: [
         { npc: 'So, what did you think of the film?', npcRu: 'Ну, как тебе фильм?', intent: 'Мягко скажите, что вам не очень понравилось.',
           accepted: [A("To be honest, I didn't really like it.", 98), A("To be honest, it wasn't for me.", 96), A("Honestly, I didn't enjoy it much.", 95)],
@@ -792,7 +792,7 @@
     {
       id: 's-interview', topic: 'work', level: 'B2', title: 'Собеседование', partner: 'Hiring manager',
       setting: 'You are in a job interview for a project manager role.', settingRu: 'Вы на собеседовании на позицию руководителя проектов.',
-      closing: "Thanks for coming in. We'll be in touch by Wednesday.", closingRu: 'Спасибо, что пришли. Свяжемся с вами до среды.',
+      closing: "We'll finish the interviews on Monday and let you know our decision by Wednesday.", closingRu: "В понедельник закончим собеседования и до среды сообщим вам решение.",
       turns: [
         { npc: 'Thanks for coming. Tell me a bit about yourself.', npcRu: 'Спасибо, что пришли. Расскажите немного о себе.', intent: 'Кратко расскажите об опыте: пять лет в управлении проектами.',
           accepted: [A("Sure. I've been working in project management for five years, mostly in software teams.", 98), A("Of course. I have five years of experience in project management, mainly in software.", 96), A("I've spent five years in project management, mostly with software teams.", 96)],
@@ -824,7 +824,7 @@
           distractors: [X('What is the salary?', 25, 'О деньгах обычно говорят позже или когда спросят сами.')],
           better: 'Yes — what would success look like in the first six months?', betterRu: 'Да — каким будет успех в первые полгода?',
           explain: 'Вопрос про успех показывает ориентацию на результат, а не на формальности.' },
-        { npc: 'Great question. Anything else?', npcRu: 'Отличный вопрос. Ещё что-нибудь?', intent: 'Спросите про следующие шаги и сроки.',
+        { npc: "By then we'd expect you to be running a project independently and meeting deadlines. Anything else?", npcRu: "К этому времени мы рассчитываем, что вы сможете самостоятельно вести проект и соблюдать сроки. Ещё вопросы?", intent: 'Спросите про следующие шаги и сроки.',
           accepted: [A('Just one thing — what are the next steps and the timeline?', 97), A('What are the next steps in the process?', 96), A('Could you tell me about the next steps and when I might hear back?', 95)],
           keywords: ['next steps'],
           distractors: [X('When you call me?', 30, 'Профессиональнее: What are the next steps?')],
@@ -835,7 +835,7 @@
     {
       id: 's-deadline', topic: 'work', level: 'B2', title: 'Перенос запуска', partner: 'Laura (client)',
       setting: 'You have to tell a client that the launch will be a week late.', settingRu: 'Вам нужно сказать клиенту, что запуск сдвигается на неделю.',
-      closing: 'Okay — keep me posted.', closingRu: 'Хорошо — держите меня в курсе.',
+      closing: "Thanks. I'll look out for the plan this afternoon.", closingRu: "Спасибо. Буду ждать план во второй половине дня.",
       turns: [
         { npc: "Hi, how are we doing for Friday's launch?", npcRu: 'Здравствуйте, как у нас с запуском в пятницу?', intent: 'Скажите прямо, что запуск придётся сдвинуть на неделю.',
           accepted: [A("Hi Laura — I need to be upfront: we'll have to push the launch back by a week.", 98), A("Honestly, we'll have to push the launch back by a week.", 96), A('I have to tell you we need to move the launch back by a week.', 95)],
@@ -878,7 +878,7 @@
     {
       id: 's-networking', topic: 'smalltalk', level: 'B2', title: 'Нетворкинг на конференции', partner: 'Victor',
       setting: 'You are queuing for coffee at a conference and want to start a conversation.', settingRu: 'Вы стоите за кофе на конференции и хотите завязать разговор.',
-      closing: "Great chat — let's connect online.", closingRu: 'Приятно поговорить — свяжемся в сети.',
+      closing: "Yes, let's talk next week. Here's my email.", closingRu: "Да, давай созвонимся на следующей неделе. Вот моя почта.",
       turns: [
         { npc: "Long queue, isn't it?", npcRu: 'Длинная очередь, да?', intent: 'Поддержите разговор и представьтесь.',
           accepted: [A("It is — the price of good coffee. I'm Dasha, by the way.", 96), A("Always is at these events. I'm Dasha, by the way.", 95), A("Tell me about it! I'm Dasha, by the way.", 96)],
@@ -921,7 +921,7 @@
     {
       id: 's-missed-flight', topic: 'travel', level: 'B2', title: 'Опоздали на стыковку', partner: 'Airline agent',
       setting: 'Your first flight was late and you missed your connection to Lisbon.', settingRu: 'Первый рейс задержали, и вы не успели на стыковку в Лиссабон.',
-      closing: "You're rebooked. Sorry again for the delay.", closingRu: 'Вы перебронированы. Ещё раз извините за задержку.',
+      closing: "Yes, I'll email you the new itinerary and the details of both vouchers now.", closingRu: "Да, сейчас пришлю на почту новый маршрут и информацию о талоне на питание и пропуске в зал.",
       turns: [
         { npc: 'Next, please. How can I help?', npcRu: 'Следующий, пожалуйста. Чем могу помочь?', intent: 'Объясните: рейс задержали, вы опоздали на стыковку в Лиссабон.',
           accepted: [A('My first flight was delayed, so I missed my connection to Lisbon.', 98), A('I missed my connection to Lisbon because my first flight was delayed.', 97), A("My inbound flight was late and I've missed my connection to Lisbon.", 96)],
@@ -953,7 +953,7 @@
           distractors: [X('Yes. Lounge give me.', 15, 'Это просьба: Could I also get access to the lounge?')],
           better: 'Yes, please. Could I also get access to the lounge?', betterRu: 'Да, пожалуйста. А можно ещё доступ в зал ожидания?',
           explain: 'Когда авиакомпания виновата в задержке, о компенсациях спрашивать уместно — вежливо.' },
-        { npc: 'I can offer a lounge pass for the Madrid stop. Anything else?', npcRu: 'Могу дать пропуск в зал в Мадриде. Что-нибудь ещё?', intent: 'Поблагодарите и попросите прислать детали на почту.',
+        { npc: "Here's your meal voucher. I can also offer a lounge pass for the Madrid stop. Anything else?", npcRu: "Вот ваш талон на питание. Ещё могу предложить пропуск в зал ожидания в Мадриде. Что-нибудь ещё?", intent: 'Поблагодарите и попросите прислать детали на почту.',
           accepted: [A('That is very helpful, thank you. Could you email me the details?', 97), A('Thank you, that helps a lot. Could you send the details by email?', 96), A('Thanks very much. Please email me the new itinerary.', 94)],
           keywords: ['email'],
           distractors: [X('Thanks. Print paper.', 25, 'Естественнее: Could you email me the details?')],
@@ -964,7 +964,7 @@
     {
       id: 's-bank-fee', topic: 'problems', level: 'B2', title: 'Комиссия банка', partner: 'Bank adviser',
       setting: 'Your bank has charged a monthly fee you did not expect.', settingRu: 'Банк списал ежемесячную комиссию, о которой вы не знали.',
-      closing: "It's sorted. Thanks for your patience.", closingRu: 'Вопрос решён. Спасибо за терпение.',
+      closing: "Of course. I'll email you the comparison today. Your current plan will stay in place until you decide.", closingRu: "Конечно. Сегодня пришлю сравнение на почту. Пока вы не примете решение, тариф останется прежним.",
       turns: [
         { npc: 'Good morning, how can I help you today?', npcRu: 'Доброе утро, чем могу помочь?', intent: 'Скажите, что на счёте комиссия, которой вы не ожидали.',
           accepted: [A("Good morning. There seems to be a problem with my account — I was charged a fee I didn't expect.", 98), A("Hi. There seems to be a problem with my account: there's a fee I wasn't expecting.", 96), A("Good morning — my statement shows a monthly fee I didn't expect.", 95)],
@@ -972,7 +972,7 @@
           distractors: [X('You took my money without asking!', 20, 'Обвинение мешает решать вопрос: There seems to be a problem with my account…')],
           better: "Good morning. There seems to be a problem with my account — I was charged a fee I didn't expect.", betterRu: 'Доброе утро. Кажется, со счётом проблема — списали комиссию, которой я не ждал.',
           explain: 'There seems to be a problem with… — нейтральная формула жалобы без обвинений.', learn: ['There seems to be a problem with'] },
-        { npc: 'Let me check… I see a monthly account fee of nine pounds.', npcRu: 'Сейчас проверю… Вижу ежемесячную комиссию девять фунтов.', intent: 'Скажите, что при открытии счёта вам говорили, что он бесплатный.',
+        { npc: "I see a nine-pound account fee each month for the past three months.", npcRu: "Вижу, что последние три месяца с вас каждый месяц списывали по девять фунтов за обслуживание счёта.", intent: 'Скажите, что при открытии счёта вам говорили, что он бесплатный.',
           accepted: [A('When I opened the account, I was told it was free.', 97), A('I was told the account was free when I opened it.', 97), A('When I signed up, I was told there was no monthly fee.', 95)],
           keywords: ['told'],
           distractors: [X('Nobody said about money.', 30, 'Точнее: I was told the account was free when I opened it.')],
@@ -1007,7 +1007,7 @@
     {
       id: 's-flat-viewing', topic: 'city', level: 'B2', title: 'Просмотр квартиры', partner: 'Letting agent',
       setting: 'You are viewing a flat you might rent.', settingRu: 'Вы смотрите квартиру, которую, возможно, снимете.',
-      closing: "I'll send the details this evening.", closingRu: 'Пришлю детали сегодня вечером.',
+      closing: "Of course. I'll send the draft tonight. Take a couple of days to think it over.", closingRu: "Конечно. Вечером пришлю проект договора. У вас есть пара дней на раздумья.",
       turns: [
         { npc: 'Welcome! So, what do you think of the flat?', npcRu: 'Добро пожаловать! Ну как вам квартира?', intent: 'Скажите, что нравится, и спросите про шум с улицы.',
           accepted: [A('I like it a lot — how noisy is the street at night?', 97), A('I like it. Can I ask how noisy the street gets at night?', 96), A('It is nice. How noisy is the street in the evening?', 94)],
@@ -1094,7 +1094,7 @@
     {
       id: 's-panel', topic: 'opinions', level: 'C1', title: 'Спор на панели', partner: 'Julian',
       setting: 'You are on a panel; another speaker claims remote work has destroyed company culture.', settingRu: 'Вы на панельной дискуссии; другой спикер заявляет, что удалёнка разрушила корпоративную культуру.',
-      closing: "Let's leave it there — thank you both.", closingRu: 'На этом остановимся — спасибо вам обоим.',
+      closing: "Agreed. Thanks for explaining how your team handles it.", closingRu: "Согласен. Спасибо, что рассказали, как это устроено у вас в команде.",
       turns: [
         { npc: 'Remote work has damaged company culture. Surely you agree?', npcRu: 'Удалёнка разрушила корпоративную культуру. Вы ведь согласны?', intent: 'Дипломатично не согласитесь.',
           accepted: [A("That's debatable — the evidence is mixed at best.", 98), A("I'd say that's debatable; the evidence is mixed.", 97), A("That's debatable. What the data shows is more complicated.", 95)],
@@ -1137,7 +1137,7 @@
     {
       id: 's-partnership', topic: 'work', level: 'C1', title: 'Переговоры о партнёрстве', partner: 'Diego',
       setting: 'A potential partner wants exclusive rights in their region.', settingRu: 'Потенциальный партнёр хочет эксклюзивные права в своём регионе.',
-      closing: "I'll draft the terms and send them over.", closingRu: 'Подготовлю условия и пришлю.',
+      closing: "Thanks. We'll review the terms as soon as we receive them.", closingRu: "Спасибо. Обсудим условия, как только их получим.",
       turns: [
         { npc: 'We are interested, but we would want exclusivity in the region.', npcRu: 'Нам интересно, но мы хотели бы эксклюзив в регионе.', intent: 'Мягко отодвиньте требование и попросите объяснить причину.',
           accepted: [A("I'd push back on exclusivity — could you walk me through why it matters to you?", 98), A("I'd push back on that, but help me understand why exclusivity matters to you.", 96), A('Exclusivity is where I would push back. Why does it matter to you?', 95)],
@@ -1169,7 +1169,7 @@
           distractors: [X('Just your good work.', 15, 'Назовите конкретные обязательства: a marketing contact and quarterly data.')],
           better: 'Two things: a marketing contact and quarterly sales data.', betterRu: 'Две вещи: контакт по маркетингу и квартальные данные по продажам.',
           explain: 'Формула «Two things: …» делает требования понятными и запоминающимися.', learn: ['bring to the table'] },
-        { npc: 'I think we have the shape of a deal.', npcRu: 'Кажется, контуры сделки есть.', intent: 'Подытожьте и пообещайте прислать условия письменно.',
+        { npc: "We can provide both. I think we have the shape of a deal.", npcRu: "Можем предоставить и то и другое. Думаю, основные условия согласованы.", intent: 'Подытожьте и пообещайте прислать условия письменно.',
           accepted: [A("Agreed. I'll put the terms in writing and send them over tomorrow.", 98), A("Agreed — I'll draft the terms and send them tomorrow.", 97), A('Good. Let me put it in writing and send it tomorrow.', 95)],
           keywords: ['terms|writing'],
           distractors: [X('Ok, we speak later.', 20, 'Зафиксируйте договорённость письменно: I’ll put the terms in writing.')],
@@ -1180,7 +1180,7 @@
     {
       id: 's-insurance', topic: 'problems', level: 'C1', title: 'Отказ страховой', partner: 'Insurance agent',
       setting: 'Your claim after a kitchen flood has been rejected.', settingRu: 'Ваше заявление после потопа на кухне отклонили.',
-      closing: 'We will review it and respond within ten working days.', closingRu: 'Мы рассмотрим и ответим в течение десяти рабочих дней.',
+      closing: "Contact our claims team and quote your claim number. I'll include their details in the confirmation.", closingRu: "Свяжитесь с отделом урегулирования убытков и назовите номер заявления. Контакты укажу в подтверждении.",
       turns: [
         { npc: 'Your claim was declined because the damage is listed as gradual.', npcRu: 'Ваше заявление отклонено: ущерб отнесён к постепенному.', intent: 'Не согласитесь и попросите указать пункт договора.',
           accepted: [A("I'd have to disagree — could you point me to the clause you are relying on?", 98), A("I'd have to disagree. Could you tell me which clause that is based on?", 97), A("I don't accept that. Which clause are you relying on?", 95)],
@@ -1266,7 +1266,7 @@
     {
       id: 's-decline-invite', topic: 'plans', level: 'C1', title: 'Тактичный отказ', partner: 'Nina',
       setting: 'A friend invites you to a weekend trip, but you cannot go.', settingRu: 'Подруга зовёт в поездку на выходные, но вы не можете поехать.',
-      closing: "No pressure at all — let's find another date.", closingRu: 'Никакого давления — найдём другую дату.',
+      closing: "No pressure. For now, let's keep the weekend after next in mind.", closingRu: "Без спешки. Пока будем ориентироваться на выходные через неделю.",
       turns: [
         { npc: 'We are renting a house by the lake this weekend. Come with us!', npcRu: 'Мы снимаем дом у озера на эти выходные. Поехали с нами!', intent: 'Тепло поблагодарите и скажите, что в этот раз не получится.',
           accepted: [A("That sounds wonderful, but I'll have to take a rain check this time.", 98), A("I'd love to, but I'll have to take a rain check this weekend.", 97), A("Thank you — sadly I'll have to take a rain check this time.", 96)],
@@ -1335,7 +1335,7 @@
     {
       id: 's-repair-cafe', topic: 'problems', level: 'A2', title: 'Что случилось с лампой', partner: 'Pat',
       setting: 'Your desk lamp stopped working. Ask a volunteer at the repair café for help.', settingRu: 'Настольная лампа перестала работать. Попросите помощи у волонтёра мастерской.',
-      closing: "Sure. I'll write down the part number for you.", closingRu: 'Конечно. Запишу вам номер детали.',
+      closing: "Try the electrical shop across the street. I'll write down the part number for you.", closingRu: "Загляните в магазин электротоваров через дорогу. Я запишу для вас номер детали.",
       followup: 'Теперь представьте, что не работает настольный вентилятор. Скажите, когда он сломался, и уточните, где можно найти запасную деталь.',
       turns: [
         { npc: 'Hi there. What seems to be the problem?', npcRu: 'Здравствуйте. Что случилось?', intent: 'Объясните, что лампа перестала работать вчера.',
@@ -1465,7 +1465,7 @@
     {
       id: "s-egg-stall", topic: "shop", level: "A2", title: "Купить яйца без коробки", partner: "Seller",
       setting: "You need four eggs and you have brought your own box.", settingRu: "Вам нужны четыре яйца. Коробку вы принесли с собой.",
-      closing: "Of course. Here's your change.", closingRu: "Конечно. Вот ваша сдача.",
+      closing: "Of course. That's one pound, please.", closingRu: "Конечно. С вас один фунт.",
       followup: "Теперь попросите шесть яиц и одну коробку. Узнайте, сколько всё стоит.",
       turns: [
         { npc: "Good morning. How many eggs would you like?", npcRu: "Доброе утро. Сколько яиц вам нужно?", intent: "Попросите четыре яйца.",
@@ -1688,7 +1688,7 @@
           distractors: [X("Could you cancel the five o'clock ferry?", 25, "Это просьба отменить весь рейс.")],
           better: "Could you move my booking to the five o'clock ferry?", betterRu: "Перенесите, пожалуйста, мою бронь на паром в пять.",
           explain: "Move my booking to… означает перенести свою бронь на другой рейс." },
-        { npc: "I've moved it. You can use your old ticket.", npcRu: "Готово. Можно воспользоваться старым билетом.", intent: "Уточните, нужно ли распечатывать новый билет.",
+        { npc: "I've moved your booking to five. You're all set.", npcRu: "Я перенёс вашу бронь на пять. Всё готово.", intent: "Уточните, нужно ли распечатывать новый билет.",
           accepted: [A("Do I need to print a new ticket?", 98), A("Should I print a new ticket?", 96)],
           keywords: ["print", "new", "ticket"], requireKeywords: true,
           distractors: [X("Where do I buy a printer?", 25, "Вы спрашиваете, где купить принтер.")],

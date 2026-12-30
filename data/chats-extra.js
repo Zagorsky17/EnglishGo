@@ -7,7 +7,6 @@
   var D = EG.data = EG.data || {};
   function A(t, n, note) { return { t: t, n: n, note: note || '' }; }
   function X(t, n, note) { return { t: t, n: n, note: note }; }
-  var DECLINE = ['can not|sorry|busy|unfortunately|no thanks|nah|maybe next time|another time|not really'];
 
   var contacts = [
     { id: 'leo', name: 'Leo', color: '#dc2626', role: 'друг из зала', register: 'slang', about: 'Друг по спортзалу. Сплошные сокращения и эмодзи, шутит про день ног.',
@@ -46,7 +45,7 @@
             distractors: [X('I would like to attend the gym.', 25, 'Звучит книжно, как из учебника. Другу: im down, what time?')],
             better: 'yeah im down! what time?', betterRu: 'Да, я за! Во сколько?',
             explain: '2nite = tonight. im down — «я за, я в деле».',
-            branches: [{ keywords: DECLINE, next: 'x' }] } },
+            branches: [{ keywords: D.chatDecline, next: 'x' }] } },
         b: { them: ['7? ill be there after work', 'leg day 💀'], ru: ['В 7? Я буду после работы', 'День ног 💀'], next: 'c',
           reply: { intent: 'Согласитесь на 7 и скажите, что после прошлого раза всё ещё болят мышцы.',
             accepted: [A('7 works! im still sore from last time 😭', 98), A('ok 7! my legs still hurt lol', 96), A('sounds good, still sore tho', 95), A('Seven is fine. I am still sore from last time.', 88, 'Верно, но другу проще: 7 works!')],
@@ -67,7 +66,7 @@
     },
     {
       id: 'leo-2', contactId: 'leo', order: 2, level: 'B1', title: 'Отмена в последний момент',
-      intro: 'Лео уже в зале и ждёт вас, но у вас не получается прийти.', learn: ['Something came up.', "I can't make it.", 'Can we reschedule?'],
+      intro: 'Вы договорились с Лео о новой тренировке. Он уже в зале, а вы не успеваете.', learn: ['Something came up.', "I can't make it.", 'Can we reschedule?'],
       start: 'a',
       nodes: {
         a: { them: ['yo where u at? 😅', 'been here 15 min already'], ru: ['Йо, ты где? 😅', 'Я тут уже 15 минут'], next: 'b',
@@ -166,7 +165,7 @@
             distractors: [X('It depends on what you want.', 30, 'Звучит настороженно. Подруге сначала: sure, what do you need?')],
             better: 'Of course! What do you need?', betterRu: 'Конечно! Что нужно?',
             explain: 'give someone a hand — «помочь». Happy to help — «рад помочь».',
-            branches: [{ keywords: DECLINE, next: 'x' }] } },
+            branches: [{ keywords: D.chatDecline, next: 'x' }] } },
         b: { them: ['Could you water my plants? 🌱', 'And take in any parcels if they come'], ru: ['Можешь полить мои цветы? 🌱', 'И забирать посылки, если придут'], next: 'c',
           reply: { intent: 'Согласитесь и спросите, как часто поливать.',
             accepted: [A('No problem! How often should I water them?', 98), A('Sure! How often do they need water?', 97), A('Of course. How many times a week?', 95)],
@@ -242,7 +241,7 @@
             distractors: [],
             better: 'Sarah is in charge of those — I can put you in touch.', betterRu: 'За них отвечает Сара — могу вас свести.',
             explain: 'be in charge of — «отвечать за». put someone in touch — «познакомить, свести».' } },
-        end: { them: ['Perfect, thanks a lot! 🙌'], ru: ['Отлично, большое спасибо! 🙌'], end: true }
+        end: { them: ["Yes, please put me in touch with Sarah. Thanks! 🙌"], ru: ["Да, свяжи меня с Сарой, пожалуйста. Спасибо! 🙌"], end: true }
       }
     },
     {
@@ -389,7 +388,7 @@
             distractors: [],
             better: 'Certainly. I will send the revised proposal in writing tomorrow — shall we arrange a call next week?', betterRu: 'Разумеется. Завтра пришлю предложение письменно — может, созвонимся на следующей неделе?',
             explain: 'put it in writing — «зафиксировать письменно». if that suits you — «если вам удобно».' } },
-        end: { them: ['Perfect. I look forward to receiving it. Thank you.'], ru: ['Отлично. Буду ждать. Спасибо.'], end: true }
+        end: { them: ["A call next week would work well. I'll review the proposal with my team before then. Thank you."], ru: ["На следующей неделе удобно созвониться. До этого я обсужу предложение с командой. Спасибо."], end: true }
       }
     },
 
@@ -807,14 +806,14 @@
             distractors: [X("Call me after you leave the boxes.", 25, "Тогда вы уже не сможете принять доставку лично.")],
             better: "Please call me before leaving the boxes.", betterRu: "Позвоните мне, прежде чем оставлять ящики.",
             explain: "Before leaving задаёт порядок действий." } },
-        c: { them: ["What name should I put on the receipt?"], ru: ["Какое имя поставить на квитанции?"], next: "end",
+        c: { them: ["I'll call first. What name should I put on the receipt?"], ru: ["Сначала позвоню. На чьё имя выписать квитанцию?"], next: "end",
           reply: { intent: "Попросите выписать квитанцию на садовый клуб.",
             accepted: [A("Please make it out to the Garden Club.", 98), A("Please put the Garden Club on the receipt.", 96)],
             keywords: ["garden club"], requireKeywords: true,
             distractors: [X("The driver's own name will do.", 25, "Тогда квитанция не будет оформлена на клуб.")],
             better: "Please make it out to the Garden Club.", betterRu: "Выпишите её на садовый клуб, пожалуйста.",
             explain: "Make a receipt out to… указывает получателя документа." } },
-        end: { them: ["Got it. Side entrance at noon, and I'll call first."], ru: ["Понял. Боковой вход в полдень, сначала позвоню."], end: true }
+        end: { them: ["Got it. I'll bring the boxes and the Garden Club receipt to the side entrance at noon."], ru: ["Хорошо. В полдень привезу ящики и квитанцию на имя садового клуба к боковому входу."], end: true }
       }
     },
     {
@@ -842,7 +841,7 @@
             distractors: [X("I'll reply after half past three.", 25, "Это позже срока удержания мест.")],
             better: "I'll let you know by half past two.", betterRu: "Сообщу к половине третьего.",
             explain: "By задаёт крайний срок ответа." } },
-        end: { them: ["Thanks. I'll keep the places until then."], ru: ["Спасибо. До тех пор места будут за вами."], end: true }
+        end: { them: ["Thanks. I'll hold the places until three and look out for your reply at half past two."], ru: ["Спасибо. Подержу места до трёх и буду ждать вашего ответа в половине третьего."], end: true }
       }
     },
     {
@@ -863,14 +862,14 @@
             distractors: [X("How long does it take to fire one bowl?", 25, "How long спрашивает о времени.")],
             better: "How much would it cost to fire one bowl?", betterRu: "Сколько будет стоить обжиг одной миски?",
             explain: "В гончарном деле fire означает обжигать изделие." } },
-        c: { them: ["Five pounds. Would you like me to book you in?"], ru: ["Пять фунтов. Записать вас?"], next: "end",
+        c: { them: ["It's five pounds per bowl, on top of the workshop fee."], ru: ["Пять фунтов за миску дополнительно к стоимости мастер-класса."], next: "end",
           reply: { intent: "Уточните, что с одной миской общая сумма составит сорок пять фунтов.",
             accepted: [A("So the total for one bowl is forty-five pounds, right?", 98), A("That's forty-five pounds in total for one bowl, correct?", 96)],
             keywords: ["forty five|45", "total", "one bowl"], requireKeywords: true,
             distractors: [X("So the whole workshop is five pounds?", 25, "Пять фунтов стоит только обжиг.")],
             better: "So the total for one bowl is forty-five pounds, right?", betterRu: "Значит, с одной миской общая сумма сорок пять фунтов, верно?",
             explain: "In total удобно для сверки основной цены и дополнений." } },
-        end: { them: ["That's right. I'll list both amounts on the booking."], ru: ["Всё верно. Я укажу обе суммы при бронировании."], end: true }
+        end: { them: ["That's right. It's forty-five pounds in all. Let me know if you decide to book."], ru: ["Верно. Всего сорок пять фунтов. Если решите записаться, дайте знать."], end: true }
       }
     },
     {
@@ -954,7 +953,7 @@
             distractors: [X("Confirm the supply after accepting the order.", 25, "К этому моменту кафе уже будет рассчитывать на поставку.")],
             better: "Get confirmation before accepting the café's order.", betterRu: "Получите подтверждение до принятия заказа кафе.",
             explain: "Before accepting задаёт порядок действий, при котором обещание опирается на подтверждённое наличие." } },
-        end: { them: ["I'll split the guaranteed amount from the conditional offer."], ru: ["Я укажу отдельно гарантированный объём и условное предложение."], end: true }
+        end: { them: ["I'll check with the growers first and list the extra ten boxes separately."], ru: ["Сначала уточню у производителей и укажу дополнительные десять коробок отдельно."], end: true }
       }
     },
     {
@@ -1049,7 +1048,7 @@
     D.episodesById[e.id] = e;
     Object.keys(e.nodes).forEach(function (nid) {
       var n = e.nodes[nid];
-      if (n.reply) { n.reply.npc = n.them[n.them.length - 1]; n.reply.npcRu = (n.ru || [])[n.them.length - 1] || ''; }
+      if (n.reply) { n.reply.npc = n.them.join(' '); n.reply.npcRu = n.ru.join(' '); }
     });
   });
 })(window.EG = window.EG || {});

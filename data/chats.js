@@ -9,7 +9,7 @@
   var D = EG.data = EG.data || {};
   function A(t, n, note) { return { t: t, n: n, note: note || '' }; }
   function X(t, n, note) { return { t: t, n: n, note: note }; }
-  var DECLINE = ['can not|sorry|busy|unfortunately|no thanks|nah|maybe next time|another time|not really'];
+  D.chatDecline = ['can not|busy|no|nope|nah|not coming|not going|not interested|not free|not available|not able|not really|another time|maybe next time|count me out|have to pass|will pass|will not make it|will not be able'];
 
   D.contacts = [
     { id: 'jake', name: 'Jake', color: '#f97316', role: 'друг', register: 'slang', about: 'Лучший друг. Пишет сплошным сленгом: u, wyd, lol, ngl.',
@@ -49,7 +49,7 @@
             distractors: [X('Yes, I agree to come.', 40, 'Слишком официально. Другу: i\'m in! / i\'m down')],
             better: "i'm down! 🍕", betterRu: 'Я за! 🍕',
             explain: 'u in? = are you in? — «ты с нами?». Ответ: i\'m in / i\'m down — «я в деле».',
-            branches: [{ keywords: DECLINE, next: 'x' }] } },
+            branches: [{ keywords: D.chatDecline, next: 'x' }] } },
         c: { them: ['sick. come at 8', 'can u grab some drinks on the way? 🥤'], ru: ['Круто. Приходи к 8', 'Можешь по дороге захватить напитки? 🥤'], next: 'd',
           reply: { intent: 'Согласитесь и спросите, какие напитки взять.',
             accepted: [A('sure, what do u want?', 97), A('ofc! what kind?', 96), A('np, any preferences?', 94), A('Sure, what should I get?', 92)],
@@ -199,7 +199,7 @@
             distractors: [],
             better: "I'd love to! Should I bring anything?", betterRu: 'С удовольствием! Что-нибудь принести?',
             explain: 'Спросить «что принести» — вежливая традиция в англоязычных странах.',
-            branches: [{ keywords: DECLINE, next: 'x' }] } },
+            branches: [{ keywords: D.chatDecline, next: 'x' }] } },
         end: { them: ['Just bring yourself 😄 See you soon!'], ru: ['Просто приходите сами 😄 До встречи!'], end: true },
         x: { them: ['No worries, next time! 🙂'], ru: ['Ничего страшного, в следующий раз! 🙂'], end: true }
       }
@@ -261,7 +261,7 @@
             distractors: [],
             better: "i'd love to! r u free this weekend?", betterRu: 'С удовольствием! Ты свободен на выходных?',
             explain: 'wanna = want to, grab a coffee — «выпить кофе», неформально.',
-            branches: [{ keywords: DECLINE, next: 'x' }] } },
+            branches: [{ keywords: D.chatDecline, next: 'x' }] } },
         d: { them: ["sat works! there's a cute cafe near the park ☕"], ru: ['Суббота подходит! Возле парка есть милое кафе ☕'], next: 'end',
           reply: { intent: 'Предложите встретиться в 11 утра.',
             accepted: [A('perfect! 11am?', 98), A('sounds great, see u at 11?', 97), A("great! let's meet at 11", 96)],
@@ -269,13 +269,13 @@
             distractors: [],
             better: 'perfect! 11am? 😊', betterRu: 'Отлично! В 11 утра? 😊',
             explain: 'Коротко, дружелюбно, с эмодзи — идеальный тон для знакомства.' } },
-        end: { them: ["it's a date 😊 see u sat!"], ru: ['Договорились 😊 До субботы!'], end: true },
+        end: { them: ["11 works! see u at the cafe on sat 😊"], ru: ["В 11 подходит! Увидимся в субботу в кафе 😊"], end: true },
         x: { them: ['no worries! maybe another time 🙂'], ru: ['Ничего страшного! Может, в другой раз 🙂'], end: true }
       }
     },
     {
       id: 'alex-2', contactId: 'alex', order: 2, level: 'B2', title: 'После свидания',
-      intro: 'Вечер после первого свидания.', learn: ['ngl', 'Same here.', 'How about'],
+      intro: 'Вы с Алексом нашли удобный день и встретились за кофе. Вечером он пишет вам.', learn: ['ngl', 'Same here.', 'How about'],
       start: 'a',
       nodes: {
         a: { them: ['hey! i had a really great time today 😊'], ru: ['Привет! Мне очень понравилось сегодня 😊'], next: 'b',
@@ -323,8 +323,8 @@
             distractors: [],
             better: "Yes, I'd love to! Count me in.", betterRu: 'Да, с удовольствием! Я с вами.',
             explain: 'Count me in — «я в деле», уместно и с коллегами.',
-            branches: [{ keywords: DECLINE, next: 'bx' }] } },
-        bx: { them: ['No worries, maybe next time!', 'By the way, could you still book the table for us? 😊'], ru: ['Ничего страшного, в следующий раз!', 'Кстати, сможешь всё-таки забронировать для нас столик? 😊'], next: 'c2',
+            branches: [{ keywords: D.chatDecline, next: 'bx' }] } },
+        bx: { them: ["No worries, maybe next time!", "Could you still book a table for the seven of us on Friday? 😊"], ru: ["Ничего страшного, в следующий раз!", "Сможешь всё-таки забронировать для нас столик на пятницу? Нас будет семеро 😊"], next: 'c2',
           reply: { intent: 'Согласитесь помочь и уточните время.',
             accepted: [A('Sure! What time should I book it for?', 98), A('Of course — for what time?', 96)],
             keywords: ['sure|no problem|of course|ok|yes|happy to', 'time|when'],
@@ -417,7 +417,7 @@
       intro: 'Руководитель пишет о вашем запросе на отпуск.', learn: ['How about', 'Would it be possible to'],
       start: 'a',
       nodes: {
-        a: { them: ['Hi, I saw your vacation request for next month.'], ru: ['Привет, я видела твой запрос на отпуск в следующем месяце.'], next: 'b',
+        a: { them: ["Hi, I saw your request for time off in August."], ru: ["Привет, я видела твою заявку на отпуск в августе."], next: 'b',
           reply: { intent: 'Скажите, что хотели бы взять две недели в августе, если это удобно команде.',
             accepted: [A("Yes, I'd like to take two weeks off in August, if that works for the team.", 98), A("That's right — I was hoping to take two weeks in August, if it's not a problem.", 98)],
             keywords: ['two|2', 'week|weeks', 'august'],
@@ -488,7 +488,7 @@
             distractors: [X("5%?? that's a lot smh", 10, 'Эмоции и сленг в переговорах с арендодателем — худшая тактика.')],
             better: 'I understand. Would it be possible to keep the current rent if I sign for two years?', betterRu: 'Понимаю. Можно ли сохранить текущую плату, если я подпишу на два года?',
             explain: 'Сначала понимание (I understand), потом предложение — так договариваются.' } },
-        c: { them: ['That sounds reasonable. I can agree to a 2% increase for a two-year lease.'], ru: ['Звучит разумно. На договор на два года могу согласиться на рост 2%.'], next: 'end',
+        c: { them: ["I can't keep the rent exactly the same, but I can limit the increase to 2% for a two-year lease."], ru: ["Сохранить прежнюю плату не получится, но при договоре на два года могу ограничить повышение двумя процентами."], next: 'end',
           reply: { intent: 'Согласитесь и попросите прислать договор.',
             accepted: [A('That works for me. Could you send me the new contract?', 98), A('That sounds fair. I look forward to receiving the contract.', 97), A('Deal. Please send over the contract when you can.', 96)],
             keywords: ['contract|lease|agreement|paperwork|documents'],
@@ -508,7 +508,7 @@
     Object.keys(e.nodes).forEach(function (nid) {
       var n = e.nodes[nid];
       // реплика собеседника, на которую отвечаем (для упражнений в «Ошибках»)
-      if (n.reply) { n.reply.npc = n.them[n.them.length - 1]; n.reply.npcRu = (n.ru || [])[n.them.length - 1] || ''; }
+      if (n.reply) { n.reply.npc = n.them.join(' '); n.reply.npcRu = n.ru.join(' '); }
     });
   });
 })(window.EG = window.EG || {});
