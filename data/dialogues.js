@@ -44,14 +44,14 @@
           O('ok', 'My name is Anna.', 'Меня зовут Анна.', 'Правильно, но чуть формально. В кафе достаточно It\'s Anna.', 'e'),
           O('awkward', 'I am Anna.', 'Я Анна.', 'Так представляются при знакомстве. Для заказа — It\'s Anna.', 'e')] },
         e: { npc: "Great, that's $4.50. It'll be ready in a minute!", ru: 'Отлично, с вас 4,50. Будет готово через минуту!', options: [
-          O('best', 'Thanks! Can I pay by card?', 'Спасибо! Можно картой?', 'Отлично: благодарность + вопрос об оплате.', 'end'),
+          O('best', 'Thanks! Can I pay by card?', 'Спасибо! Можно картой?', 'Отлично: благодарность + вопрос об оплате.', 'end', "Yes, just tap your card here, please.", "Да, просто приложите карту вот здесь."),
           O('ok', 'Okay, here you go.', 'Хорошо, вот.', 'Хорошо — так говорят, протягивая деньги или карту.', 'end'),
           O('awkward', 'Give me the coffee.', 'Дайте мне кофе.', 'Грубо. Бариста сам отдаст кофе, когда он будет готов.', 'end', 'It will be ready in a minute…', 'Будет готово через минуту…')] },
         end: { npc: "Here's your cappuccino. Have a great day!", ru: 'Вот ваш капучино. Хорошего дня!', end: true }
       }
     },
     {
-      id: 'd-neighbour', topic: 'greetings', level: 'A1', title: 'Новый сосед', partner: 'Jake', scenario: 's-first-day',
+      id: 'd-neighbour', topic: 'greetings', level: 'A1', title: 'Новый сосед', partner: 'Jake', scenario: 's-neighbour',
       setting: 'You just moved into a new apartment. A neighbor says hello in the hallway.', settingRu: 'Вы только что переехали. Сосед здоровается с вами в коридоре.',
       learn: ['Nice to meet you.', 'Where are you from?', 'What do you do?'],
       start: 'a',
@@ -59,8 +59,8 @@
         a: { npc: "Hi! Are you new here? I'm Jake, from 4B.", ru: 'Привет! Вы новенький? Я Джейк из 4B.', options: [
           O('best', "Hi Jake! Yes, I just moved in. I'm Max. Nice to meet you.", 'Привет, Джейк! Да, только переехал. Я Макс. Приятно познакомиться.', 'Отлично: ответили, представились и сказали Nice to meet you.', 'b'),
           O('ok', 'Yes. My name is Max.', 'Да. Меня зовут Макс.', 'Правильно, но суховато. Добавьте Nice to meet you — и разговор потеплеет.', 'b'),
-          O('wrong', 'Yes, I am new. Goodbye.', 'Да, я новый. До свидания.', 'Вы оборвали знакомство. Ответьте и представьтесь.', 'b', 'Oh… okay. Well, welcome anyway!', 'Ох… ладно. Ну, добро пожаловать!')] },
-        b: { npc: 'Nice to meet you too! Where are you from?', ru: 'Взаимно! Откуда вы?', options: [
+          O('wrong', 'Yes, I am new. Goodbye.', 'Да, я новый. До свидания.', 'Вы оборвали знакомство. Ответьте и представьтесь.', "bye")] },
+        b: { npc: "It's nice to meet you, Max! Where are you from?", ru: "Приятно познакомиться, Макс! Откуда ты?", options: [
           O('best', "I'm from Russia. How about you?", 'Я из России. А вы?', 'Хорошо: ответ + встречный вопрос поддерживает разговор.', 'c'),
           O('ok', 'Russia.', 'Россия.', 'Понятно, но односложно. I\'m from Russia + встречный вопрос — лучше.', 'c'),
           O('awkward', 'I am from the Russia.', 'Я из России.', 'Перед названиями большинства стран артикль не нужен: from Russia.', 'c')] },
@@ -72,7 +72,8 @@
           O('best', "Thanks, that's really kind of you! See you around.", 'Спасибо, очень мило! Ещё увидимся.', 'Тепло и естественно. See you around — «ещё увидимся».', 'end'),
           O('ok', 'Thank you very much.', 'Большое спасибо.', 'Вежливо. Можно добавить See you around.', 'end'),
           O('awkward', 'Okay. Bye.', 'Ладно. Пока.', 'Звучит холодно в ответ на доброе предложение. Поблагодарите.', 'end')] },
-        end: { npc: 'See you around, Max!', ru: 'Ещё увидимся, Макс!', end: true }
+        end: { npc: 'See you around, Max!', ru: 'Ещё увидимся, Макс!', end: true },
+        bye: { npc: "Oh, all right. Welcome to the building!", ru: "Ну хорошо. Добро пожаловать!", end: true }
       }
     },
     {
@@ -93,7 +94,7 @@
           O('best', 'Usually a medium.', 'Обычно M.', 'Естественно: usually смягчает, если не уверены.', 'd'),
           O('ok', 'M size.', 'Размер M.', 'Понятно, но говорят просто medium или a medium.', 'd'),
           O('awkward', 'My size is middle.', 'Мой размер средний.', 'Размеры: small, medium, large.', 'd')] },
-        d: { npc: 'How does it fit?', ru: 'Как сидит?', options: [
+        d: { npc: "Here's a medium. … How does it fit?", ru: "Вот размер M. … Как сидит?", options: [
           O('best', "It's a bit too small. Do you have it in a large?", 'Маловата. Есть размер L?', 'Отлично: a bit смягчает, и сразу просьба.', 'e'),
           O('ok', 'It is small.', 'Она маленькая.', 'Понятно. A bit too small + вопрос о другом размере — естественнее.', 'e'),
           O('wrong', "It's not fit.", 'Не подходит.', 'Ошибка: It doesn\'t fit — не подходит по размеру.', 'e')] },
@@ -104,12 +105,13 @@
         f: { npc: "It's $60, but it's 20% off today.", ru: 'Она стоит 60 долларов, но сегодня скидка 20%.', options: [
           O('best', "Great, I'll take it!", 'Отлично, беру!', 'В момент решения — I\'ll take it.', 'end'),
           O('ok', 'Okay, I buy it.', 'Хорошо, покупаю.', 'Решение прямо сейчас выражают через will: I\'ll take it.', 'end'),
-          O('awkward', 'Can you make it cheaper?', 'Можно дешевле?', 'В сетевых магазинах торговаться не принято — цена фиксированная.', 'end', 'Sorry, the price is already reduced.', 'Извините, цена уже снижена.')] },
-        end: { npc: 'Great choice! You can pay at the register.', ru: 'Отличный выбор! Оплатить можно на кассе.', end: true }
+          O('awkward', 'Can you make it cheaper?', 'Можно дешевле?', 'В сетевых магазинах торговаться не принято — цена фиксированная.', "price")] },
+        end: { npc: 'Great choice! You can pay at the register.', ru: 'Отличный выбор! Оплатить можно на кассе.', end: true },
+        price: { npc: "I'm afraid that's our best price. Take your time to decide.", ru: "Боюсь, ниже цену не предложим. Подумайте, не спешите.", end: true }
       }
     },
     {
-      id: 'd-directions', topic: 'city', level: 'A1', title: 'Как пройти к вокзалу', partner: 'Passer-by', scenario: 's-taxi',
+      id: 'd-directions', topic: 'city', level: 'A1', title: 'Как пройти к вокзалу', partner: 'Passer-by', scenario: 's-directions',
       setting: 'You are lost in London and need to find the train station.', settingRu: 'Вы заблудились в Лондоне и ищете вокзал.',
       learn: ['How do I get to', 'Go straight', 'turn left', 'a five-minute walk', "You can't miss it."],
       start: 'a',
@@ -139,29 +141,30 @@
       nodes: {
         a: { npc: 'Good evening! Welcome to the Harbor Hotel. Checking in?', ru: 'Добрый вечер! Добро пожаловать в Harbor Hotel. Заселяетесь?', options: [
           O('best', 'Yes, I have a reservation under the name Sokolov.', 'Да, у меня бронь на имя Соколов.', 'Идеально: сразу бронь и имя.', 'b'),
-          O('ok', 'Yes. I booked a room.', 'Да. Я бронировал номер.', 'Хорошо. Сразу назовите имя: under the name…', 'b', 'Great. What name is it under?', 'Отлично. На какое имя?'),
-          O('awkward', 'Yes, I want my room.', 'Да, хочу свой номер.', 'Звучит требовательно. I have a reservation — вежливый стандарт.', 'b')] },
+          O('ok', 'Yes. I booked a room.', 'Да. Я бронировал номер.', 'Хорошо. Сразу назовите имя: under the name…', 'b', "Let me check the booking on your phone.", "Давайте посмотрю подтверждение брони на вашем телефоне."),
+          O('awkward', 'Yes, I want my room.', 'Да, хочу свой номер.', 'Звучит требовательно. I have a reservation — вежливый стандарт.', 'b', "Let's check your booking confirmation first.", "Давайте сначала посмотрим подтверждение брони.")] },
         b: { npc: "Perfect, I've found it. Two nights, right? Can I see your passport, please?", ru: 'Нашла. Две ночи, верно? Можно ваш паспорт?', options: [
           O('best', "That's right. Here's my passport.", 'Верно. Вот мой паспорт.', 'Отлично.', 'c'),
           O('ok', 'Yes. Here.', 'Да. Вот.', 'Понятно, но Here you are / Here\'s my passport — вежливее.', 'c'),
-          O('wrong', 'Yes, two nights. Why passport?', 'Да, две ночи. Зачем паспорт?', 'Звучит подозрительно и резко. Паспорт в отелях просят всегда.', 'c', "It's standard procedure for all guests.", 'Это стандартная процедура для всех гостей.')] },
+          O('wrong', 'Yes, two nights. Why passport?', 'Да, две ночи. Зачем паспорт?', 'Звучит подозрительно и резко. Паспорт в отелях просят всегда.', 'c', "It's for check-in. Thanks for showing it to me.", "Он нужен для регистрации. Спасибо, что показали.")] },
         c: { npc: "Thank you. You're in room 512. Breakfast is from 7 to 10.", ru: 'Спасибо. Ваш номер 512. Завтрак с 7 до 10.', options: [
           O('best', 'Great. Is breakfast included?', 'Отлично. Завтрак включён?', 'Правильный и полезный вопрос.', 'd'),
           O('ok', 'Breakfast is free?', 'Завтрак бесплатный?', 'Понятно по интонации, но Is breakfast included? — стандарт.', 'd'),
-          O('awkward', "I don't eat breakfast. Goodbye.", 'Я не завтракаю. До свидания.', 'Необязательно сообщать это. Лучше уточните важное.', 'd')] },
+          O('awkward', "I don't eat breakfast. Goodbye.", 'Я не завтракаю. До свидания.', 'Необязательно сообщать это. Лучше уточните важное.', "bye")] },
         d: { npc: "Yes, it's included in your rate. Anything else I can help you with?", ru: 'Да, он включён. Чем ещё могу помочь?', options: [
           O('best', "Just one thing — what's the Wi-Fi password?", 'Ещё одно — какой пароль от Wi-Fi?', 'Естественно: Just one thing — «ещё одно».', 'e'),
           O('best', 'What time is checkout?', 'Во сколько выезд?', 'Тоже полезный вопрос!', 'e'),
           O('awkward', 'No.', 'Нет.', 'Слишком резко. No, that\'s all, thanks.', 'e')] },
-        e: { npc: 'The password is on your key card, and checkout is at 11. Enjoy your stay!', ru: 'Пароль на ключ-карте, выезд в 11. Приятного отдыха!', options: [
+        e: { npc: "The password is on your key card. Checkout is at eleven. Have a good night!", ru: "Пароль на вашей ключ-карте. Выезд в одиннадцать. Спокойной ночи!", options: [
           O('best', 'Thank you, have a good night!', 'Спасибо, доброй ночи!', 'Вежливо и тепло.', 'end'),
           O('ok', 'Thanks.', 'Спасибо.', 'Нормально.', 'end'),
           O('wrong', 'You too enjoy.', 'Вам тоже наслаждаться.', 'Неверная структура. Ответ: Thank you! / Thanks, good night!', 'end')] },
-        end: { npc: 'Good night!', ru: 'Доброй ночи!', end: true }
+        end: { npc: 'Good night!', ru: 'Доброй ночи!', end: true },
+        bye: { npc: "All right. Here's your key. Have a good night!", ru: "Хорошо. Вот ваш ключ. Спокойной ночи!", end: true }
       }
     },
     {
-      id: 'd-airport', topic: 'travel', level: 'A2', title: 'Регистрация на рейс', partner: 'Check-in agent', scenario: 's-passport',
+      id: 'd-airport', topic: 'travel', level: 'A2', title: 'Регистрация на рейс', partner: 'Check-in agent', scenario: 's-airport-checkin',
       setting: 'You are checking in for a flight from London to Rome.', settingRu: 'Вы регистрируетесь на рейс Лондон — Рим.',
       learn: ["Here's my passport.", 'Just one bag.', 'window or aisle', 'boarding pass', 'Where is gate'],
       start: 'a',
@@ -190,7 +193,7 @@
       }
     },
     {
-      id: 'd-restaurant', topic: 'cafe', level: 'A2', title: 'Ужин в ресторане', partner: 'Waiter', scenario: 's-restaurant-problem',
+      id: 'd-restaurant', topic: 'cafe', level: 'A2', title: 'Ужин в ресторане', partner: 'Waiter', scenario: 's-restaurant-order',
       setting: 'You and a friend are having dinner at an Italian restaurant.', settingRu: 'Вы с другом ужинаете в итальянском ресторане.',
       learn: ['a table for two', 'Could I have', 'What do you recommend?', "I'll have", "That's it, thanks.", 'the check, please'],
       start: 'a',
@@ -207,11 +210,11 @@
           O('best', "I'm still deciding. What do you recommend?", 'Ещё выбираю. Что посоветуете?', 'Отлично — официанты любят этот вопрос.', 'd'),
           O('best', "Yes, I'll have the lasagna.", 'Да, я возьму лазанью.', 'Классическая форма заказа.', 'd'),
           O('awkward', 'I will eat lasagna.', 'Я буду есть лазанью.', 'Калька «я буду». При заказе: I\'ll have the lasagna.', 'd')] },
-        d: { npc: 'The lasagna is excellent. Anything else?', ru: 'Лазанья отличная. Что-нибудь ещё?', options: [
-          O('best', "That's it, thanks.", 'Это всё, спасибо.', 'Естественно.', 'e'),
-          O('ok', 'No.', 'Нет.', 'Суховато: No, that\'s it, thanks.', 'e'),
-          O('awkward', 'Nothing more I want.', 'Больше ничего не хочу.', 'Неестественный порядок слов. That\'s all, thanks.', 'e')] },
-        e: { npc: 'How is everything?', ru: 'Как вам всё?', options: [
+        d: { npc: "The lasagna is our best dish. Shall I put you down for that?", ru: "Лазанья у нас лучше всего получается. Вам её заказать?", options: [
+          O('best', "Yes, please. That's it, thanks.", "Да, пожалуйста. Это всё, спасибо.", "Yes, please подтверждает заказ. That's it показывает, что больше ничего не нужно.", 'e'),
+          O('ok', "Yes.", "Да.", "Короткий ответ понятен. Yes, please звучит вежливее.", 'e'),
+          O('awkward', "Yes. Nothing more I want.", "Да. Больше ничего не хочу.", "Естественнее сказать Yes, please. That's all, thanks.", 'e')] },
+        e: { npc: "Here’s your lasagna. … How is everything?", ru: "Вот ваша лазанья. … Как вам еда?", options: [
           O('best', 'Delicious, thank you!', 'Очень вкусно, спасибо!', 'Отлично.', 'f'),
           O('ok', 'Good.', 'Хорошо.', 'Можно, но немного энтузиазма не помешает: Great, thanks!', 'f'),
           O('awkward', "It's normal.", 'Нормально.', 'Русское «нормально» — одобрение, а It\'s normal звучит как «обычное, так себе».', 'f')] },
@@ -234,25 +237,26 @@
           O('awkward', 'Hello, I am Ivan. Give me Ms. Lopez.', 'Здравствуйте, я Иван. Дайте мне мисс Лопес.', 'По телефону — this is Ivan. И «give me» — грубо.', 'b')] },
         b: { npc: "Just a moment, please… I'm sorry, she's in a meeting. Can I take a message?", ru: 'Минутку… Извините, она на встрече. Что-нибудь передать?', options: [
           O('best', 'Yes, please. Could you ask her to call me back?', 'Да, пожалуйста. Попросите её перезвонить мне?', 'Отлично.', 'c'),
-          O('ok', 'Okay. I call later.', 'Хорошо. Я позвоню позже.', 'Нужно будущее: I\'ll call back later.', 'c'),
-          O('awkward', 'When she is free?', 'Когда она свободна?', 'Порядок слов: When will she be free?', 'c')] },
-        c: { npc: "Of course. What's your number?", ru: 'Конечно. Ваш номер?', options: [
+          O('ok', 'Okay. I call later.', 'Хорошо. Я позвоню позже.', 'Нужно будущее: I\'ll call back later.', "later"),
+          O('awkward', 'When she is free?', 'Когда она свободна?', 'Порядок слов: When will she be free?', 'c', "After three. I can ask her to call you then.", "После трёх. Могу попросить её вам перезвонить.")] },
+        c: { npc: "What number can she reach you on?", ru: "По какому номеру она может вам перезвонить?", options: [
           O('best', "It's 555-0142.", '555-0142.', 'Коротко и естественно.', 'd'),
           O('ok', 'My number is 555-0142.', 'Мой номер 555-0142.', 'Правильно. It\'s… — короче.', 'd'),
           O('awkward', 'Write: 555-0142.', 'Пишите: 555-0142.', 'Повелительное «write» звучит грубо.', 'd')] },
         d: { npc: "Sorry, you're breaking up. Could you repeat that?", ru: 'Простите, вы пропадаете. Повторите?', options: [
           O('best', 'Sure — 555-0142.', 'Конечно — 555-0142.', 'Отлично.', 'e'),
           O('best', 'Can you hear me now? 555-0142.', 'Теперь слышно? 555-0142.', 'Естественно при плохой связи.', 'e'),
-          O('awkward', 'What breaking?', 'Что ломается?', 'You\'re breaking up — «вы пропадаете», про плохую связь.', 'e', 'The line — I can barely hear you. Your number again?', 'Связь — я вас почти не слышу. Ещё раз номер?')] },
+          O('awkward', 'What breaking?', 'Что ломается?', 'You\'re breaking up — «вы пропадаете», про плохую связь.', 'e', "The line was bad, but I can see your number on my screen now.", "Связь прерывалась, но теперь я вижу ваш номер на экране.")] },
         e: { npc: 'Got it. And what is this regarding?', ru: 'Записала. А по какому вопросу?', options: [
           O('best', "I'm calling about the job interview on Friday.", 'Я звоню по поводу собеседования в пятницу.', 'Отлично: I\'m calling about…', 'end'),
           O('ok', 'About interview.', 'Про собеседование.', 'Нужен артикль и уточнение: about the interview on Friday.', 'end'),
           O('awkward', 'It is secret.', 'Это секрет.', 'Звучит странно — секретарю нужно понять, что передать.', 'end')] },
-        end: { npc: "Thank you, Mr. Petrov. I'll give her the message.", ru: 'Спасибо, мистер Петров. Я всё передам.', end: true }
+        end: { npc: "Thanks. I'll ask Ms. Lopez to call you back.", ru: "Спасибо. Попрошу госпожу Лопес перезвонить вам.", end: true },
+        later: { npc: "All right. She'll be free after three. Please call back then.", ru: "Хорошо. После трёх она освободится. Перезвоните тогда, пожалуйста.", end: true }
       }
     },
     {
-      id: 'd-weekend', topic: 'plans', level: 'A2', title: 'Планы на выходные', partner: 'Emma', scenario: 's-reschedule',
+      id: 'd-weekend', topic: 'plans', level: 'A2', title: 'Планы на выходные', partner: 'Emma', scenario: 's-weekend-plans',
       setting: 'Your friend Emma calls you on Thursday evening.', settingRu: 'Ваша подруга Эмма звонит вам в четверг вечером.',
       learn: ['Are you free', "I'd love to!", 'How about', 'Sounds good!', 'Let me know.'],
       start: 'a',
@@ -264,24 +268,25 @@
         b: { npc: 'Some friends and I are going hiking. Do you want to come?', ru: 'Мы с друзьями идём в поход. Пойдёшь?', options: [
           O('best', "I'd love to! What time?", 'С удовольствием! Во сколько?', 'Тепло и сразу к делу.', 'c'),
           O('ok', 'Yes, okay.', 'Да, ладно.', 'Звучит равнодушно. I\'d love to! — тепло.', 'c'),
-          O('wrong', "I don't want.", 'Не хочу.', 'Резкий отказ. Если не хотите: Thanks, but maybe another time.', 'c', 'Oh… Well, think about it!', 'Ох… Ну, подумай!')] },
+          O('wrong', "I don't want.", 'Не хочу.', 'Резкий отказ. Если не хотите: Thanks, but maybe another time.', "later")] },
         c: { npc: "We're leaving at 7 a.m.", ru: 'Выезжаем в 7 утра.', options: [
           O('best', "Wow, that's early! How about 8?", 'Ого, рано! Может, в 8?', 'Мягко предлагаете свой вариант.', 'd'),
           O('ok', 'Okay, sounds good!', 'Хорошо, отлично!', 'Тоже естественно.', 'd'),
           O('awkward', '7 is very early for me, no.', '7 — очень рано для меня, нет.', 'Резко. Предложите вариант: How about 8?', 'd')] },
-        d: { npc: 'Hmm, how about 7:30?', ru: 'Хм, как насчёт 7:30?', options: [
+        d: { npc: "Actually, the first bus is at 7:30. Would that work?", ru: "Вообще-то первый автобус в 7:30. Подойдёт?", options: [
           O('best', "Sounds good! Let's meet at 7:30.", 'Отлично! Встречаемся в 7:30.', 'Идеально.', 'e'),
           O('ok', 'Okay.', 'Хорошо.', 'Нормально, но суховато.', 'e'),
           O('awkward', 'It is good for me the 7:30.', 'Мне подходит 7:30.', 'Неестественно. 7:30 works for me / Sounds good.', 'e')] },
         e: { npc: 'Great! Oh, and bring some snacks.', ru: 'Отлично! И захвати перекус.', options: [
           O('best', 'Sure! Let me know if you need anything else.', 'Конечно! Если что-то ещё нужно — скажи.', 'Отлично.', 'end'),
           O('ok', 'Okay, I will.', 'Хорошо, возьму.', 'Нормально.', 'end'),
-          O('awkward', 'Why me?', 'Почему я?', 'Звучит как недовольство. Просто: Sure!', 'end')] },
-        end: { npc: 'Awesome. See you Saturday!', ru: 'Супер. До субботы!', end: true }
+          O('awkward', 'Why me?', 'Почему я?', 'Звучит как недовольство. Просто: Sure!', 'end', "We're all bringing something. I'll bring the drinks.", "Каждый что-нибудь принесёт. Я возьму напитки.")] },
+        end: { npc: 'Awesome. See you Saturday!', ru: 'Супер. До субботы!', end: true },
+        later: { npc: "All right, maybe another time!", ru: "Ладно, может, в другой раз!", end: true }
       }
     },
     {
-      id: 'd-pharmacy', topic: 'health', level: 'A2', title: 'В аптеке', partner: 'Pharmacist', scenario: 's-doctor',
+      id: 'd-pharmacy', topic: 'health', level: 'A2', title: 'В аптеке', partner: 'Pharmacist', scenario: 's-pharmacy',
       setting: 'You have a bad cold and go to a pharmacy.', settingRu: 'Вы сильно простыли и пришли в аптеку.',
       learn: ["I've got a cold.", 'My throat hurts', 'Do I need a prescription?', 'Get well soon!'],
       start: 'a',
@@ -298,7 +303,7 @@
           O('best', 'Thanks. Do I need a prescription?', 'Спасибо. Нужен рецепт?', 'Полезный вопрос.', 'd'),
           O('ok', 'Okay, thank you.', 'Хорошо, спасибо.', 'Нормально.', 'd'),
           O('awkward', 'I need recipe?', 'Мне нужен рецепт?', 'recipe — рецепт блюда. Лекарственный — prescription.', 'd')] },
-        d: { npc: "No, they're over the counter. Anything else?", ru: 'Нет, они без рецепта. Что-нибудь ещё?', options: [
+        d: { npc: "You can buy them without a prescription. They're over the counter. Anything else?", ru: "Их можно купить без рецепта. Что-нибудь ещё?", options: [
           O('best', "No, that's it. How much are they?", 'Нет, это всё. Сколько стоят?', 'Естественно.', 'end'),
           O('ok', "That's all.", 'Это всё.', 'Нормально.', 'end'),
           O('awkward', 'What means over the counter?', 'Что значит over the counter?', 'Грамматика: What does "over the counter" mean? (= без рецепта)', 'end', "It means you don't need a prescription.", 'Это значит, рецепт не нужен.')] },
@@ -325,11 +330,11 @@
           O('best', "No, this is my first time. It's a great party!", 'Нет, впервые. Классная вечеринка!', 'Ответ + позитив.', 'd'),
           O('ok', 'No, never.', 'Нет, никогда.', 'Суховато. Добавьте что-то позитивное.', 'd'),
           O('awkward', 'No, I have never been in his party before in my life.', 'Нет, никогда в жизни не был на его вечеринке.', 'Тяжеловесно. Коротко: No, it\'s my first time.', 'd')] },
-        d: { npc: "I'm going to Lisbon next month, actually.", ru: 'Кстати, я в следующем месяце еду в Лиссабон.', options: [
+        d: { npc: "Sam's parties are always fun. We met up in Paris last year, and I'm going to Lisbon next month.", ru: "У Сэма всегда весело. В прошлом году мы встретились в Париже, а в следующем месяце я еду в Лиссабон.", options: [
           O('best', 'Lucky you! Have you been there before?', 'Везёт! Ты там уже была?', 'Реакция + вопрос.', 'e'),
           O('ok', 'Nice.', 'Здорово.', 'Немного равнодушно.', 'e'),
           O('awkward', 'Why Lisbon?', 'Почему Лиссабон?', 'Может прозвучать резко. Лучше: Oh nice! What\'s taking you there?', 'e')] },
-        e: { npc: "No, it's my first trip. I'm so excited!", ru: 'Нет, впервые. Я в предвкушении!', options: [
+        e: { npc: "It'll be my first time there. I've always wanted to see the old town!", ru: "Поеду туда впервые. Всегда хотелось посмотреть старый город!", options: [
           O('best', "That sounds amazing. You'll love it!", 'Звучит потрясающе. Тебе понравится!', 'Тепло и позитивно.', 'f'),
           O('ok', "That's good.", 'Это хорошо.', 'Нормально, но без эмоций.', 'f'),
           O('awkward', "Be careful, it's dangerous.", 'Будь осторожна, там опасно.', 'Негатив в small talk не приветствуется.', 'f')] },
@@ -361,8 +366,8 @@
         d: { npc: 'If it continues, would you like to switch rooms?', ru: 'Если продолжится, хотите сменить номер?', options: [
           O('best', 'Yes, if possible. Would it be possible to get a quieter room?', 'Да, если можно. Можно ли номер потише?', 'Вежливая просьба.', 'end'),
           O('ok', 'Maybe, yes.', 'Может быть, да.', 'Нормально.', 'end'),
-          O('awkward', 'Yes, and I want a discount.', 'Да, и хочу скидку.', 'Компенсацию просить можно, но мягче: Would you be able to offer a discount?', 'end')] },
-        end: { npc: "Of course. I'll call you back in ten minutes.", ru: 'Конечно. Перезвоню через десять минут.', end: true }
+          O('awkward', 'Yes, and I want a discount.', 'Да, и хочу скидку.', 'Компенсацию просить можно, но мягче: Would you be able to offer a discount?', 'end', "I'll ask my manager about a discount and check for a quieter room.", "Уточню у руководителя насчёт скидки и поищу номер потише.")] },
+        end: { npc: "I'll check what's available and call you back in ten minutes.", ru: "Посмотрю, какие номера свободны, и перезвоню через десять минут.", end: true }
       }
     },
     {
@@ -375,15 +380,15 @@
           O('best', 'It was great, thanks! We went to the lake. How about yours?', 'Отлично, спасибо! Ездили на озеро. А ваши?', 'Ответ + деталь + встречный вопрос.', 'b'),
           O('ok', 'Good.', 'Хорошо.', 'Суховато для small talk.', 'b'),
           O('awkward', 'Why do you ask?', 'А почему вы спрашиваете?', 'В офисе это обычный small talk, не допрос.', 'b')] },
-        b: { npc: "Pretty relaxing. Listen, what's the status on the client report?", ru: 'Спокойно. Слушай, как дела с отчётом для клиента?', options: [
+        b: { npc: "Just catching up. I had a relaxing weekend. How's the client report coming along?", ru: "Просто интересуюсь. Я хорошо отдохнула. Как идёт работа над отчётом для клиента?", options: [
           O('best', "It's almost done. I'll get it done by Wednesday.", 'Почти готов. Закончу к среде.', 'Уверенно и конкретно.', 'c'),
           O('ok', "It's not ready.", 'Не готов.', 'Честно, но добавьте, когда будет.', 'c'),
           O('awkward', "I don't know status.", 'Не знаю статус.', 'Звучит безответственно. Let me check — и уточните.', 'c')] },
-        c: { npc: 'Great. Could you also give Tom a hand with the presentation?', ru: 'Отлично. Поможешь ещё Тому с презентацией?', options: [
+        c: { npc: "Keep me posted. Could you also give Tom a hand with the presentation?", ru: "Держи меня в курсе. А можешь ещё помочь Тому с презентацией?", options: [
           O('best', 'Sure, no problem. When is it due?', 'Конечно. Когда срок?', 'Согласие + уточнение срока.', 'd'),
           O('ok', 'Okay.', 'Хорошо.', 'Нормально.', 'd'),
           O('wrong', "It's not my job.", 'Это не моя работа.', 'Рискованно. Если заняты: I\'d love to help, but I\'m swamped this week.', 'd', 'Hmm. Let\'s talk about it later.', 'Хм. Обсудим позже.')] },
-        d: { npc: "It's due Friday. Are you free for a quick call at 2?", ru: 'Срок — пятница. Свободен на короткий созвон в 2?', options: [
+        d: { npc: "The presentation is due Friday. Are you free for a quick call at two to discuss the workload?", ru: "Презентацию нужно сдать в пятницу. У тебя есть время созвониться в два и обсудить нагрузку?", options: [
           O('best', 'Yes, 2 works for me.', 'Да, в 2 удобно.', 'works for me — естественно.', 'e'),
           O('best', "Let me check… Yes, I'm free.", 'Сейчас проверю… Да, свободен.', 'Естественно.', 'e'),
           O('awkward', 'Yes, at 2 I am free for you.', 'Да, в 2 я свободен для вас.', 'Неестественно. 2 works for me.', 'e')] },
@@ -407,20 +412,20 @@
         b: { npc: "I'm sorry about that. Can I see your baggage tag?", ru: 'Сожалею. Можно багажную бирку?', options: [
           O('best', 'Sure, here it is.', 'Конечно, вот.', 'Естественно.', 'c'),
           O('ok', 'Here.', 'Вот.', 'Коротковато.', 'c'),
-          O('awkward', 'What tag?', 'Какую бирку?', 'Бирка обычно наклеена на посадочный: Sure, here it is.', 'c')] },
+          O('awkward', 'What tag?', 'Какую бирку?', 'Бирка обычно наклеена на посадочный: Sure, here it is.', 'c', "The sticker you got at check-in. I can also look it up using your boarding pass.", "Наклейка, которую вы получили при регистрации. Номер можно также найти по посадочному талону.")] },
         c: { npc: 'Can you describe the bag?', ru: 'Опишите сумку.', options: [
           O('best', "It's a large black suitcase with a red ribbon on the handle.", 'Большой чёрный чемодан с красной лентой на ручке.', 'Отлично: размер, цвет, приметы.', 'd'),
           O('ok', 'Black, big.', 'Чёрный, большой.', 'Понятно, но лучше полным предложением.', 'd'),
           O('awkward', "It's normal bag.", 'Обычная сумка.', 'Такое описание не поможет найти багаж.', 'd')] },
         d: { npc: "It's still in Frankfurt. It should arrive tomorrow. Where are you staying?", ru: 'Он ещё во Франкфурте. Прибудет завтра. Где вы остановились?', options: [
           O('best', 'At the Maple Hotel downtown. Could you deliver it there?', 'В отеле Maple в центре. Можете доставить туда?', 'Отлично: адрес + просьба.', 'e'),
-          O('ok', 'In hotel.', 'В отеле.', 'Нужны детали и артикль: at the Maple Hotel.', 'e'),
-          O('awkward', 'This is unacceptable! I need it now!', 'Это неприемлемо! Мне нужно сейчас!', 'Эмоции понятны, но агент не виноват. Спокойная просьба сработает лучше.', 'e')] },
-        e: { npc: "Absolutely. We'll deliver it by tomorrow evening.", ru: 'Конечно. Доставим завтра к вечеру.', options: [
+          O('ok', 'In hotel.', 'В отеле.', 'Нужны детали и артикль: at the Maple Hotel.', 'e', "I'll need the hotel name and address on this form, please.", "Укажите, пожалуйста, название и адрес отеля в этом бланке."),
+          O('awkward', 'This is unacceptable! I need it now!', 'Это неприемлемо! Мне нужно сейчас!', 'Эмоции понятны, но агент не виноват. Спокойная просьба сработает лучше.', 'e', "I'm sorry, we can't get it here today. Please write your address on this form.", "Простите, сегодня багаж не прибудет. Укажите ваш адрес в этом бланке.")] },
+        e: { npc: "We'll deliver your bag to the address you provide by tomorrow evening.", ru: "Мы доставим багаж по указанному вами адресу до завтрашнего вечера.", options: [
           O('best', 'Thank you. Could you give me a reference number?', 'Спасибо. Можно номер обращения?', 'Разумно — номер понадобится.', 'end'),
           O('ok', 'Okay, thanks.', 'Хорошо, спасибо.', 'Нормально.', 'end'),
           O('awkward', 'Sure?', 'Точно?', 'Звучит недоверчиво.', 'end')] },
-        end: { npc: "Of course. Here's your file reference.", ru: 'Конечно. Вот номер вашего обращения.', end: true }
+        end: { npc: "Here's your file reference. You can use it to track your bag.", ru: "Вот номер вашего обращения. По нему можно отследить багаж.", end: true }
       }
     },
     {
@@ -443,9 +448,10 @@
           O('awkward', 'They are not working good.', 'Они работают не хорошо.', 'Говорят: They don\'t work properly.', 'd')] },
         d: { npc: 'I can exchange them or give you a refund.', ru: 'Могу обменять или вернуть деньги.', options: [
           O('best', "I'd like a refund, please.", 'Верните деньги, пожалуйста.', 'Чётко.', 'end'),
-          O('best', 'Could I exchange them for a different model?', 'Можно обменять на другую модель?', 'Отлично.', 'end'),
+          O('best', 'Could I exchange them for a different model?', 'Можно обменять на другую модель?', 'Отлично.', "exchange"),
           O('awkward', 'Refund me.', 'Верните мне.', 'Звучит как приказ.', 'end')] },
-        end: { npc: 'No problem. The refund will be on your card in 3–5 days.', ru: 'Без проблем. Деньги вернутся на карту через 3–5 дней.', end: true }
+        end: { npc: 'No problem. The refund will be on your card in 3–5 days.', ru: 'Без проблем. Деньги вернутся на карту через 3–5 дней.', end: true },
+        exchange: { npc: "Of course. Let's look at the other models you can choose from.", ru: "Конечно. Давайте посмотрим, на какие модели можно обменять наушники.", end: true }
       }
     },
 
@@ -468,7 +474,7 @@
           O('best', 'I see your point, but the client asked for those features specifically.', 'Понимаю, но клиент просил именно эти функции.', 'Вежливое несогласие с аргументом.', 'd'),
           O('ok', 'Okay, good idea.', 'Хорошо, хорошая идея.', 'Можно, но вы теряете важное для клиента.', 'd'),
           O('awkward', "You don't understand the project.", 'Вы не понимаете проект.', 'Звучит как обвинение. Мягче: I see your point, but…', 'd')] },
-        d: { npc: 'Fair enough. What if I ask the client for Thursday?', ru: 'Справедливо. А если попросить у клиента четверг?', options: [
+        d: { npc: "Before we cut anything, what if I ask the client for Thursday instead?", ru: "Прежде чем что-то убирать, может, я попрошу клиента перенести срок на четверг?", options: [
           O('best', 'That would work. Just to clarify, would that include final testing?', 'Подходит. Просто уточню: включая финальное тестирование?', 'Согласие + уточнение.', 'e'),
           O('ok', 'Thursday is fine.', 'Четверг подходит.', 'Нормально.', 'e'),
           O('awkward', 'Thursday is also bad but okay.', 'Четверг тоже плохо, но ладно.', 'Звучит недовольно.', 'e')] },
@@ -489,23 +495,24 @@
           O('best', "No way! Congratulations, I'm so happy for you!", 'Да ладно! Поздравляю, так за тебя рад!', 'Эмоционально и тепло.', 'b'),
           O('ok', "That's good.", 'Это хорошо.', 'Слишком сдержанно для такой новости.', 'b'),
           O('awkward', 'Why Google?', 'Почему Google?', 'Не та реакция — сначала порадуйтесь.', 'b')] },
-        b: { npc: 'Thanks! But the bad news is I have to move to Dublin.', ru: 'Спасибо! Но плохая новость — придётся переехать в Дублин.', options: [
+        b: { npc: "It's a great opportunity, but there's a catch. I have to move to Dublin.", ru: "Это отличная возможность, но есть одна сложность. Мне нужно переехать в Дублин.", options: [
           O('best', "Oh, I'm sorry to hear that. I'll miss you! When are you leaving?", 'Жаль это слышать. Буду скучать! Когда уезжаешь?', 'Сочувствие + вопрос.', 'c'),
           O('ok', 'Oh no.', 'О нет.', 'Можно продолжить вопросом.', 'c'),
           O('awkward', 'Good for you!', 'Молодец!', 'Не подходит к грустной новости — это реакция на достижение.', 'c')] },
-        c: { npc: 'Next month. And my landlord says I have to be out in two weeks!', ru: 'Через месяц. А хозяин квартиры требует съехать через две недели!', options: [
+        c: { npc: "I'm leaving next month, and my landlord says I have to be out in two weeks!", ru: "Уезжаю в следующем месяце, а хозяин квартиры велит съехать через две недели!", options: [
           O('best', "You've got to be kidding! That's so stressful.", 'Да ты шутишь! Какой стресс.', 'Сильная эмоция к месту.', 'd'),
           O('ok', 'What a shame.', 'Как жаль.', 'Подходит, но слабовато.', 'd'),
           O('awkward', 'Fair enough.', 'Справедливо.', 'Звучит равнодушно — «ну, логично».', 'd')] },
         d: { npc: 'Tell me about it! Could I maybe stay at your place for a week?', ru: 'И не говори! Можно я поживу у тебя неделю?', options: [
           O('best', 'Of course! Stay as long as you need.', 'Конечно! Живи сколько нужно.', 'Щедро и тепло.', 'e'),
-          O('ok', 'Maybe. Let me check with my roommate.', 'Может быть. Спрошу соседа.', 'Честно и нормально.', 'e'),
-          O('awkward', "It's not my problem.", 'Это не моя проблема.', 'Очень холодно для друга.', 'e')] },
-        e: { npc: "You're a lifesaver! Coffee's on me.", ru: 'Ты меня спасаешь! Кофе за мой счёт.', options: [
+          O('ok', 'Maybe. Let me check with my roommate.', 'Может быть. Спрошу соседа.', 'Честно и нормально.', 'e', "Thanks for checking. Let me know what your roommate says.", "Спасибо, что спросишь. Дай знать, что скажет сосед."),
+          O('awkward', "It's not my problem.", 'Это не моя проблема.', 'Очень холодно для друга.', "hotel")] },
+        e: { npc: "Thanks for hearing me out. Coffee's on me.", ru: "Спасибо, что выслушал. Кофе за мой счёт.", options: [
           O('best', 'Ha, deal! Thanks.', 'Ха, договорились! Спасибо.', 'Легко и дружелюбно.', 'end'),
           O('ok', 'Thank you.', 'Спасибо.', 'Нормально.', 'end'),
           O('awkward', 'Yes, you pay.', 'Да, ты платишь.', 'Звучит грубовато.', 'end')] },
-        end: { npc: 'Seriously, thank you.', ru: 'Серьёзно, спасибо.', end: true }
+        end: { npc: 'Seriously, thank you.', ru: 'Серьёзно, спасибо.', end: true },
+        hotel: { npc: "Okay. I'll ask someone else.", ru: "Ладно. Спрошу у кого-нибудь ещё.", end: true }
       }
     },
     {
@@ -518,7 +525,7 @@
           O('best', "That's a good point, but what about people who don't drive?", 'Хороший довод, но как быть тем, кто не водит?', 'Признали аргумент и мягко возразили.', 'b'),
           O('ok', "I don't agree.", 'Не согласен.', 'Прямо. Лучше смягчить и аргументировать.', 'b'),
           O('awkward', 'You are wrong.', 'Ты не прав.', 'Слишком резко.', 'b')] },
-        b: { npc: 'They could take the company shuttle.', ru: 'Они могли бы ездить на корпоративном автобусе.', options: [
+        b: { npc: "For anyone who doesn't drive, there's the company shuttle.", ru: "Для тех, кто не водит, есть корпоративный автобус.", options: [
           O('best', 'I see your point, but a shuttle adds almost an hour to the commute.', 'Понимаю, но автобус добавляет почти час к дороге.', 'Аргумент с фактами.', 'c'),
           O('ok', 'Maybe.', 'Может быть.', 'Уклончиво.', 'c'),
           O('awkward', 'Shuttle is bad idea.', 'Автобус — плохая идея.', 'Без аргументов и артикля: a bad idea.', 'c')] },
@@ -529,8 +536,8 @@
         d: { npc: 'Fair enough. Having said that, we need to decide by Friday.', ru: 'Справедливо. При этом решить нужно к пятнице.', options: [
           O('best', "Agreed. Let's put together a quick survey today.", 'Согласен. Давай сегодня сделаем быстрый опрос.', 'Решение и действие.', 'end'),
           O('ok', 'Okay.', 'Хорошо.', 'Нормально.', 'end'),
-          O('awkward', 'Friday is too soon, no way.', 'Пятница — слишком рано, ни за что.', 'Резко и без альтернативы.', 'end')] },
-        end: { npc: 'Sounds like a plan.', ru: 'Звучит как план.', end: true }
+          O('awkward', 'Friday is too soon, no way.', 'Пятница — слишком рано, ни за что.', 'Резко и без альтернативы.', 'end', "We can ask for more time, but let's gather the team's views today.", "Можем попросить больше времени, но давай узнаем мнение команды уже сегодня.")] },
+        end: { npc: "I'll send out a short survey so we have some answers by Friday.", ru: "Я разошлю короткий опрос, чтобы к пятнице у нас были ответы.", end: true }
       }
     },
 
@@ -558,10 +565,10 @@
           O('ok', 'I tell them they are wrong.', 'Говорю, что они не правы.', 'Слишком прямолинейно.', 'e'),
           O('awkward', 'I avoid them.', 'Избегаю их.', 'Плохой сигнал для менеджера.', 'e')] },
         e: { npc: 'Do you have any questions for us?', ru: 'У вас есть к нам вопросы?', options: [
-          O('best', 'Yes — what would success look like in the first six months?', 'Да — каким был бы успех в первые полгода?', 'Сильный вопрос: показывает интерес к результату.', 'end'),
+          O('best', 'Yes — what would success look like in the first six months?', 'Да — каким был бы успех в первые полгода?', 'Сильный вопрос: показывает интерес к результату.', 'end', "By then we'd like you to be leading a project and meeting its deadlines.", "К этому времени мы рассчитываем, что вы будете вести проект и соблюдать сроки."),
           O('ok', 'No, thank you.', 'Нет, спасибо.', 'Лучше задать вопрос — это показывает интерес.', 'end'),
-          O('awkward', 'How much is the salary?', 'Какая зарплата?', 'Не первым вопросом — о деньгах лучше позже.', 'end')] },
-        end: { npc: "Great question. Thanks — we'll get back to you by Friday.", ru: 'Отличный вопрос. Спасибо — ответим до пятницы.', end: true }
+          O('awkward', 'How much is the salary?', 'Какая зарплата?', 'Не первым вопросом — о деньгах лучше позже.', 'end', "HR will send you the salary range this afternoon.", "Сегодня после обеда отдел кадров пришлёт вам диапазон зарплат.")] },
+        end: { npc: "Thanks for coming in. We'll get back to you by Friday.", ru: "Спасибо, что пришли. Мы свяжемся с вами до пятницы.", end: true }
       }
     },
     {
@@ -577,7 +584,7 @@
         b: { npc: 'I apologize for the inconvenience. Can I have your account number?', ru: 'Приносим извинения. Номер счёта, пожалуйста.', options: [
           O('best', "Sure, it's 4471-2290.", 'Конечно, 4471-2290.', 'Естественно.', 'c'),
           O('ok', '4471-2290.', '4471-2290.', 'Нормально.', 'c'),
-          O('awkward', 'You should know it.', 'Вы должны его знать.', 'Недружелюбно — сотрудник следует процедуре.', 'c')] },
+          O('awkward', 'You should know it.', 'Вы должны его знать.', 'Недружелюбно — сотрудник следует процедуре.', 'c', "I'll look it up using the number you're calling from.", "Поищу по номеру, с которого вы звоните.")] },
         c: { npc: 'I see the double charge. The refund could take up to 30 days.', ru: 'Вижу двойное списание. Возврат — до 30 дней.', options: [
           O('best', 'Is there any way to speed that up? Thirty days seems like a lot.', 'Можно ли ускорить? Тридцать дней — это много.', 'Вежливая настойчивость.', 'd'),
           O('ok', 'Okay.', 'Хорошо.', 'Вы сдались слишком быстро.', 'd'),
@@ -589,8 +596,8 @@
         e: { npc: 'Let me check with my supervisor… Good news — we can refund it within 5 business days.', ru: 'Уточню у руководителя… Хорошие новости — вернём за 5 рабочих дней.', options: [
           O('best', "That's a relief. Thank you for your help!", 'Какое облегчение. Спасибо за помощь!', 'Благодарность за помощь.', 'end'),
           O('ok', 'Finally.', 'Наконец-то.', 'Звучит раздражённо — сотрудник же помог.', 'end'),
-          O('awkward', 'Why not from the start?', 'Почему не сразу?', 'Лишний упрёк.', 'end')] },
-        end: { npc: "You're welcome. Is there anything else I can help with?", ru: 'Пожалуйста. Могу ещё чем-то помочь?', end: true }
+          O('awkward', 'Why not from the start?', 'Почему не сразу?', 'Лишний упрёк.', 'end', "I needed my supervisor's approval to speed it up.", "Чтобы ускорить возврат, мне нужно было согласие руководителя.")] },
+        end: { npc: "You'll get an email confirming the refund today. Thanks for calling.", ru: "Сегодня вам придёт письмо с подтверждением возврата. Спасибо за звонок.", end: true }
       }
     }
   ];
@@ -684,7 +691,7 @@
           distractors: [X('Teacher Anna at me.', 15, 'Правильно: I have Anna / My teacher is Anna.')],
           better: 'I have Anna. How about you?', betterRu: 'У меня Анна. А у тебя?',
           explain: 'Same here — «у меня так же». Встречный вопрос снова поддерживает разговор.', learn: ['Same here.'] },
-        { npc: "Cool! Well, class is starting. See you later!", npcRu: 'Круто! Ну, урок начинается. Увидимся!', intent: 'Попрощайтесь дружелюбно.',
+        { npc: "I have Anna too! Class is starting. See you in there!", npcRu: "У меня тоже Анна! Занятие начинается. Увидимся в классе!", intent: 'Попрощайтесь дружелюбно.',
           accepted: [A('See you later, Carlos!', 98), A('See you later!', 97), A('Bye, see you later!', 96), A('See you!', 95), A('Take care!', 88)],
           keywords: ['see you|bye|take care|later'],
           distractors: [X('Goodbye forever.', 10, 'Звучит драматично — будто вы больше не увидитесь!')],
@@ -695,7 +702,7 @@
     {
       id: 's-shop', topic: 'shop', level: 'A1', title: 'Магазин одежды', partner: 'Sales assistant',
       setting: 'You are shopping for a sweater.', settingRu: 'Вы выбираете свитер в магазине.',
-      closing: "Sure! Here's your receipt.", closingRu: 'Конечно! Вот ваш чек.',
+      closing: "Yes, just bring it back with this receipt. Here you go!", closingRu: "Да, просто принесите свитер вместе с этим чеком. Держите!",
       turns: [
         { npc: 'Hi! Can I help you find anything?', npcRu: 'Здравствуйте! Помочь вам что-нибудь найти?', intent: 'Скажите, что просто смотрите.',
           accepted: [A("I'm just looking, thanks.", 98), A('Just looking, thanks.', 97), A("No, thanks. I'm just looking.", 96), A("I'm just browsing, thank you.", 95)],
@@ -715,7 +722,7 @@
           distractors: [X('I am M size.', 40, 'Говорят: I\'m a medium.'), X('Middle.', 20, 'Средний размер — medium.')],
           better: "I'm usually a medium.", betterRu: 'Обычно я ношу M.',
           explain: 'О размере одежды: I\'m a small / medium / large. usually — «обычно».' },
-        { npc: 'How does it fit?', npcRu: 'Как сидит?', intent: 'Скажите, что маловат, и спросите больший размер.',
+        { npc: "Here's a medium. The fitting room is over there. … How does it fit?", npcRu: "Вот размер M. Примерочная там. … Как сидит?", intent: 'Скажите, что маловат, и спросите больший размер.',
           accepted: [A("It's a bit too small. Do you have it in a large?", 98), A("It's a little small. Do you have a bigger size?", 95), A('A bit small. Can I try a large?', 93), A("It's too small. Do you have a large?", 90)],
           keywords: ['small', 'large|bigger|big'],
           distractors: [X('It is not fit.', 25, 'Правильно: It doesn\'t fit.')],
@@ -744,7 +751,7 @@
     {
       id: 's-hotel', topic: 'hotel', level: 'A2', title: 'Заселение', partner: 'Receptionist',
       setting: 'You arrive at a hotel in London.', settingRu: 'Вы приехали в отель в Лондоне.',
-      closing: 'My pleasure. Enjoy your stay!', closingRu: 'Всегда пожалуйста. Приятного отдыха!',
+      closing: "It's on the back of your key card. Enjoy your stay!", closingRu: "Он на обратной стороне вашей ключ-карты. Приятного отдыха!",
       turns: [
         { npc: 'Good evening! How can I help you?', npcRu: 'Добрый вечер! Чем могу помочь?', intent: 'Скажите, что у вас бронь на имя Смирнов.',
           accepted: [A('Hi, I have a reservation under the name Smirnov.', 98), A('Hi, I have a booking under the name Smirnov.', 97), A('Good evening. I have a reservation under Smirnov.', 96), A("I'd like to check in. The name is Smirnov.", 94)],
@@ -858,23 +865,23 @@
           explain: 'В вопросе глагол to be идёт перед подлежащим: Is it far?', learn: ['Is it far from here?'] },
         { npc: "About 40 minutes. It's rush hour.", npcRu: 'Минут 40. Сейчас час пик.', intent: 'Спросите, можно ли оплатить картой.',
           accepted: [A('No problem. Do you take cards?', 98), A('Okay. Can I pay by card?', 98), A('Can I pay with a card?', 93)],
-          keywords: ['card'],
+          keywords: ['card', 'take|accept|pay|possible|ok|okay|work|allowed'],
           distractors: [X('Card is possible?', 35, 'Калька. Can I pay by card? / Do you take cards?')],
           better: 'No problem. Do you take cards?', betterRu: 'Без проблем. Карты принимаете?',
-          explain: 'Do you take cards? — «вы принимаете карты?» — очень естественно.', learn: ['Can I pay by card?', 'rush hour'] },
-        { npc: 'Do you want me to take the highway or the city road?', npcRu: 'Поедем по шоссе или через город?', intent: 'Скажите, что как быстрее.',
+          explain: 'Do you take cards? означает «Вы принимаете карты?». Можно также спросить Can I pay by card? — «Можно заплатить картой?»', learn: ['Can I pay by card?', 'rush hour'] },
+        { npc: "Yes, you can pay by card. Should I take the highway or the city streets?", npcRu: "Да, можно оплатить картой. Поедем по шоссе или по городским улицам?", intent: 'Попросите выбрать самый быстрый маршрут.',
           accepted: [A('Whichever is faster, please.', 97), A('The faster one, please.', 95), A('Whatever is faster, thanks.', 95)],
           keywords: ['faster'],
           distractors: [X('You decide.', 45, 'Понятно, но точнее: Whichever is faster, please.')],
-          better: 'Whichever is faster, please.', betterRu: 'Как быстрее, пожалуйста.',
-          explain: 'whichever / whatever — «какой угодно из этих». Удобно, когда вам всё равно.' },
-        { npc: 'Highway it is. Any music preference?', npcRu: 'Значит, по шоссе. Музыку какую-нибудь?', intent: 'Попросите что-нибудь спокойное.',
+          better: 'Whichever is faster, please.', betterRu: 'Поедем там, где быстрее, пожалуйста.',
+          explain: 'Whichever is faster означает «тем путём, которым быстрее». Водитель сам выбирает один из двух маршрутов.' },
+        { npc: "The highway's faster right now. What kind of music would you like?", npcRu: "Сейчас по шоссе быстрее. Какую музыку включить?", intent: 'Попросите что-нибудь спокойное.',
           accepted: [A('Something quiet, please.', 96), A('Something calm would be great.', 95), A('Anything quiet is fine, thanks.', 94)],
           keywords: ['quiet|calm'],
           distractors: [X('No music I want.', 30, 'Мягче: Something quiet, please.')],
           better: 'Something quiet, please.', betterRu: 'Что-нибудь спокойное, пожалуйста.',
           explain: 'something + прилагательное: something quiet / cheap / warm.' },
-        { npc: "Sure, card's fine. … Okay, here we are.", npcRu: 'Конечно, можно картой. … Приехали.', intent: 'Поблагодарите и попросите чек.',
+        { npc: "I'll put on some quiet music. … Here we are, the Palmer House. You can tap your card here.", npcRu: "Включу что-нибудь спокойное. … Приехали, отель Palmer House. Приложите карту вот здесь.", intent: 'Поблагодарите и попросите чек.',
           accepted: [A('Thanks! Can I get a receipt, please?', 98), A('Could I get a receipt?', 97), A('Can I have a receipt, please?', 95)],
           keywords: ['receipt'],
           distractors: [X('Give me check.', 25, 'check — счёт в ресторане. Из такси — receipt. И give me — грубо.')],
@@ -885,7 +892,7 @@
     {
       id: 's-doctor', topic: 'health', level: 'B1', title: 'У врача', partner: 'Dr. Patel',
       setting: "You're at a clinic because you've felt sick for three days.", settingRu: 'Вы в клинике — вам плохо уже три дня.',
-      closing: 'Take care. Get well soon!', closingRu: 'Берегите себя. Выздоравливайте!',
+      closing: "You're welcome. Take care!", closingRu: "Пожалуйста. Берегите себя!",
       turns: [
         { npc: "Hi, I'm Dr. Patel. What seems to be the problem?", npcRu: 'Здравствуйте, я доктор Патель. Что вас беспокоит?', intent: 'Скажите, что три дня болят горло и голова.',
           accepted: [A("I've had a sore throat and a headache for three days.", 98), A("I've been feeling sick for three days — sore throat and headache.", 97), A("My throat hurts and I have a headache. It's been three days.", 95)],
@@ -905,25 +912,25 @@
           distractors: [X('I drink pills.', 30, 'Таблетки не «пьют»: take pills / take medication.')],
           better: 'Just some painkillers for the headache.', betterRu: 'Только обезболивающее от головы.',
           explain: 'Лекарства по-английски take, а не drink.' },
-        { npc: 'It looks like a virus. Rest, drink lots of fluids, and take these twice a day.', npcRu: 'Похоже на вирус. Отдыхайте, пейте больше жидкости и принимайте это дважды в день.', intent: 'Спросите про побочные эффекты.',
+        { npc: "It looks like a virus. Let's talk about a medicine for your symptoms.", npcRu: "Похоже на вирус. Обсудим лекарство для облегчения симптомов.", intent: 'Спросите про побочные эффекты.',
           accepted: [A('Okay. Are there any side effects?', 98), A('Does it have any side effects?', 97), A('Are there side effects?', 94)],
           keywords: ['side effect|side effects'],
           distractors: [],
           better: 'Okay. Are there any side effects?', betterRu: 'Хорошо. Есть побочные эффекты?',
           explain: 'side effects — побочные эффекты. В вопросе — any.', learn: ['side effects'] },
-        { npc: 'Do you have any allergies to medication?', npcRu: 'Аллергия на лекарства есть?', intent: 'Скажите, что у вас аллергия на пенициллин.',
+        { npc: "It can make you feel sleepy. Are you allergic to any medicines?", npcRu: "Оно может вызвать сонливость. У вас есть аллергия на какие-нибудь лекарства?", intent: 'Скажите, что у вас аллергия на пенициллин.',
           accepted: [A("Yes, I'm allergic to penicillin.", 98), A("I'm allergic to penicillin.", 97), A('Yes — penicillin.', 90)],
           keywords: ['penicillin'],
           distractors: [X('Yes, penicillin is bad for me.', 45, 'Точнее и привычнее: I\'m allergic to penicillin.')],
           better: "Yes, I'm allergic to penicillin.", betterRu: 'Да, у меня аллергия на пенициллин.',
           explain: 'I\'m allergic to… — главная фраза об аллергии, знать её обязательно.', learn: ["I'm allergic to"] },
-        { npc: 'Good to know. Should I write you a sick note for work?', npcRu: 'Хорошо, что сказали. Выписать справку для работы?', intent: 'Согласитесь и скажите, что на два дня.',
+        { npc: "Thanks for telling me. I'll note that in your chart. Do you need a sick note for work?", npcRu: "Спасибо, что сказали. Я отмечу это в вашей карте. Вам нужна справка для работы?", intent: 'Согласитесь и скажите, что на два дня.',
           accepted: [A('Yes, please — for two days.', 96), A('Yes, please. Two days would help.', 95), A('Yes, a note for two days, please.', 95)],
           keywords: ['two days'],
           distractors: [X('Yes, write please paper.', 25, 'Конкретнее: Yes, please — for two days.')],
           better: 'Yes, please — for two days.', betterRu: 'Да, пожалуйста — на два дня.',
           explain: 'a sick note — больничная справка. Уточнить срок сразу — полезно.' },
-        { npc: 'Some people feel a bit sleepy. You should feel better in a few days.', npcRu: 'Бывает сонливость. Через пару дней станет лучше.', intent: 'Поблагодарите врача.',
+        { npc: "Here's your note for two days. I hope you feel better soon.", npcRu: "Вот ваша справка на два дня. Надеюсь, вам скоро станет лучше.", intent: 'Поблагодарите врача.',
           accepted: [A('Great, thank you so much.', 97), A('Thanks, I appreciate it.', 97), A('Thank you, doctor.', 96)],
           keywords: ['thank|thanks|appreciate'],
           distractors: [],
@@ -1003,7 +1010,7 @@
           distractors: [X("It's cold. Bad.", 25, 'Слишком резко. a bit смягчает жалобу.')],
           better: "It's really tasty, but it's a bit cold, actually.", betterRu: 'Очень вкусно, но немного холодное.',
           explain: 'Критика «сэндвичем»: похвала + a bit + проблема.' },
-        { npc: 'Would you like anything else while you wait?', npcRu: 'Принести что-нибудь, пока ждёте?', intent: 'Попросите ещё воды.',
+        { npc: "I'm sorry. I'll have the kitchen heat it up. Can I bring you anything while you wait?", npcRu: "Извините. Попрошу на кухне разогреть пасту. Вам что-нибудь принести, пока вы ждёте?", intent: 'Попросите ещё воды.',
           accepted: [A('Could we have some more water, please?', 97), A('Can we get more water, please?', 96), A('Some more water, please.', 96)],
           keywords: ['water'],
           distractors: [X('Water more.', 20, 'Соберите просьбу: Could we have some more water, please?')],
@@ -1015,7 +1022,7 @@
           distractors: [X('Yes normal.', 20, 'Теплее: Yes, thanks — the salad is excellent.')],
           better: 'Yes, thanks — the salad is excellent.', betterRu: 'Да, спасибо — салат отличный.',
           explain: 'Похвала блюду — обычная часть разговора с официантом, а не лесть.' },
-        { npc: "I'm so sorry. Let me warm it up. And dessert's on us tonight.", npcRu: 'Простите. Сейчас подогрею. И десерт сегодня за наш счёт.', intent: 'Поблагодарите за жест.',
+        { npc: "I'm glad you liked it. Here's your pasta, nice and hot. Dessert's on us tonight.", npcRu: "Рад, что салат вам понравился. Вот ваша паста, теперь горячая. Сегодня десерт за наш счёт.", intent: 'Поблагодарите за жест.',
           accepted: [A("Oh, that's very kind of you. Thank you!", 98), A("Oh, that's so nice, thank you!", 97), A('Thanks, I really appreciate it.', 97)],
           keywords: ['thank|thanks|appreciate|kind|nice'],
           distractors: [],
@@ -1046,19 +1053,19 @@
           distractors: [X('Okay. Charts too or no?', 45, 'Понятно, но резковато. Just to clarify… — вежливое уточнение.')],
           better: 'Sure. Just to clarify, do you want me to check the charts too?', betterRu: 'Конечно. Просто уточню: графики тоже проверить?',
           explain: 'Just to clarify — «просто уточню»: вежливо и профессионально.', learn: ['Just to clarify'] },
-        { npc: 'Do you want me to send the file or share the folder?', npcRu: 'Прислать файл или дать доступ к папке?', intent: 'Попросите доступ к папке.',
+        { npc: "Just the numbers, thanks. Should I send the file or share the folder?", npcRu: "Только цифры, спасибо. Прислать файл или дать доступ к папке?", intent: 'Попросите доступ к папке.',
           accepted: [A('Just share the folder, please.', 96), A('The folder link, please — easier to track changes.', 96), A('Share the folder, please — it is easier to track changes.', 95)],
           keywords: ['folder'],
           distractors: [X('Send me all, I see later.', 20, 'Определитесь: Just share the folder, please.')],
           better: 'The folder link, please — easier to track changes.', betterRu: 'Дай ссылку на папку — так проще отслеживать правки.',
           explain: 'share a folder — открыть доступ к папке. Коротко объяснить причину — хороший тон.' },
-        { npc: 'Sure. Should I add comments or edit directly?', npcRu: 'Ок. Оставлять комментарии или править напрямую?', intent: 'Попросите оставлять комментарии.',
+        { npc: "I'll send the link now. If I spot an issue while you're checking, should I comment or edit the file directly?", npcRu: "Сейчас пришлю ссылку. Если во время твоей проверки замечу ошибку, оставить комментарий или исправить её прямо в файле?", intent: 'Попросите оставлять комментарии.',
           accepted: [A('Comments, please — I would rather keep the original.', 96), A('Please add comments instead of editing.', 96), A('Comments would be better, thanks.', 95)],
           keywords: ['comment'],
           distractors: [X('You can do what you want.', 30, 'Задайте процесс: Please add comments instead of editing.')],
           better: 'Please add comments instead of editing.', betterRu: 'Оставляй, пожалуйста, комментарии, а не правь напрямую.',
           explain: 'would rather — «предпочёл бы». instead of + -ing — «вместо того чтобы».', learn: ['Just to clarify'] },
-        { npc: "Just the numbers. Thanks so much, you're a lifesaver!", npcRu: 'Только цифры. Спасибо огромное, выручаешь!', intent: 'Скажите «не за что» и попросите держать в курсе.',
+        { npc: "Comments it is. Thanks for helping me out!", npcRu: "Хорошо, оставлю комментарии. Спасибо, что выручаешь!", intent: 'Скажите «не за что» и попросите держать в курсе.',
           accepted: [A('Happy to help! Keep me posted.', 98), A('No problem! Keep me posted.', 98), A('Anytime! Let me know if anything changes.', 97)],
           keywords: ['no problem|happy|anytime|sure|welcome|no worries|pleasure', 'posted|updated|let me know|in the loop'],
           distractors: [],
@@ -1089,7 +1096,7 @@
           distractors: [X('Friday is good for me, for you?', 45, 'Говорят: Does Friday work for you?')],
           better: 'Definitely! Does Friday work for you?', betterRu: 'Конечно! Тебе удобно в пятницу?',
           explain: 'Does … work for you? — «тебе удобно?» Самый естественный способ предложить время.', learn: ['Can we reschedule?', 'What time works for you?'] },
-        { npc: 'How late do you think you will be working tonight?', npcRu: 'Как думаешь, до скольки сегодня засидишься?', intent: 'Скажите, что примерно до девяти-десяти.',
+        { npc: "Friday might work. I'll check my calendar. How late are you working tonight?", npcRu: "В пятницу, возможно, получится. Сверюсь с календарём. До скольких ты сегодня работаешь?", intent: 'Скажите, что примерно до девяти-десяти.',
           accepted: [A('Probably until nine or ten.', 96), A('Until nine or ten, probably.', 96), A('I expect until nine or ten.', 94)],
           keywords: ['nine'],
           distractors: [X('Long time, I do not know.', 25, 'Дайте ориентир: Probably until nine or ten.')],
@@ -1101,7 +1108,7 @@
           distractors: [X('No, I am fine, thanks.', 45, 'Теплее и с предложением: That\'s really kind, but no need — let\'s catch up later this week.')],
           better: "That's really kind, but no need — let's catch up later this week.", betterRu: 'Очень мило, но не нужно — увидимся позже на неделе.',
           explain: 'catch up — встретиться и наверстать общение. Отказ + встречное предложение сохраняет тепло.', learn: ['Can we reschedule?'] },
-        { npc: "Friday's tricky. Can I let you know tomorrow?", npcRu: 'С пятницей сложно. Можно скажу завтра?', intent: 'Скажите, что конечно, без спешки — как ей удобно.',
+        { npc: "All right. Can I confirm Friday with you tomorrow?", npcRu: "Хорошо. Можно я завтра точно скажу насчёт пятницы?", intent: 'Скажите, что конечно, без спешки — как ей удобно.',
           accepted: [A('Sure, no rush. Whatever works for you.', 98), A('Sure, no rush. We can play it by ear.', 98), A('Of course! Just let me know.', 96)],
           keywords: ['sure|of course|course|okay|ok|no problem|fine|yes|absolutely'],
           distractors: [],
@@ -1110,7 +1117,7 @@
       ]
     },
     {
-      id: 's-complaint', topic: 'problems', level: 'C1', title: 'Жалоба в поддержку', partner: 'Support agent',
+      id: 's-complaint', topic: 'problems', level: 'C1', title: 'Жалоба в поддержку', partner: 'Customer support',
       setting: 'Your internet has been down for three days. You call your provider for the second time.', settingRu: 'Интернет не работает три дня. Вы звоните провайдеру во второй раз.',
       closing: 'Between 9 and 12. Thank you for your patience!', closingRu: 'С 9 до 12. Спасибо за терпение!',
       turns: [
@@ -1132,19 +1139,19 @@
           distractors: [X('Give me your boss.', 20, 'Грубо. Could I speak to a supervisor?')],
           better: "I'd appreciate it if you could escalate this. Could I speak to a supervisor?", betterRu: 'Буду признателен, если вы передадите вопрос выше. Можно поговорить с руководителем?',
           explain: 'escalate — передать выше. Формально, но твёрдо.', learn: ["I'd like to escalate this.", "I'd appreciate it if", "I'll put you through."] },
-        { npc: 'Could I also confirm the best number to reach you on?', npcRu: 'Уточню номер, по которому с вами связаться?', intent: 'Назовите мобильный и попросите написать перед визитом.',
+        { npc: "I'll put you through. … Hello, I'm the supervisor. What's the best number to reach you on?", npcRu: "Сейчас соединю. … Здравствуйте, я руководитель смены. По какому номеру с вами лучше связаться?", intent: 'Назовите мобильный и попросите написать перед визитом.',
           accepted: [A('Yes — my mobile is 555 4412. Could the technician text before arriving?', 97), A('Sure, 555 4412. Could he text me before he arrives?', 95), A('My mobile is 555 4412 — please ask the technician to text first.', 95)],
           keywords: ['555 4412'],
           distractors: [X('You have my number somewhere.', 15, 'Помогите решить вопрос: my mobile is 555 4412.')],
           better: 'Yes — my mobile is 555 4412. Could the technician text before arriving?', betterRu: 'Да — мобильный 555 4412. Пусть мастер напишет перед приездом?',
           explain: 'Просьба о предупреждении экономит вам полдня ожидания.' },
-        { npc: 'Of course. Anything else I can help with today?', npcRu: 'Конечно. Ещё чем-то помочь сегодня?', intent: 'Попросите письменное подтверждение компенсации.',
+        { npc: "I'll ask the technician to text you. I can arrange a visit tomorrow morning and credit your account for the three days without service.", npcRu: "Попрошу техника написать вам. Могу назначить визит на завтра утром и сделать перерасчёт за три дня без связи.", intent: 'Попросите письменное подтверждение компенсации.',
           accepted: [A('Yes — could you confirm the credit in writing?', 97), A('Could I get written confirmation of the credit?', 96), A('Please send me written confirmation of the credit.', 94)],
           keywords: ['writing|written'],
           distractors: [X('No, I trust you.', 30, 'Лучше получить подтверждение: Could you confirm the credit in writing?')],
           better: 'Yes — could you confirm the credit in writing?', betterRu: 'Да — пришлёте подтверждение компенсации письменно?',
           explain: 'in writing — письменно. Устные обещания поддержки редко доживают до счёта.', learn: ["I'd appreciate it if"] },
-        { npc: 'One moment… Good news: my supervisor approved a visit tomorrow morning, and a credit for the three days.', npcRu: 'Минуту… Хорошие новости: руководитель одобрил визит завтра утром и компенсацию за три дня.', intent: 'Поблагодарите и спросите, во сколько ждать техника.',
+        { npc: "Certainly. I'll email you confirmation of the credit and tomorrow's visit.", npcRu: "Конечно. Пришлю вам на почту подтверждение перерасчёта и завтрашнего визита.", intent: 'Поблагодарите и спросите, во сколько ждать техника.',
           accepted: [A("That's a relief, thank you. What time should I expect the technician?", 98), A("Thank you, I really appreciate it. Do you know what time they'll arrive?", 97), A('Great, thanks for your help. What time will the technician come?', 96)],
           keywords: ['thank|thanks|appreciate|relief', 'time|when'],
           distractors: [X('Finally. What time?', 35, 'Звучит раздражённо — сотрудник же помог.')],

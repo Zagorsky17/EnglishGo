@@ -63,9 +63,14 @@
     return n;
   }
 
+  // В ответах на приглашение «can't wait» и «no problem» не означают отказ.
+  function invitationText(text) {
+    return EG.text.normalize(text).replace(/\b(?:can not wait|not (?:too )?busy|no (?:problem|worries|doubt|trouble))\b/g, 'yes');
+  }
+
   /** Оценка ответа: обычная оценка + уместность сленга для этого собеседника. */
   function evaluate(reply, text, contact) {
-    var ev = EG.dialogue.evaluateTurn(reply, text);
+    var ev = EG.dialogue.evaluateTurn(reply, reply.branches && !EG.text.hasCyrillic(text) ? invitationText(text) : text);
     var marks = EG.text.slangMarkers(text);
     var reg = contact.register;
     var bad = reg === 'formal' ? marks : reg === 'semi' ? marks.filter(function (m) { return STRONG.indexOf(m) >= 0; }) : [];
@@ -87,11 +92,12 @@
 
   /** Куда идти после ответа: ветка по ключевым словам или обычный next. */
   function nextNode(node, text) {
-    var norm = EG.text.normalize(text);
-    var branches = (node.reply && node.reply.branches) || [];
+    if (!node.reply || !node.reply.branches) return node.next;
+    var norm = invitationText(text);
+    var branches = node.reply.branches;
     for (var i = 0; i < branches.length; i++) {
       var b = branches[i];
-      if (b.keywords.every(function (g) { return EG.text.hasKeyword(norm, g); })) return b.next;
+      if (b.keywords.every(function (g) { return EG.text.hasKeyword(norm, g, true); })) return b.next;
     }
     return node.next;
   }

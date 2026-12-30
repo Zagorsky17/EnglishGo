@@ -115,11 +115,11 @@
       'Kate phones her dad from the kitchen.', 'Кейт звонит папе с кухни.', [
         L('Kate', 'Hi, Dad! Where are you?', 'Привет, пап! Ты где?'),
         L('Dad', "Hi, sweetie. I'm driving home. Why?", 'Привет, солнышко. Еду домой. А что?'),
-        L('Kate', "We're making dinner and we need some eggs. Can you buy them?", 'Мы готовим ужин, и нам нужны яйца. Можешь купить?'),
+        L("Kate", "We're making a cake and we need some eggs. Can you buy them?", "Мы печём торт, и нам нужны яйца. Можешь купить?"),
         L('Dad', 'Sure. How many do you need?', 'Конечно. Сколько нужно?'),
         L('Kate', 'Six, please. And some milk.', 'Шесть, пожалуйста. И молоко.'),
-        L('Dad', 'OK. What are you cooking?', 'Хорошо. А что вы готовите?'),
-        L('Kate', "Mum's making a cake. It's Grandma's birthday tomorrow!", 'Мама печёт торт. Завтра у бабушки день рождения!'),
+        L("Dad", "I'll get both. What's the cake for?", "Куплю и то и другое. А по какому поводу торт?"),
+        L("Kate", "It's Grandma's birthday tomorrow! Mum and I are making it for her.", "Завтра у бабушки день рождения! Мы с мамой печём для неё."),
         L('Dad', 'Oh no, I always forget birthdays! Are you going to visit her?', 'Ой, я вечно забываю про дни рождения! Вы поедете к ней?'),
         L('Kate', "Yes, we're going to see her after lunch.", 'Да, мы собираемся навестить её после обеда.'),
         L('Dad', 'Good. Is your brother at home?', 'Хорошо. А брат дома?'),
@@ -412,7 +412,7 @@
         L('Receptionist', "I see. I'll send someone up right away.", 'Понятно. Сейчас же пришлю к вам кого-нибудь.'),
         L('Mr Lee', "Thank you. And one more thing: the Wi-Fi isn't working either.", 'Спасибо. И ещё одно: Wi-Fi тоже не работает.'),
         L('Receptionist', 'Have you entered the new password? We changed it this morning.', 'Вы ввели новый пароль? Мы поменяли его сегодня утром.'),
-        L('Mr Lee', "No, I haven't. Nobody told me about a new password.", 'Нет. Мне никто не говорил о новом пароле.'),
+        L("Mr Lee", "No, I haven't. I used the old one. Nobody told me about a new password.", "Нет. Я ввёл старый. Мне никто не говорил о новом пароле."),
         L('Receptionist', "I'm sorry about that. It's SUNSHINE, all in capital letters.", 'Прошу прощения. Пароль SUNSHINE, всё заглавными буквами.'),
         L('Mr Lee', "OK, the Wi-Fi works now. But the engineer hasn't arrived yet.", 'Так, Wi-Fi заработал. Но мастер ещё не пришёл.'),
         L('Receptionist', "He's just left the lift. He'll be at your door in a minute.", 'Он только что вышел из лифта. Через минуту будет у вашей двери.'),
@@ -769,13 +769,13 @@
         L('Ella', "Wait, Tom. I can't see the path any more. This fog came out of nowhere!", 'Подожди, Том. Я больше не вижу тропу. Этот туман появился из ниоткуда!'),
         L('Tom', 'I know. When we left the hut, the sky was completely clear.', 'Знаю. Когда мы выходили из хижины, небо было совершенно ясным.'),
         L('Ella', 'Did you check the weather forecast this morning?', 'Ты смотрел утром прогноз погоды?'),
-        L('Tom', 'I did. It said sunny all day. Let me look at the map.', 'Смотрел. Обещали солнце весь день. Дай-ка взгляну на карту.'),
+        L("Tom", "I did. It said sunny all day. Let me check the map on my phone.", "Смотрел. Обещали солнце весь день. Дай-ка сверюсь с картой в телефоне."),
         L('Ella', 'Have you got any signal on your phone?', 'У тебя есть сигнал на телефоне?'),
         L('Tom', "No, nothing. I'd been using the GPS all morning, and now the battery is almost dead.", 'Нет, никакого. Я всё утро пользовался GPS, и теперь батарея почти села.'),
         L('Ella', 'Great. So what are we going to do?', 'Прекрасно. И что будем делать?'),
-        L('Tom', "If we follow the stream, we'll get back to the valley. Streams always go down.", 'Если пойдём вдоль ручья, выйдем обратно в долину. Ручьи всегда текут вниз.'),
+        L("Tom", "I can see the marked path on my offline map. If we follow the stream, we'll get back to the valley. The path runs beside it.", "Вижу отмеченную тропу на карте, которую скачал заранее. Если пойдём вдоль ручья, выйдем обратно в долину. Тропа проходит рядом с ним."),
         L('Ella', "Are you sure? I don't want to walk in circles.", 'Ты уверен? Не хочу ходить кругами.'),
-        L('Tom', 'Trust me. My grandfather taught me that when I was a kid. We used to go walking every summer.', 'Поверь мне. Этому меня научил дедушка, когда я был ребёнком. Мы каждое лето ходили в походы.'),
+        L("Tom", "Trust me. My grandfather showed me this path when I was a kid. We used to go walking here every summer.", "Поверь мне. Дедушка показал мне эту тропу, когда я был ребёнком. Мы каждое лето ходили здесь в походы."),
         L('Ella', 'Look! Lights! That must be the village.', 'Смотри! Огни! Это, наверное, деревня.'),
         L('Tom', "I told you! I hope the café is still open. I'm starving.", 'Я же говорил! Надеюсь, кафе ещё открыто. Умираю с голоду.'),
         L('Ella', "Next time, we're taking a proper map and a power bank.", 'В следующий раз берём нормальную карту и пауэрбанк.')
@@ -784,8 +784,8 @@
         N("I'd been using the GPS all morning", 'past-perfect-continuous', 'Процесс длился до момента в прошлом и привёл к результату: батарея села.'),
         N('So what are we going to do?', 'going-to', 'Вопрос о плане действий.'),
         N("If we follow the stream, we'll get back to the valley", 'conditional', 'Реальное условие: if + Present Simple, will в главной части.'),
-        N('Streams always go down', 'present-simple', 'Общеизвестный факт — Present Simple.'),
-        N('We used to go walking every summer', 'used-to', 'Привычка в прошлом, которой больше нет.'),
+        N('The path runs beside it', 'present-simple', 'Present Simple описывает, где проходит тропа.'),
+        N('We used to go walking here every summer', 'used-to', 'Привычка в прошлом, которой больше нет.'),
         N("we're taking a proper map and a power bank", 'present-continuous', 'Твёрдое решение на будущее, почти договорённость.')
       ], [
         ['any more', 'больше (не)'], ['came out of nowhere', 'появился из ниоткуда'], ['weather forecast', 'прогноз погоды'],
@@ -795,7 +795,7 @@
         Q('What was the weather like when they left the hut?', ['Foggy', 'Rainy', 'Completely clear', 'Snowy'], 2, '«the sky was completely clear».', 'Какая была погода, когда они выходили из хижины?', ['Туман', 'Дождь', 'Совершенно ясно', 'Снег']),
         Q("Why is Tom's battery almost dead?", ['He forgot to charge it', 'He had been using the GPS all morning', 'The phone is very old', 'It fell in the stream'], 1, '«I\'d been using the GPS all morning».', 'Почему у Тома почти села батарея?', ['Забыл зарядить', 'Всё утро пользовался GPS', 'Телефон очень старый', 'Телефон упал в ручей']),
         Q("What is Tom's plan?", ['To wait for help', 'To follow the stream down', 'To call the police', 'To go back to the hut'], 1, '«If we follow the stream, we\'ll get back to the valley.»', 'Какой у Тома план?', ['Ждать помощи', 'Идти вниз вдоль ручья', 'Позвонить в полицию', 'Вернуться в хижину']),
-        Q('Who taught Tom about streams?', ['His father', 'A guide', 'His grandfather', 'Ella'], 2, '«My grandfather taught me that».', 'Кто рассказал Тому про ручьи?', ['Отец', 'Гид', 'Дедушка', 'Элла']),
+        Q('Who showed Tom the path?', ['His father', 'A guide', 'His grandfather', 'Ella'], 2, '«My grandfather showed me this path when I was a kid.»', 'Кто показал Тому тропу?', ['Отец', 'Гид', 'Дедушка', 'Элла']),
         Q('In the end, Ella sees lights.', TFE, 0, '«Look! Lights! That must be the village.»', 'В конце Элла видит огни.'),
         Q('What will they take next time?', ['A tent and food', 'A proper map and a power bank', 'A dog', 'A new phone'], 1, '«we\'re taking a proper map and a power bank».', 'Что они возьмут в следующий раз?', ['Палатку и еду', 'Нормальную карту и пауэрбанк', 'Собаку', 'Новый телефон']),
         Q('"I\'d been using the GPS all morning" describes…', ['an action that continued up to a moment in the past', 'a future plan', 'a habit now', 'a very short action'], 0, 'Past Perfect Continuous — процесс до момента в прошлом.', '«I\'d been using the GPS all morning» описывает…', ['действие, которое длилось до момента в прошлом', 'план на будущее', 'нынешнюю привычку', 'очень короткое действие'])
@@ -811,7 +811,7 @@
         L('Ben', 'Delivered? But I was at home all day, and nobody rang the bell.', 'Доставили? Но я весь день был дома, и никто не звонил в дверь.'),
         L('Hannah', 'It says here it was left with your neighbour at number 14.', 'Тут написано, что её оставили у соседа из дома № 14.'),
         L('Ben', 'Number 14? That house has been empty for months. Nobody lives there.', 'Дом 14? Он уже несколько месяцев пустует. Там никто не живёт.'),
-        L('Hannah', "That's strange. Then I'm afraid it has probably been stolen.", 'Странно. Тогда, боюсь, её, скорее всего, украли.'),
+        L("Hannah", "That's odd. It may have been delivered to the wrong address. I'll ask the driver to check.", "Странно. Возможно, посылку доставили по другому адресу. Попрошу курьера проверить."),
         L('Ben', 'So what happens now? I paid ninety pounds for those headphones.', 'И что теперь? Я заплатил за эти наушники девяносто фунтов.'),
         L('Hannah', "Don't worry. A new pair will be sent to you today, and you won't be charged again.", 'Не волнуйтесь. Сегодня вам отправят новые, и повторно деньги не спишут.'),
         L('Ben', 'Thank you. Could you ask the driver to give it to me personally this time?', 'Спасибо. Можно в этот раз попросить курьера отдать посылку лично мне?'),
@@ -821,7 +821,7 @@
         N('your parcel was sent on the third and was delivered yesterday', 'passive', 'Пассив в Past Simple: важно, что сделали с посылкой, а не кто.'),
         N('I was at home all day', 'past-simple', 'Состояние в прошедший день.'),
         N('That house has been empty for months', 'present-perfect', 'for + период до сих пор — Present Perfect.'),
-        N('it has probably been stolen', 'passive', 'Пассив в Present Perfect: результат важен сейчас.'),
+        N('It may have been delivered', 'passive', 'May have been delivered выражает предположение о прошлом. Речь идёт о том, что могло произойти с посылкой.'),
         N('A new pair will be sent to you today', 'passive', 'Пассив в будущем: will be + V3.'),
         N("I've added a note to your order", 'present-perfect', 'Только что сделано, результат виден сейчас.')
       ], [
@@ -895,13 +895,13 @@
       ], 's-call-cut-out'),
     C("cv-costume-loan", "B1", "education", "Can We Keep It Overnight?", "Можно оставить до утра?",
       "The club needs a coat for a second performance.", "Кружку нужно пальто для второго спектакля.", [
-      L("Maya", "We've added a Saturday show. Could we keep the coat overnight?", "У нас появился ещё один спектакль в субботу. Можно оставить пальто на ночь?"),
-      L("Kit", "Another group is picking it up at ten on Saturday.", "В субботу в десять его забирает другая группа."),
+      L("Maya", "We've added a Saturday afternoon show. Could we keep the coat until after that performance?", "У нас появился ещё один спектакль в субботу днём. Можно оставить пальто до конца этого спектакля?"),
+      L("Kit", "You can keep it overnight, but another group is picking it up at ten on Saturday morning.", "На ночь оставить можно, но в субботу в десять утра его забирает другая группа."),
       L("Maya", "I see. Have you got anything similar in my size?", "Понятно. Есть что-нибудь похожее моего размера?"),
       L("Kit", "There's a brown jacket. Nobody has booked it this weekend.", "Есть коричневый пиджак. На эти выходные его никто не бронировал."),
       L("Maya", "Would it be all right if I tried it on now?", "Можно я сейчас его примерю?"),
       L("Kit", "Of course. The sleeves look a little long on you.", "Конечно. Кажется, рукава вам чуть длинноваты."),
-      L("Maya", "I can turn them up. I'll bring the coat back at nine and take the jacket then.", "Я могу их подвернуть. Принесу пальто в девять и тогда же заберу пиджак."),
+      L("Maya", "I can turn them up. I'll bring the coat back at nine on Saturday morning and take the jacket then.", "Я могу их подвернуть. Верну пальто в субботу в девять утра и тогда же заберу пиджак."),
       L("Kit", "I'll put your name on the jacket so nobody else takes it.", "Я подпишу пиджак вашим именем, чтобы его никто не взял.")
     ], [
       N("We've added", "present-perfect", "Новый спектакль уже добавили, поэтому пальто требуется дольше."),
@@ -913,13 +913,13 @@
     ], "s-costume-loan"),
     C("cv-book-hold", "B1", "daily", "Could You Hold It Until Friday?", "Подержите до пятницы?",
       "Omar calls about a book held at the library.", "Омар звонит насчёт отложенной для него книги.", [
-      L("Omar", "I got your message, but I'm working late tonight. When does my hold end?", "Я получил ваше сообщение, но сегодня работаю допоздна. До какого дня действует моя бронь?"),
-      L("Beth", "It ends on Thursday. We're open until eight that day.", "До четверга. В четверг мы открыты до восьми."),
-      L("Omar", "I'm away on Thursday too. Could my sister collect the book for me?", "В четверг меня тоже не будет в городе. Может ли сестра забрать за меня книгу?"),
+      L("Omar", "I got your message, but I'm working late tonight. Could you extend my hold until Friday?", "Я получил ваше сообщение, но сегодня работаю допоздна. Можно продлить мою бронь до пятницы?"),
+      L("Beth", "I'm afraid we can only hold it until Thursday. We're open until eight that day.", "К сожалению, мы можем отложить книгу только до четверга. В этот день мы открыты до восьми."),
+      L("Omar", "I'll be away on Thursday. Could my sister collect the book for me?", "В четверг меня не будет в городе. Может ли сестра забрать за меня книгу?"),
       L("Beth", "She can if she brings the collection email and her own library card.", "Сможет, если принесёт письмо о выдаче и свой читательский билет."),
       L("Omar", "Does she need my card as well?", "Мой билет ей тоже понадобится?"),
       L("Beth", "No. The email has your booking number on it.", "Нет. В письме есть номер вашей брони."),
-      L("Omar", "Great, I'll forward it to her and ask her to go tomorrow.", "Отлично, я перешлю ей письмо и попрошу сходить завтра."),
+      L("Omar", "Great, I'll forward it to her and ask her to go on Thursday.", "Отлично, я перешлю ей письмо и попрошу сходить в четверг."),
       L("Beth", "That'll work. Tell her to come straight to the desk.", "Хорошо. Пусть подходит сразу к стойке.")
     ], [
       N("I'm working late tonight", "present-continuous", "Омар объясняет свои планы на сегодняшний вечер."),
@@ -950,7 +950,7 @@
     C("cv-pottery-list", "B1", "education", "The Missed Lesson", "Пропущенное занятие",
       "Nora joins a pottery group after the course has started.", "Нора присоединяется к гончарной группе после начала курса.", [
       L("Nora", "I missed the first class. Will I need to make the same cup as everyone else?", "Я пропустила первое занятие. Мне нужно сделать такую же чашку, как у остальных?"),
-      L("Ali", "They made a cup to practise joining two pieces of clay.", "Они делали чашку, чтобы научиться соединять два куска глины."),
+      L("Ali", "You can choose a different shape. They made a cup to practise joining two pieces of clay.", "Можно выбрать другую форму. Они делали чашку, чтобы научиться соединять два куска глины."),
       L("Nora", "Could I make a small dish instead? I don't drink much tea.", "А можно вместо этого сделать небольшую тарелку? Я редко пью чай."),
       L("Ali", "A dish is fine if you add a little foot underneath.", "Можно, если приделаете снизу небольшую ножку."),
       L("Nora", "So the important part is making the two pieces stay together?", "Значит, главное, чтобы две детали крепко держались?"),
@@ -972,7 +972,7 @@
       L("Jo", "Can I book a place now, before I go across?", "Можно забронировать место сейчас, до отплытия?"),
       L("Lee", "Yes. There are seats at four, but the five-thirty boat is full.", "Да. На четыре места есть, а на половину шестого всё занято."),
       L("Jo", "What happens if someone cancels the later trip?", "А если кто-то отменит бронь на поздний рейс?"),
-      L("Lee", "We can put you on a list. For now, I'd keep the four o'clock seat.", "Можем добавить вас в лист ожидания. Пока я бы сохранил место на четыре."),
+      L("Lee", "We can put you on the waiting list. For now, I'd book the four o'clock boat.", "Можем добавить вас в лист ожидания. Пока я бы забронировал место на четыре."),
       L("Jo", "Let's do that. I'd rather get back early than miss the last boat.", "Давайте так. Лучше я вернусь пораньше, чем пропущу последний паром."),
       L("Lee", "Here's your booking. Check with us after lunch about the waiting list.", "Вот ваша бронь. После обеда уточните у нас, как дела с листом ожидания.")
     ], [
@@ -981,14 +981,14 @@
       N("I'd rather get back", "unreal-past", "После would rather при одном действующем лице следует глагол без to. Джо выражает предпочтение.")
     ], [["go across", "переправиться на другой берег"], ["waiting list", "список ожидания"]], [
       Q("What does Jo's ticket already cover?", ["The price of both journeys", "A reserved seat on the last boat", "Any change to the waiting list"], 0, "Билет оплачивает две поездки, но для места на конкретное время нужна бронь.", "Что уже включено в билет Джо?", ["Стоимость обеих поездок", "Забронированное место на последнем пароме", "Любое изменение списка ожидания"]),
-      Q("Jo leaves the desk with a confirmed seat at four.", TFE, 0, "Она принимает предложение сохранить место на четыре и позже спросить о более позднем рейсе.", "После разговора у Джо есть подтверждённое место на четыре.")
+      Q("Jo leaves the desk with a confirmed seat at four.", TFE, 0, "Джо бронирует место на четыре. После обеда можно уточнить, освободилось ли место на более позднем рейсе.", "После разговора у Джо есть подтверждённое место на четыре.")
     ], "s-last-ferry"),
 
     /* ================= B2 ================= */
     C('cv-b2-breakin', 'B2', 'society', 'The Break-In', 'Взлом',
       'A detective interviews Mrs Collins after her house was burgled.', 'Детектив беседует с миссис Коллинз после того, как её дом ограбили.', [
         L('Detective', 'Mrs Collins, can you tell me exactly what happened when you got home?', 'Миссис Коллинз, расскажите, пожалуйста, точно, что произошло, когда вы вернулись домой.'),
-        L('Mrs Collins', "Well, I'd been visiting my sister for the weekend. When I opened the front door, I noticed that the kitchen window had been broken.", 'Я провела выходные у сестры. Открыв входную дверь, я заметила, что окно на кухне разбито.'),
+        L("Mrs Collins", "Well, I'd been visiting my sister for the weekend. When I opened the front door, I noticed that the kitchen window had been broken. There were muddy footprints leading from the window into the hall.", "Я провела выходные у сестры. Открыв входную дверь, я заметила, что окно на кухне разбито. От окна в прихожую тянулись грязные следы."),
         L('Detective', 'Was anything taken?', 'Что-нибудь пропало?'),
         L('Mrs Collins', "My laptop has been stolen, and some jewellery. Oddly enough, the TV wasn't touched.", 'Украли ноутбук и кое-какие украшения. Как ни странно, телевизор не тронули.'),
         L('Detective', "That's typical. Burglars usually go for things they can carry easily. Had you told anyone you'd be away?", 'Это типично. Воры обычно берут то, что легко унести. Вы кому-нибудь говорили, что уезжаете?'),
@@ -1063,7 +1063,7 @@
       'Harry is worried about the speech he has to give at his best friend\'s wedding.', 'Гарри переживает из-за речи, которую он должен произнести на свадьбе лучшего друга.', [
         L('Zoe', "How's the speech coming along? The wedding's on Saturday.", 'Как продвигается речь? Свадьба в субботу.'),
         L('Harry', "Badly. I've written three versions and I've thrown them all away.", 'Плохо. Я написал три варианта и все выбросил.'),
-        L('Zoe', 'Read me the beginning of the last one.', 'Прочитай мне начало последнего.'),
+        L("Zoe", "Do you remember how the last one started?", "Помнишь, как начинался последний вариант?"),
         L('Harry', "OK. 'I've known Tom for twenty years. We met at school, when he was hiding from a teacher behind the bins…'", 'Ладно. «Я знаю Тома двадцать лет. Мы познакомились в школе, когда он прятался от учителя за мусорными баками…»'),
         L('Zoe', "That's a great start! Why did you throw it away?", 'Отличное начало! Зачем ты его выбросил?'),
         L('Harry', "I wasn't sure if his new in-laws would find it funny. They seem quite serious.", 'Я не был уверен, что его новой родне это покажется смешным. Они выглядят довольно серьёзными.'),
@@ -1376,10 +1376,10 @@
     ], "s-quiet-hour"),
     C("cv-survey-window", "B2", "society", "Is Eighty Per Cent Enough?", "Достаточно ли восьмидесяти процентов?",
       "A pool manager and an instructor discuss a survey at closing time.", "Управляющая бассейном и инструктор обсуждают опрос в конце рабочего дня.", [
-      L("Mel", "Eighty per cent want a later closing time. Can we put the new hours on the website?", "Восемьдесят процентов хотят более позднего закрытия. Можно публиковать новые часы на сайте?"),
+      L("Mel", "Eighty per cent of the people who replied want a later closing time. Can we put the new hours on the website?", "Восемьдесят процентов ответивших хотят, чтобы бассейн закрывался позже. Можно публиковать новое расписание на сайте?"),
       L("Vic", "Before we do that, who was actually asked?", "Прежде чем публиковать, кого именно опросили?"),
       L("Mel", "Everyone who came through the door after six was offered a form.", "Анкету предложили всем, кто вошёл после шести."),
-      L("Vic", "Then we can say evening visitors would welcome the change. What about the early swimmers?", "Тогда можно сказать, что вечерние посетители поддерживают изменение. А что скажут утренние?"),
+      L("Vic", "Then we know what the evening visitors who replied think. What about the early swimmers?", "Значит, мы знаем мнение тех вечерних посетителей, которые ответили. А что скажут те, кто плавает рано утром?"),
       L("Mel", "If we repeat it tomorrow morning, how do we handle people who've already answered?", "Если повторим опрос завтра утром, что делать с теми, кто уже ответил?"),
       L("Vic", "Ask them at the top of the form and count only first responses.", "Спросим об этом в начале анкеты и учтём только первые ответы."),
       L("Mel", "That sounds manageable. I'll wait for both sets of replies before changing the hours.", "Это выполнимо. Прежде чем менять часы, дождусь ответов обеих групп."),
@@ -1523,7 +1523,7 @@
         L('Reed', "The director can't have done it herself — she was giving a speech at a charity dinner all evening. Thirty witnesses.", 'Сама директор этого сделать не могла — весь вечер она выступала на благотворительном ужине. Тридцать свидетелей.'),
         L('Mills', 'Someone might have used her password, then.', 'Значит, кто-то мог воспользоваться её паролем.'),
         L('Reed', 'Quite possibly. Who was in her office yesterday?', 'Вполне возможно. Кто был у неё в кабинете вчера?'),
-        L('Mills', "The cleaner. She'd been asked to tidy it before the board meeting.", 'Уборщица. Её попросили прибраться там перед заседанием совета.'),
+        L("Mills", "The cleaner. She'd been asked to tidy it before the board meeting. The night guard saw her there just before midnight.", "Уборщица. Её попросили прибраться там перед заседанием совета. Незадолго до полуночи ночной охранник видел её в кабинете."),
         L('Reed', 'Interesting. Not only did she have access to the office, but she was also in the building on the night of the theft.', 'Интересно. У неё не только был доступ в кабинет — в ночь кражи она ещё и находилась в здании.'),
         L('Mills', 'Should we bring her in?', 'Задержать её?'),
         L('Reed', "Not yet. If we move too soon, whoever she's working with will disappear. By this time tomorrow, I want every login on that computer checked.", 'Пока нет. Если поторопимся, тот, с кем она работает, исчезнет. К этому времени завтра я хочу, чтобы каждый вход в этот компьютер был проверен.')
@@ -1731,7 +1731,7 @@
     C("cv-missing-followup", "C1", "science", "What Can the Headline Say?", "Что можно вынести в заголовок?",
       "A researcher and an editor revise a headline about a training course.", "Исследовательница и редактор правят заголовок о результатах курса.", [
       L("Rae", "“Most graduates use their training at work” reads well. Does it survive a closer look?", "«Большинство выпускников применяют навыки на работе» хорошо звучит. А при внимательной проверке выдержит?"),
-      L("Jon", "Only if we know something about the graduates who didn't reply. We heard from fewer than half.", "Только если нам что-то известно о тех, кто не ответил. Мы получили ответы меньше чем от половины."),
+      L("Jon", "We heard from forty of the hundred graduates. Thirty said they used the skills at work. We don't know about those who didn't reply.", "Ответили сорок из ста выпускников. Тридцать сообщили, что применяют навыки в работе. О тех, кто не ответил, у нас данных нет."),
       L("Rae", "Could we say “at least thirty graduates” without implying anything about the others?", "Можно ли написать «не менее тридцати выпускников», не подразумевая ничего об остальных?"),
       L("Jon", "Yes, as long as we say they reported using the skills. We didn't observe them at work.", "Да, если укажем, что это с их слов. Мы не наблюдали за ними на рабочем месте."),
       L("Rae", "Had we visited some of them, would that have settled the question?", "Если бы мы посетили некоторых из них, это сняло бы вопрос?"),

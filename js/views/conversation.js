@@ -257,7 +257,7 @@
           var fb = EG.player.turnFeedback(turn, ev, { xp: xp, ms: text === '(не знаю)' ? 0 : ms, user: text === '(не знаю)' ? '' : text });
           log.appendChild(fb);
           var last = idx >= sc.turns.length - 1;
-          var nextBtn = h('button', { class: 'btn primary', onclick: next }, last ? 'Завершить' : 'Дальше', icon('arrow'));
+          var nextBtn = h('button', { class: 'btn primary', onclick: next }, (last ? 'Завершить' : 'Дальше') + (ev.correct ? '' : ' по образцу'), icon('arrow'));
           controls.replaceChildren(h('div', { class: 'row gap wrap' },
             !ev.correct || ev.naturalness < 75 ? h('button', { class: 'btn ghost', onclick: function () { keyHandler = null; showTurn(true); } }, 'Сказать ещё раз') : null,
             nextBtn));
