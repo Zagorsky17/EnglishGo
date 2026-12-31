@@ -302,7 +302,7 @@
       recs.push({ icon: 'book', tone: 'accent', title: 'Чтение: ' + text.title + ' · ' + text.level,
         text: text.titleRu + '. ' + text.words + ' слов и ' + text.questions.length + ' вопросов на понимание — незнакомые слова переводятся по нажатию.', href: '#/text/' + text.id });
     }
-    var sc = nextOf(EG.data.scenarios, 'talk');
+    var sc = nextOf(EG.data.conversations, 'talk');
     if (sc) {
       recs.push({ icon: 'talk', tone: 'accent', title: 'Разговор: ' + sc.title,
         text: sc.settingRu + ' Ответьте вслух, затем сравните письменный ответ с образцом.', href: '#/talk/' + sc.id });

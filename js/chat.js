@@ -63,43 +63,44 @@
     return n;
   }
 
-  // В ответах на приглашение «can't wait» и «no problem» не означают отказ.
-  function invitationText(text) {
-    return EG.text.normalize(text).replace(/\b(?:can not wait|not (?:too )?busy|no (?:problem|worries|doubt|trouble))\b/g, 'yes');
+  function refusal(reply, text) {
+    if (!reply || !reply.branches) return;
+    var norm = EG.text.normalize(text);
+    // Распознаём полный отказ. Фразы вроде «I'm busy now, but I can come» неоднозначны.
+    if (!/^(?:sorry |thanks but |i am sorry )?(?:i |i am )?(?:can not(?: make it| come| go| join)?|busy|no|nope|nah|not coming|not going|not interested|not free|not available|not able|not really|another time|maybe next time|count me out|have to pass|will pass|will not make it|will not be able)(?: tonight| today| tomorrow)?(?: thanks| thank you| sorry| busy| i am busy| maybe next time)?$/.test(norm)) return;
+    return reply.branches.find(function (b) { return b.keywords.every(function (g) { return EG.text.hasKeyword(norm, g, true); }); });
   }
 
-  /** Оценка ответа: обычная оценка + уместность сленга для этого собеседника. */
   function evaluate(reply, text, contact) {
-    var ev = EG.dialogue.evaluateTurn(reply, reply.branches && !EG.text.hasCyrillic(text) ? invitationText(text) : text);
+    var ev = EG.dialogue.evaluateTurn(reply, text);
+    if (ev.verdict === 'empty' || ev.verdict === 'russian') return ev;
+    if (refusal(reply, text)) {
+      return EG.dialogue.assessment('task', 'Собеседник понял ваш отказ. В этом задании нужно было согласиться.');
+    }
+    if (ev.verdict === 'unverified' && reply.branches && reply.keywords.length === 1 &&
+        EG.text.hasKeyword('yes', reply.keywords[0], true) &&
+        /^(?:i )?can not wait$|^(?:no problem|of course|yes|sure|definitely|i am in|i am down|i am not busy i am in)$/.test(EG.text.normalize(text))) {
+      ev = EG.dialogue.assessment('');
+    }
+    if (!ev.correct) return ev;
     var marks = EG.text.slangMarkers(text);
     var reg = contact.register;
     var bad = reg === 'formal' ? marks : reg === 'semi' ? marks.filter(function (m) { return STRONG.indexOf(m) >= 0; }) : [];
-    // если ответ совпал с заготовленным неудачным вариантом, его разбор уже объясняет проблему регистра
-    if (bad.length && ev.verdict !== 'empty' && ev.verdict !== 'russian' && ev.verdict !== 'awkward') {
-      ev.registerIssue = true;
-      ev.naturalness = Math.max(10, (ev.naturalness || 0) - 35);
-      if (ev.verdict === 'great' || ev.verdict === 'good') ev.verdict = 'understood';
-      var msg = 'Для ' + (REGISTER_NAME[reg] || 'этого собеседника') + ' слишком неформально: ' + bad.map(function (b) { return '«' + b + '»'; }).join(', ') +
-        '. ' + contact.name + ' — ' + contact.role + ', пишите полными словами.';
-      ev.note = ev.note ? ev.note + ' ' + msg : msg;
-    }
-    if (reg === 'slang' && ev.correct && !marks.length && text.split(/\s+/).length > 7 && ev.naturalness > 70) {
-      ev.note = (ev.note ? ev.note + ' ' : '') + 'Правильно, но с другом в чате обычно пишут короче и проще.';
-      ev.naturalness -= 10;
+    if (bad.length) {
+      ev.naturalness = false;
+      ev.correct = false;
+      ev.partial = true;
+      ev.verdict = 'awkward';
+      ev.note = 'Для ' + REGISTER_NAME[reg] + ' лучше раскрыть сокращения «' + bad.join('», «') + '».';
+    } else if (reg === 'slang' && !marks.length && text.split(/\s+/).length > 7) {
+      ev.note = ev.note || 'Другу в чате можно ответить короче.';
     }
     return ev;
   }
 
-  /** Куда идти после ответа: ветка по ключевым словам или обычный next. */
   function nextNode(node, text) {
-    if (!node.reply || !node.reply.branches) return node.next;
-    var norm = invitationText(text);
-    var branches = node.reply.branches;
-    for (var i = 0; i < branches.length; i++) {
-      var b = branches[i];
-      if (b.keywords.every(function (g) { return EG.text.hasKeyword(norm, g, true); })) return b.next;
-    }
-    return node.next;
+    var branch = refusal(node.reply, text);
+    return branch ? branch.next : node.next;
   }
 
   /** Расшифровка сокращений в сообщении: [{abbr, full, ru}] */

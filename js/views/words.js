@@ -63,7 +63,7 @@
     var bar = h('div', { class: 'filters' },
       h('div', { class: 'search' }, icon('search'), search),
       select('level', 'Все уровни', EG.LEVELS.map(function (l) { return [l, l]; })),
-      select('topic', 'Все темы', Object.keys(EG.data.topics).map(function (k) { return [k, EG.data.topics[k].title]; })),
+      select('topic', 'Все темы', Object.keys(EG.data.topics).filter(k => EG.data.vocab.some(w => w.topic === k)).map(function (k) { return [k, EG.data.topics[k].title]; })),
       select('type', 'Все типы', Object.keys(EG.ui.TYPES).map(function (k) { return [k, EG.ui.TYPES[k]]; })),
       select('forms', 'Все формы', [['slang', 'есть сленговая пара'], ['text', 'есть форма для чата']]),
       select('status', 'Любой статус', [['none', 'не изучалось'], ['new', 'новое'], ['learning', 'изучается'], ['review', 'повторение'], ['mastered', 'выучено']]));

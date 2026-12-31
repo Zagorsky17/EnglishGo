@@ -458,6 +458,11 @@ button.chip:hover:not(:disabled) { border-color: var(--accent); }
 .item-info { border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent); padding-top: 10px; margin-top: 8px; }
 .item-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
 .item-line .en { font-size: 1.05rem; }
+.answer-notice { margin: 6px 0; padding: 8px 12px; background: var(--surface-2); border-radius: 10px; font-size: .92rem; }
+.answer-checks { display: grid; gap: 5px; margin: 10px 0; font-size: .94rem; }
+.answer-checks > div { display: flex; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; }
+.answer-checks strong.good { color: var(--good); }
+.answer-checks strong.warn { color: var(--warn); }
 .metric-row { display: flex; gap: 16px; margin: 10px 0; flex-wrap: wrap; }
 .metric { display: flex; flex-direction: column; min-width: 130px; }
 .metric.grow { flex: 1; }
@@ -886,3 +891,24 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .type-input.correct { border-color: var(--good); background: var(--good-soft); }
 .type-input.wrong { border-color: var(--bad); background: var(--bad-soft); }
 @media (max-width: 480px) { .type-row { flex-direction: column; } .word-prompt { font-size: 1.6rem; } }
+
+.practice-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(345px,100%),1fr)); gap: 14px; align-items: start; margin-top: 16px; }
+.practice-grid .card { display: grid; gap: 12px; margin: 0; min-width: 0; }
+.practice-grid summary { cursor: pointer; padding: 8px 0; color: var(--accent); }
+.practice-grid .word { flex-wrap: wrap; gap: 6px; }
+
+.view-speaking .level-seg { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); max-width: 460px; margin-bottom: 16px; }
+.view-speaking .level-seg button { min-height: 44px; padding-inline: 0; justify-content: center; }
+.view-speaking .oral-step summary { min-height: 44px; }
+.oral-controls button:disabled, .gr-actions .btn:disabled { opacity: .55; cursor: default; }
+@media (max-width: 340px) {
+  .view-speaking .level-seg { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+.view-speaking .section-title { margin-top: 20px; }
+.oral, .oral-step, .oral-controls { display: grid; gap: 14px; min-width: 0; overflow-wrap: anywhere; }
+.oral-step { font-size: 1.04rem; }
+.oral-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1.16rem; }
+.oral summary { color: var(--accent); cursor: pointer; padding: 9px 0; }
+.oral-controls { border-top: 1px solid var(--border); padding-top: 14px; }
+.oral-controls textarea { font: inherit; color: inherit; background: var(--surface-2); padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); min-width: 0; width: 100%; }
+.oral-controls .btn { white-space: normal; min-width: 0; overflow-wrap: anywhere; min-height: 46px; }

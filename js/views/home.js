@@ -38,7 +38,9 @@
         h('p', { class: 'muted' }, pct >= 100 ? 'Можно остановиться — или закрепить результат разговорной практикой.' :
           'Осталось ' + (goal - t.xp) + ' XP. ' + (t.correct + t.wrong ? 'Ответов сегодня: ' + (t.correct + t.wrong) + '.' : 'Начните с короткой сессии.')),
         h('div', { class: 'row gap wrap' },
-          h('a', { class: 'btn primary', href: '#/talk' }, icon('talk'), 'Разговорная практика'),
+          h('a', { class: 'btn primary', href: '#/speaking' }, icon('talk'), 'Говорение'),
+          h('a', { class: 'btn ghost', href: '#/it' }, icon('code'), 'Английский для IT'),
+          h('a', { class: 'btn ghost', href: '#/talk' }, 'Разговор'),
           h('a', { class: 'btn ghost', href: '#/today' }, 'Начать занятие'),
           reviewDue ? h('a', { class: 'btn ghost', href: '#/review' }, 'Повторить (' + reviewDue + ')') : null)));
 

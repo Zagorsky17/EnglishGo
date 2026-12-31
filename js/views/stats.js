@@ -44,8 +44,8 @@
       return n ? h('span', { class: 'dist-seg st-' + st, style: { flexGrow: n }, title: EG.ui.STATE_RU[st] + ': ' + n }) : null;
     }));
 
-    var dlgDone = 0, talkDone = 0, storyDone = 0, chatDone = 0, textDone = 0, convoDone = 0;
-    S.dialogues.forEach(function (d) { if (d.kind === 'talk') talkDone++; else if (d.kind === 'story') storyDone++; else if (d.kind === 'chat') chatDone++; else if (d.kind === 'text') textDone++; else if (d.kind === 'convo') convoDone++; else dlgDone++; });
+    var dlgDone = 0, storyDone = 0, chatDone = 0, textDone = 0, convoDone = 0;
+    S.dialogues.forEach(function (d) { if (d.kind === 'talk') return; if (d.kind === 'story') storyDone++; else if (d.kind === 'chat') chatDone++; else if (d.kind === 'text') textDone++; else if (d.kind === 'convo') convoDone++; else dlgDone++; });
     var gamesPlayed = 0, bestScore = 0;
     S.games.forEach(function (g) { gamesPlayed += g.plays || 0; bestScore = Math.max(bestScore, g.best || 0); });
 
@@ -87,7 +87,9 @@
             h('li', null, h('a', { href: '#/vocab' }, 'Слов выучено: ', h('strong', null, EG.wordTrainer.counts().learned + ' / ' + EG.data.words.length))),
             h('li', null, 'Уроков: ', h('strong', null, overall.lessonsDone + ' / ' + EG.data.lessons.length)),
             h('li', null, 'Диалогов: ', h('strong', null, dlgDone + ' / ' + EG.data.dialogues.length)),
-            h('li', null, 'Разговорных сценариев: ', h('strong', null, talkDone + ' / ' + EG.data.scenarios.length)),
+            [['Разговор', EG.data.conversations], ['Диалоги своими словами', EG.data.dialoguePractice],
+              ['Английский для IT', EG.data.scenarios.filter(s => s.topic === 'it')]].map(([label, scenes]) =>
+              h('li', null, label + ' · ', h('strong', null, scenes.filter(s => S.dialogues.has(s.id)).length + ' / ' + scenes.length))),
             h('li', null, 'Диалогов с вопросами: ', h('strong', null, storyDone + ' / ' + EG.data.stories.length)),
             h('li', null, 'Текстов: ', h('strong', null, textDone + ' / ' + EG.data.texts.length)),
             h('li', null, 'Диалогов для чтения: ', h('strong', null, convoDone + ' / ' + EG.data.convos.length)),

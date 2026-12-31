@@ -148,9 +148,11 @@
     }
 
     function meBubble(m, ep) {
-      var tone = m.ev ? VERDICT_TONE[m.ev.verdict] || 'ok' : 'ok';
+      var node = ep && ep.nodes[m.node];
+      var ev = m.ev && node && node.reply ? EG.chat.evaluate(node.reply, m.text, contact) : m.ev;
+      var tone = ev ? VERDICT_TONE[ev.verdict] || 'ok' : 'ok';
       var badge = m.ev ? h('button', { class: 'msg-grade ' + tone, type: 'button', title: 'Разбор ответа', 'aria-label': 'Разбор ответа',
-        onclick: function () { showFeedback(m, ep); } }, VERDICT_ICON[m.ev.verdict] || '?') : null;
+        onclick: function () { showFeedback(m, ep, ev); } }, VERDICT_ICON[ev.verdict] || '?') : null;
       var ticks = h('span', { class: 'ticks' + (m.read ? ' read' : '') }, m.read ? '✓✓' : '✓');
       var el = h('div', { class: 'msg out' },
         badge,
@@ -160,11 +162,11 @@
       return el;
     }
 
-    function showFeedback(m, ep) {
+    function showFeedback(m, ep, ev) {
       var episode = ep || EG.data.episodesById[m.ep];
       var node = episode && episode.nodes[m.node];
       if (!node || !node.reply) return;
-      EG.ui.modal({ title: 'Разбор ответа', wide: true, body: EG.player.turnFeedback(node.reply, m.ev, { user: m.text }) });
+      EG.ui.modal({ title: 'Разбор ответа', wide: true, body: EG.player.turnFeedback(node.reply, ev, { user: m.text }) });
     }
 
     function renderHistory() {
@@ -293,8 +295,10 @@
       var text = input.value.trim();
       if (!text) return;
       var ev = EG.chat.evaluate(node.reply, text, contact);
-      if (ev.verdict === 'russian') { EG.ui.toast(ev.message, 'warn'); return; }
-      if (ev.verdict === 'empty') return;
+      if (EG.player.needsRevision(ev, input, composerWrap)) {
+        if (ev.verdict === 'unverified' && ++misses >= 2 && quick.classList.contains('hidden')) toggleQuick();
+        return;
+      }
       var ms = Date.now() - shownAt;
       input.blur();
       input.value = ''; input.style.height = 'auto';
@@ -302,16 +306,13 @@
 
       var next = EG.chat.nextNode(node, text);
       var retry = !ev.correct && next === node.next;
-      if (next !== node.next) {
-        ev = { verdict: 'miss', correct: false, message: 'Собеседник понял ваш отказ. В этом задании нужно было согласиться.' };
-      }
       var m = { from: 'me', text: text, ts: Date.now(), ep: ep.id, node: rec.nodeId,
-        ev: { verdict: ev.verdict, correct: !!ev.correct, partial: !!ev.partial, naturalness: ev.naturalness || 0, note: ev.note || '', message: ev.message || '' } };
+        ev: { verdict: ev.verdict, correct: !!ev.correct, partial: !!ev.partial, note: ev.note || '', message: ev.message || '' } };
       rec.messages.push(m);
       var bubble = meBubble(m, ep);
       msgs.appendChild(bubble); scroll();
 
-      var turnScore = ev.correct ? Math.max(60, ev.naturalness) : ev.partial ? 30 : 0;
+      var turnScore = EG.dialogue.turnScore(ev);
       if (usedHint) turnScore = Math.round(turnScore * 0.7);
 
       EG.progress.recordAnswer({
@@ -322,7 +323,7 @@
       usedHint = false;
 
       if (instant || retry) {
-        msgs.appendChild(h('div', { class: 'chat-fb' }, EG.player.turnFeedback(node.reply, m.ev, { ms: ms, user: text })));
+        msgs.appendChild(h('div', { class: 'chat-fb' }, EG.player.turnFeedback(node.reply, ev, { ms: ms, user: text })));
         scroll();
       } else if (ev.verdict !== 'great' && ev.verdict !== 'good' && !EG.storage.get('chatHintShown')) {
         EG.storage.set('chatHintShown', true);

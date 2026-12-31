@@ -16,7 +16,7 @@ const ctx = {
 };
 ctx.window = ctx;
 vm.createContext(ctx);
-const files = ['data/vocabulary.js', 'data/registers.js', 'data/dialogues.js', 'data/dialogues-more.js', 'data/talks.js', 'data/stories.js', 'data/chats.js', 'data/chats-more.js', 'data/chats-extra.js', 'data/lessons.js', 'data/words/a1.js', 'data/words/a2.js', 'data/words/b1.js', 'data/words/b2.js', 'data/words/c1.js', 'data/wordbank.js', 'data/texts.js', 'data/convos.js', 'js/storage.js', 'js/database.js', 'js/state.js', 'js/srs.js', 'js/progress.js', 'js/exercises.js', 'js/dialogues.js', 'js/chat.js', 'js/games.js', 'js/wordtrainer.js', 'js/lexicon.js'];
+const files = ['data/vocabulary.js', 'data/registers.js', 'data/dialogues.js', 'data/dialogues-more.js', 'data/talks.js', 'data/stories.js', 'data/chats.js', 'data/chats-more.js', 'data/chats-extra.js', 'data/lessons.js', 'data/words/a1.js', 'data/words/a2.js', 'data/words/b1.js', 'data/words/b2.js', 'data/words/c1.js', 'data/wordbank.js', 'data/cues.js', 'data/conversations.js', 'data/it.js', 'data/texts.js', 'data/convos.js', 'js/storage.js', 'js/database.js', 'js/state.js', 'js/srs.js', 'js/progress.js', 'js/exercises.js', 'js/dialogues.js', 'js/chat.js', 'js/games.js', 'js/wordtrainer.js', 'js/lexicon.js'];
 const warns=[]; const ow=console.warn; console.warn=(...a)=>{warns.push(a.join(' '));};
 for (const f of files) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 const EG = ctx.EG;
@@ -127,6 +127,38 @@ for (const [text, correct] of [["We're meeting at 10:00 at the side gate, right?
   ["We're meeting at 10:30 at the side gate, right?", false], ["We're meeting at 10 at the main gate, right?", false]]) {
   if (EG.dialogue.evaluateTurn(timeTurn, text).correct !== correct) err('meeting details verdict', text, correct);
 }
+{
+  const assert = require('node:assert/strict');
+  const grade = text => EG.dialogue.evaluateTurn(sc.turns[0], text);
+  for (const [text, task, grammar, style] of [
+    ['Can I get a medium latte, please?', true, true, true],
+    ['Can I get a small latte, please?', false, true, true],
+    ['Medium latte is disgusting', false, false, null],
+    ['I want a medium latte.', true, true, false],
+    ['Can I to get a medium latte?', true, false, null],
+    ['Can I get medium latte?', true, false, null],
+    ['A medium latte, please.', true, true, true],
+    ['Could I have a medium mocha?', false, true, true]
+  ]) {
+    const ev = grade(text);
+    assert.deepEqual([ev.task, ev.grammar, ev.naturalness], [task, grammar, style], text);
+    assert.equal(ev.correct, !!(task && grammar && style));
+    assert.equal(EG.dialogue.turnScore(ev), ev.correct ? 100 : task ? 50 : 0);
+  }
+  for (const text of ['Medium latte is 343 343', 'Medium please latte get', 'Can I get a medium latte, please? No, wait.', 'I think a medium latte might work.']) {
+    const ev = grade(text);
+    assert.equal(ev.message, 'Не удалось проверить');
+    assert.equal(EG.dialogue.turnScore(ev), null);
+  }
+  for (const s of EG.data.scenarios) for (const t of s.turns) {
+    assert.ok(t.better && t.npc && t.intent && t.betterRu && t.explain);
+    assert.equal(EG.dialogue.evaluateTurn(t, t.better + ' xyzzy').correct, false);
+    for (const d of t.distractors || []) {
+      assert.match(d.issues, /task|grammar|style/);
+      assert.equal(EG.dialogue.evaluateTurn(t, d.t).correct, false);
+    }
+  }
+}
 // SRS
 let c = EG.srs.newCard('x', 0);
 const seq = [2, 2, 2, 2, 0, 2, 3];
@@ -172,6 +204,10 @@ const dv=EG.data.contactsById['davis'], ep1=EG.data.episodesById['davis-1'];
 console.log('  davis slang:', JSON.stringify(EG.chat.evaluate(ep1.nodes.c.reply,'thx u r the best',dv)));
 const jk=EG.data.contactsById['jake'], je=EG.data.episodesById['jake-1'];
 if (!EG.chat.evaluate(je.nodes.b.reply, "Can't wait!", EG.data.contactsById.jake).correct) err('enthusiastic acceptance');
+if (EG.chat.evaluate(je.nodes.b.reply, "Sorry, I can't come tonight.", jk).task !== false ||
+    EG.chat.nextNode(je.nodes.b, "Sorry, I can't come tonight.") !== 'x') err('decline intent');
+if (EG.chat.evaluate(je.nodes.b.reply, "I'm busy now, but I can come", jk).task !== null ||
+    EG.chat.nextNode(je.nodes.b, "I'm busy now, but I can come") !== je.nodes.b.next) err('ambiguous refusal');
 if (EG.chat.evaluate(je.nodes.b.reply, 'да', EG.data.contactsById.jake).verdict !== 'russian') err('chat language check');
 console.log('  jake branch decline:', EG.chat.nextNode(je.nodes.b, "sorry cant tonight, busy"), '| accept:', EG.chat.nextNode(je.nodes.b, "i'm down!"));
 console.log('  decode:', JSON.stringify(EG.chat.decodeMessage('ngl idk if i can make it 2nite, lmk if u guys r still going')));
@@ -304,6 +340,103 @@ console.log('  exercise availability:', JSON.stringify(cnt));
   console.log('convos', EG.data.convos.length, EG.LEVELS.map(l => l + ':' + EG.data.convos.filter(c => c.level === l).length).join(' '),
     '| словарь покрывает', Math.round(known / tokens * 100) + '% слов диалогов');
 }
+{
+  const assert = require('node:assert/strict');
+  const { data: d, wordTrainer: wt } = EG;
+  const standalone = new Set(d.conversations.map(s => s.id));
+  const practice = new Set(d.dialoguePractice.map(s => s.id));
+  for (const scene of d.scenarios) {
+    assert.equal(+standalone.has(scene.id) + +practice.has(scene.id), scene.topic === 'it' ? 0 : 1);
+    if (standalone.has(scene.id)) assert.ok(scene.followup);
+    for (const t of scene.turns) {
+      const options = EG.dialogue.hintOptions(t);
+      assert.equal(new Set(options.map(o => EG.text.normalize(o.t))).size, options.length, scene.id);
+      assert.ok(t.betterRu && t.npcRu && t.intent && t.explain, scene.id);
+      assert.doesNotMatch(t.better + t.npc, /[а-яё]/i);
+      for (const o of options) assert.equal(EG.dialogue.evaluateTurn(t, o.t).correct, o.good, scene.id);
+    }
+    if (scene.topic === 'conversation') for (const t of scene.turns) {
+      assert.ok(t.better.startsWith(t.starter) && t.starter && t.starter !== t.better && t.explain && t.intent);
+    }
+  }
+  for (const scene of d.dialogues) {
+    if (scene.scenario) assert.ok(practice.has(scene.scenario));
+    const b = scene.nodes.b, [phrase, meaning, trap] = b.cue;
+    assert.ok(b.options && b.npc.includes(phrase) && meaning && trap && meaning !== trap, scene.id);
+    assert.ok(!d.conversations.some(s => s.title === scene.title));
+  }
+  assert.equal(new Set(d.words.map(w => w.en.toLowerCase())).size, d.words.length);
+  for (const id of 'thirteen fourteen sixteen seventeen eighteen nineteen please thanks card sure anything'.split(' '))
+    assert.equal(d.wordsById[id].level, 'A1', id);
+  const old = { A1: 37, A2: 45, B1: 58, B2: 70, C1: 65 };
+  const ids = new Set();
+  for (const l of EG.LEVELS) {
+    assert.ok(d.conversations.filter(s => s.level === l && s.topic === 'conversation').length >= 4);
+    for (const u of wt.units(l)) for (const w of u.words) {
+      assert.equal(w.level, l);
+      assert.equal(u.n <= old[l], w.originalLevel === l);
+      assert.ok(!ids.has(w.id));
+      ids.add(w.id);
+    }
+  }
+  assert.equal(ids.size, d.words.length);
+  for (const w of [...d.words, ...d.itWords]) {
+    assert.equal(d.wordsById[w.id], w, w.en);
+    assert.ok(w.ru && w.senses.length);
+    assert.equal(wt.checkSpelling(w, w.en), 'exact', w.en);
+    for (const dir of ['en-ru', 'ru-en']) {
+      const q = wt.question(w, dir);
+      assert.equal(new Set(q.options.map(x => x.toLowerCase())).size, 4, w.id);
+      assert.equal(q.options.filter(v => v === q.answer).length, 1, w.id);
+    }
+  }
+  for (const [id, other] of [['four', 'for'], ['our', 'or'], ['house', 'mouse'], ['advice', 'advise'], ['thing', 'think']])
+    assert.equal(wt.checkSpelling(d.wordsById[id], other), 'wrong', id);
+  for (const [id, other] of [['favourite', 'favorite'], ['centre', 'center'], ['theatre', 'theater'], ['practise', 'practice']])
+    assert.equal(wt.checkSpelling(d.wordsById[id], other), 'exact', id);
+  const results = [];
+  for (let round = 1; round <= 2; round++) {
+    const sample = wt.sampleVocabulary(results);
+    assert.equal(sample.length, 40);
+    for (const level of EG.LEVELS) {
+      const group = sample.filter(id => d.wordsById[id].level === level);
+      assert.equal(group.length, 8);
+      group.forEach((id, i) => results.push({ id, ok: i < 2 }));
+    }
+    assert.equal(new Set(results.map(a => a.id)).size, 40 * round);
+    assert.equal(wt.estimateVocabulary(results).estimate, 0);
+    assert.equal(wt.estimateVocabulary(results.map(a => ({ id: a.id, skip: true }))).estimate, 0);
+    assert.equal(wt.estimateVocabulary(results.map(a => ({ ...a, ok: true }))).estimate, d.words.length);
+    const half = wt.estimateVocabulary(results.map((a, i) => ({ id: a.id, ok: i % 2, skip: i % 2 === 0 })));
+    assert.ok(Math.abs(half.estimate - d.words.length / 2) <= 25);
+    assert.ok(half.low < half.estimate && half.high > half.estimate);
+    if (round === 2) assert.ok(half.high < wt.estimateVocabulary(results.slice(0, 40).map((a,i) =>
+      ({id:a.id, ok:i % 2, skip:i % 2 === 0}))).high);
+  }
+  for (let n = 1; n <= 20; n++) for (const corrected of [true, false]) {
+    const queue = d.words.slice(0, n).map(w => ({ w, kind: 'choice', dir: 'ru-en' }));
+    const first = queue[0].w, retries = {}, positions = [];
+    for (let i = 0; i < queue.length; i++) {
+      if (queue[i].w !== first) continue;
+      assert.equal(queue[i].dir, 'ru-en');
+      positions.push(i);
+      wt.retryWord(queue, i, retries, i > 0 && corrected);
+      assert.ok(queue.length <= n + 2);
+    }
+    assert.equal(positions.length, Math.min(3, n));
+    for (let i = 1; i < positions.length; i++) assert.ok(positions[i] > positions[i-1] + 1);
+    if (n === 20) {
+      assert.ok(positions[1] >= 3 && positions[1] <= 5);
+      assert.ok(positions[2] - positions[1] >= 6 && positions[2] - positions[1] <= 9);
+    }
+  }
+  const repeated = d.words.slice(0, 15).map(w => ({ w, kind: 'type' }));
+  repeated.splice(1, 0, repeated[0]);
+  assert.ok(wt.retryWord(repeated, 0, {}, false));
+  assert.equal(repeated.length, 16);
+  assert.equal(repeated.filter(s => s.w === repeated[0].w).length, 2);
+  console.log('Раздельные темы, подсказки, словарь, выборка и два повтора — OK');
+}
 // блоки тренажёра слов
 {
   for (const l of EG.LEVELS) {
@@ -373,6 +506,36 @@ async function checkPractice() {
     assert.ok(!wt.buildSession('A2', wt.SESSION_SIZE, 'free').includes(tail));
   } finally { EG.util.shuffle = shuffle; }
 
+  const scenes = data.scenarios.filter(s => s.topic === 'it');
+  assert.equal(scenes.length, 8);
+  assert.equal(data.itWords.length, 80);
+  assert.equal(new Set(data.itWords.map(w => w.id)).size, 80);
+  assert.equal(wt.counts('IT').total, 80);
+  assert.deepEqual(new Set(wt.buildSession('IT', 80)), new Set(data.itWords));
+  for (const scene of scenes) {
+    assert.equal(scene.turns.length, 4);
+    assert.equal(scene.words.length, 10);
+    for (const w of scene.words) {
+      assert.equal(data.wordsById[w.id], w);
+      assert.ok(w.ru && w.en && !wt.poolFor('all').includes(w));
+      for (const dir of ['en-ru', 'ru-en']) {
+        const q = wt.question(w, dir);
+        assert.equal(new Set(q.options).size, 4);
+        assert.ok(q.options.includes(q.answer));
+      }
+    }
+  }
+  const term = scenes[0].words[0];
+  await wt.grade(term.id, false, 1000);
+  wt.rec(term.id).due = 1;
+  assert.ok(wt.buildSession('IT').includes(term));
+  assert.ok(!wt.dueAll().includes(term));
+  for (let i = 0; i < wt.LEARNED_BOX; i++) await wt.grade(term.id, true, 1000);
+  assert.equal(wt.unitStats(scenes[0]).learned, 1);
+  assert.equal(wt.counts('IT').learned, 1);
+  assert.ok(!wt.unitSession(scenes[0]).includes(term));
+  state.words.delete(term.id);
+  assert.deepEqual([...EG.db.sanitizeMeta('spoken', ['s-it-daily/1', 's-it-daily/1', {}])], ['s-it-daily/1']);
   const unit = wt.unit('C1', 1);
   const [hard, easy] = unit.words;
   const all = wt.buildSession('all', data.words.length);
