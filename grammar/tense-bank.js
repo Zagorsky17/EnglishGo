@@ -175,14 +175,14 @@
   function upper(word) { return word[0].toUpperCase() + word.slice(1); }
   function sentence(words) { return words.filter(Boolean).join(' '); }
 
-  function build() {
+  function build(formation) {
     // Здесь и далее задание относится только к выделенной части, даже если в предложении два глагола.
-    const bank = EG.gtoday.data.items.filter(it => it.kind === 'sentence').map(it => ({
+    const bank = formation ? [] : EG.gtoday.data.items.filter(it => it.kind === 'sentence').map(it => ({
       scene: it.id, tense: it.tense, text: it.en, ru: it.ru, explain: it.why
     }));
 
-    function scene(subject, who, verbKey) {
-      const question = subject.startsWith('?'), negative = subject.startsWith('-');
+    function scene(subject, who, verbKey, simple = {}) {
+      const question = formation || subject.startsWith('?'), negative = !formation && subject.startsWith('-');
       const name = subject.replace(/^[?-]/, '');
       const third = !['I', 'you', 'we', 'they'].includes(name);
       const key = name + ' ' + verbKey;
@@ -195,17 +195,22 @@
         const ru = upper(sentence([deadline && ruWhen, who,
           negative && (tense === 'present-perfect' ? 'ещё не' : 'не'), ruVerb, ruObject,
           !deadline && ruWhen]).replace(' когда ', ', когда ')) + end;
-        bank.push({ scene: key, tense, text, ru, explain: why });
+        if (formation) {
+          const whRu = sentence([who, ruVerb, ruObject.replace(/(^| )уже .*/, ''), deadline && ruWhen]) + '?';
+          EG.grammar.questions.forms(bank, key, tense, name, aux, verb, object, when, ru, simple, whRu);
+        } else bank.push({ scene: key, tense, text, ru, explain: why });
       }
       return { add, third, name, question, negative };
     }
 
     results.forEach((row, i) => {
       const [subject, base, past, participle, object, who, presentRu, pastRu, futureRu, objRu] = row.split('|');
-      const { add, third, question, negative } = scene(subject, who, base + ' ' + object);
+      const simple = { 'past-simple': past };
+      const { add, third, question, negative } = scene(subject, who, base + ' ' + object, simple);
       const needsAux = question || negative;
       const thirdForm = /[^aeiou]y$/.test(base) ? base.slice(0, -1) + 'ies' :
         base + (/(s|x|z|ch|sh|o)$/.test(base) ? 'es' : 's');
+      simple['present-simple'] = third ? thirdForm : base;
       const [routine, routineRu] = [
         ['every morning', 'каждое утро'], ['at weekends', 'по выходным'], ['every week', 'каждую неделю'],
         ['on Saturdays', 'по субботам'], ['on Fridays', 'по пятницам'], ['on Mondays', 'по понедельникам'],
@@ -234,7 +239,7 @@
       add('future-simple', 'will', base, object, later, futureRu, objRu, laterRu,
         'Речь о будущем действии (' + later + '). С «' + (negative ? "won't" : 'will') + '» используется начальная форма «' + base + '».');
       const marker = needsAux ? '' : i % 2 ? 'just ' : 'already ';
-      add('present-perfect', third ? 'has' : 'have', marker + participle, object, needsAux ? 'yet' : '',
+      add('present-perfect', third ? 'has' : 'have', marker + participle, object, needsAux && !formation ? 'yet' : '',
         (negative ? '' : marker === 'just ' ? 'только что ' : 'уже ') + pastRu, objRu, '',
         'Важен результат к настоящему моменту. ' + (needsAux ? 'Слово yet в вопросе означает «уже», в отрицании — «ещё не».' :
           marker === 'just ' ? 'Слово just означает «только что».' : 'Слово already означает «уже».'));

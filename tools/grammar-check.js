@@ -23,7 +23,7 @@ for (const f of files) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8
 // DOM нет — хватает заглушек: при загрузке модуль только берёт ссылки на хелперы
 vm.runInContext('EG.ui = { h: function () { return {}; }, icon: function () { return {}; } };', ctx);
 for (const f of ['grammar/grammar-data.js', 'grammar/grammar-ui.js', 'grammar/grammar.js',
-  'tenses/tenses-data.js', 'gtoday/gtoday-data.js', 'grammar/tense-bank.js', 'grammar/tense-test.js']) {
+  'tenses/tenses-data.js', 'gtoday/gtoday-data.js', 'grammar/tense-bank.js', 'grammar/questions.js', 'grammar/tense-test.js']) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 }
 const EG = ctx.EG;
@@ -136,8 +136,48 @@ L.store.load().then(() => {
 
   // Распознавание времён учитывается независимо от прогресса одноимённого урока.
   const assert = require('node:assert/strict');
-  const drill = G.tenseTest, pool = G.tenseBank();
+  const pool = G.tenseBank();
   const byId = EG.tenses.data.byId;
+  const questions = G.tenseBank(true);
+  assert.equal(questions.length, 1440);
+  assert.equal(new Set(questions.map(x => x.answer)).size, questions.length);
+  for (const x of questions) {
+    assert.equal(x.answer, x.parts.join(' ') + '?');
+    assert.match(x.answer, /^[A-Z][^?]*\?$/);
+    assert.match(x.text, /^[A-Z].*\[.+\].*\.$/);
+    assert.match(x.ru, /^[А-ЯЁ].*\?$/);
+    assert.doesNotMatch([x.ru, x.answer, x.explain, x.formula].join(' '), /undefined|\||  /);
+    if (x.wh) assert.doesNotMatch(x.ru, /уже /);
+    assert.ok(x.task && x.explain && x.formula.includes('подлежащее'));
+    assert.equal(x.extraWords.length, 1);
+    assert.ok(!x.parts.some(w => w.toLowerCase() === x.extraWords[0].toLowerCase()), x.answer);
+    const [model, translation] = G.questions.example(byId[x.tense], x.wh);
+    assert.ok(translation && model.endsWith('?'));
+    assert.notEqual(G.ui.plain(model), x.answer);
+    if (x.wh) {
+      assert.equal(x.parts[0], x.wh);
+      assert.ok(G.ui.plain(model).startsWith(x.wh + ' '), model);
+    } else assert.doesNotMatch(G.ui.plain(model), /^(How|When|What) /);
+    // Проверяем порядок слов независимо от генератора и сохраняем смысловую деталь из by.
+    const [time, aspect] = [byId[x.tense].time, byId[x.tense].aspect];
+    const start = x.wh ? 1 : 0;
+    const subject = x.parts[start + 1], third = !['I', 'you', 'we', 'they'].includes(subject);
+    const aux = time === 'future' ? 'will' : aspect === 'simple'
+      ? (time === 'past' ? 'did' : third ? 'does' : 'do')
+      : aspect === 'continuous' ? (time === 'past' ? (third || subject === 'I' ? 'was' : 'were')
+        : subject === 'I' ? 'am' : third ? 'is' : 'are')
+      : time === 'past' ? 'had' : third ? 'has' : 'have';
+    assert.equal(x.parts[start].toLowerCase(), aux, x.answer);
+    if (x.wh) {
+      assert.doesNotMatch(x.answer, /\bfor (?:\w+ ){1,2}(?:minutes?|hours?|weeks?|months?|years?)\b/i);
+      if (x.wh === 'How long' && time !== 'present') {
+        const deadline = x.text.slice(x.text.lastIndexOf(' by '), -1);
+        assert.ok(deadline.startsWith(' by ') && x.answer.endsWith(deadline + '?'), x.answer);
+      }
+    }
+    if (x.tense === 'past-simple') assert.match(x.answer, /^(Did |When did )/);
+    if (x.tense === 'present-perfect-continuous') assert.match(x.answer, /^(How long )?(has|have) .+ been .+ing\b/i);
+  }
   assert.ok(pool.length >= 1000);
   assert.equal(new Set(pool.map(x => G.ui.plain(x.text).toLowerCase())).size, pool.length);
   for (const x of pool) {
@@ -154,47 +194,57 @@ L.store.load().then(() => {
   }
   for (const id of Object.keys(byId)) assert.ok(pool.filter(x => x.tense === id).length >= 80);
   vm.runInContext('let seed=73; Math.random=()=> (seed=(1664525*seed+1013904223)>>>0)/4294967296', ctx);
-  function checkRound(q) {
+  function checkRound(q, test) {
     assert.equal(q.length, 20);
     assert.equal(new Set(q.map(x => x.scene)).size, 20);
     assert.equal(new Set(q.map(x => x.tense)).size, 12);
     q.forEach((x, i) => {
+      assert.notEqual(x.tense, q[i-1]?.tense);
+      assert.ok(q.filter(y => y.tense === x.tense).length <= 5);
+      if (test === G.questionTest) {
+        assert.equal(x.type, 'build');
+        assert.equal(x.topic, 'questions-' + x.tense);
+        assert.equal(x.key, x.answer);
+        return;
+      }
       assert.equal(x.options[0], byId[x.tense].name);
       assert.equal(new Set(x.options).size, 4);
       assert.ok(x.options.every(name => EG.tenses.data.list.some(t => t.name === name)));
-      assert.notEqual(x.tense, q[i-1]?.tense);
-      assert.ok(q.filter(y => y.tense === x.tense).length <= 5);
     });
   }
-  const firstRound = drill.plan();
-  checkRound(firstRound);
-  const target = firstRound.find(x => x.tense === 'past-simple');
-  const attempts = rec.attempts;
-  function frequency() {
-    let count = 0;
-    for (let i = 0; i < 80; i++) {
-      const q = drill.plan();
-      checkRound(q);
-      count += q.filter(x => x.tense === target.tense).length;
-      for (let pos = 0; pos < 20; pos++) drill.reinforce(q, pos);
-      checkRound(q);
+  for (const drill of [G.tenseTest, G.questionTest]) {
+    const firstRound = drill.plan();
+    checkRound(firstRound, drill);
+    const target = firstRound.find(x => x.tense === 'past-simple');
+    const attempts = rec.attempts;
+    function frequency() {
+      let count = 0;
+      for (let i = 0; i < 80; i++) {
+        const q = drill.plan();
+        checkRound(q, drill);
+        count += q.filter(x => x.tense === target.tense).length;
+        for (let pos = 0; pos < 20; pos++) drill.reinforce(q, pos);
+        checkRound(q, drill);
+      }
+      return count / 80;
     }
-    return count / 80;
+    const initial = frequency();
+    for (let i = 0; i < 10; i++) L.record(target, false);
+    const weak = frequency();
+    for (let i = 0; i < 10; i++) L.record(target, true);
+    const recovered = frequency();
+    assert.ok(weak > initial + 1 && weak > recovered + 1, [initial, weak, recovered].join(', '));
+    const result = drill.progress().find(x => x.t.id === target.tense);
+    assert.equal(result.n, 10);
+    assert.equal(result.right, 10);
+    assert.equal(result.rec.attempts, 20);
+    assert.equal(result.rec.correct, 10);
+    assert.equal(rec.attempts, attempts);
+    assert.equal(L.mixItems().some(x => x.topic === target.topic), false);
+    console.log(drill === G.tenseTest ? 'Распознавание времён' : 'Постановка вопросов',
+      drill === G.tenseTest ? pool.length : questions.length, 'фраз, 240 занятий. Частота Past Simple', initial, weak, recovered);
   }
-  const initial = frequency();
-  for (let i = 0; i < 10; i++) L.record(target, false);
-  const weak = frequency();
-  for (let i = 0; i < 10; i++) L.record(target, true);
-  const recovered = frequency();
-  assert.ok(weak > initial + 1 && weak > recovered + 1, [initial, weak, recovered].join(', '));
-  const result = drill.progress().find(x => x.t.id === target.tense);
-  assert.equal(result.n, 10);
-  assert.equal(result.right, 10);
-  assert.equal(result.rec.attempts, 20);
-  assert.equal(result.rec.correct, 10);
-  assert.equal(rec.attempts, attempts);
-  assert.equal(L.mixItems().some(x => x.topic === target.topic), false);
-  console.log('Распознавание времён', pool.length, 'фраз, 240 занятий. Частота Past Simple', initial, weak, recovered);
+  assert.equal(G.tenseTest.progress().find(x => x.t.id === 'past-simple').rec.attempts, 20);
 
   console.log('topics', JSON.stringify(counts), 'exercises', exN);
   if (errors) { console.log(errors + ' error(s)'); process.exit(1); }

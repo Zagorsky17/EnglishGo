@@ -272,7 +272,7 @@
   }
 
   function overview() {
-    var testRows = G.tenseTest.progress();
+    var testRows = G.tenseTest.progress(), questionRows = G.questionTest.progress();
     var list = topics();
     var done = list.filter(function (t) { return mastery(store.get(t.id)) >= MASTERED; }).length;
     var started = list.filter(function (t) { return store.get(t.id); }).length;
@@ -282,6 +282,7 @@
       EG.ui.pageHead('Грамматика', 'Коротко и по делу: что значит конструкция, как узнать её в речи и как сказать самому.'),
       store.persistent ? null : h('p', { class: 'gr-note' }, icon('mistakes'), 'Прогресс грамматики сейчас не сохраняется (хранилище браузера недоступно) — он пропадёт после перезагрузки.'),
       G.tenseTest.card(testRows),
+      G.questionTest.card(questionRows),
       nextCard(),
       h('div', { class: 'gr-tiles' },
         h('a', { class: 'gr-tile', href: '#/grammar/quick' },
@@ -302,7 +303,7 @@
       }),
       h('div', { class: 'gr-footer' },
         h('p', { class: 'muted small' }, 'Прогресс грамматики хранится отдельно и не влияет на слова, повторение и XP.'),
-        started || testRows.some(row => row.n) ? h('button', { class: 'btn ghost sm', type: 'button', onclick: function () {
+        started || testRows.concat(questionRows).some(row => row.n) ? h('button', { class: 'btn ghost sm', type: 'button', onclick: function () {
           EG.ui.confirm('Сбросить прогресс грамматики?', 'Будут удалены только результаты раздела «Грамматика». Остальной прогресс не изменится.', 'Сбросить', true)
             .then(function (ok) { if (ok) store.clear().then(function () { EG.ui.toast('Прогресс грамматики сброшен'); render([]); }); });
         } }, 'Сбросить прогресс грамматики') : null));
@@ -450,6 +451,7 @@
     if (p[0] === 't') return t ? lesson(t) : notFound();
     if (p[0] === 'practice') return t ? practice(t) : notFound();
     if (p[0] === 'quick') return p[1] ? (t ? quick(t) : notFound()) : quickPicker();
+    if (p[0] === 'questions') return G.questionTest.start(root, record);
     if (p[0] === 'tense-test') return G.tenseTest.start(root, record);
     if (p[0] === 'mix') return mix();
     return overview();

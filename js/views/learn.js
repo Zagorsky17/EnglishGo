@@ -102,7 +102,7 @@
     if (params[1] === 'start') {
       var dlg = l.dialogues[0], sc = l.scenarios[0];
       var actions = [];
-      if (sc) actions.push({ label: 'Разговор: ' + EG.data.scenariosById[sc].title, href: '#/talk/' + sc, primary: true });
+      if (sc) actions.push({ label: 'Своими словами · ' + EG.data.scenariosById[sc].title, href: '#/talk/' + sc, primary: true });
       if (dlg) actions.push({ label: 'Диалог: ' + EG.data.dialoguesById[dlg].title, href: '#/dialogue/' + dlg, primary: !sc });
       return EG.player.run(root, EG.exercises.forLesson(items), {
         title: l.title + ' · ' + l.level, exitTo: 'lesson/' + l.id,
@@ -223,7 +223,7 @@
       var cn = ep && ep.nodes[ref.nodeId];
       if (!cn || !cn.reply) return null;
       var contact = EG.data.contactsById[ep.contactId];
-      return { type: 'turn', turn: cn.reply, itemId: m.itemId, kind: 'chat', ref: ref, setting: '📱 ' + contact.name + ' (' + contact.role + ')', noSrs: true,
+      return { type: 'turn', turn: cn.reply, contact: contact, itemId: m.itemId, kind: 'chat', ref: ref, setting: '📱 ' + contact.name + ' (' + contact.role + ')', noSrs: true,
         answer: cn.reply.better || cn.reply.accepted[0].t, mistakePrompt: cn.reply.npc };
     }
     if (m.kind === 'dlg') {
@@ -251,7 +251,7 @@
     var ref = m.ref || {};
     if (m.kind === 'turn') {
       var f = findTurn(ref, m.prompt);
-      return { title: f ? '«' + f.turn.npc + '»' : (m.prompt ? '«' + m.prompt + '»' : 'Реплика больше не существует'), where: f ? 'Разговор · ' + f.sc.title : 'Разговор', ru: f && f.turn.npcRu };
+      return { title: f ? '«' + f.turn.npc + '»' : (m.prompt ? '«' + m.prompt + '»' : 'Реплика больше не существует'), where: f ? (EG.data.dialoguePractice.includes(f.sc) ? 'Диалоги · ' : f.sc.topic === 'it' ? 'IT · ' : 'Разговор · ') + f.sc.title : 'Разговор', ru: f && f.turn.npcRu };
     }
     if (m.kind === 'chat') {
       var ep = EG.data.episodesById[ref.episodeId];

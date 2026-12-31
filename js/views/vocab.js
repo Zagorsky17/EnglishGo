@@ -111,6 +111,10 @@
           h('div', null, h('strong', null, due), h('span', null, 'к повторению')),
           h('div', null, h('strong', null, all.fresh), h('span', null, 'ещё не встречались')))),
       plan,
+      h('section', { class: 'card vocab-plan' },
+        h('div', { class: 'vocab-plan-text' }, h('h2', { class: 'card-title' }, 'Тест словарного запаса'),
+          h('p', { class: 'muted' }, '40 слов с уровней A1–C1. Оцените, сколько слов вы понимаете при чтении. Прогресс обучения не изменится.')),
+        h('a', { class: 'btn ghost', href: '#/vocab/size' }, 'Пройти тест', icon('arrow'))),
       h('div', { class: 'row between wrap' },
         h('h2', { class: 'section-title' }, 'Уровни и блоки'),
         next ? h('a', { class: 'btn ghost sm', href: '#/vocab/all/' + cls + '/' + next.n }, 'Продолжить · ' + cls + ' · блок ' + next.n, icon('arrow')) : null),
@@ -522,15 +526,8 @@
         var gms = had ? 0 : ms;
         tasks.push(WT().grade(w.id, ok, gms));
       }
-      // ошибка — слово вернётся через несколько вопросов
-      if (!ok && (retries[w.id] || 0) < 2) {
-        retries[w.id] = (retries[w.id] || 0) + 1;
-        var again = item.kind === 'type' ? { kind: 'type', w: w }
-          : item.first ? { kind: 'choice', w: w, dir: 'en-ru', first: true } // новое слово покажем ещё раз так же
-            : { kind: 'choice', w: w, dir: item.dir === 'en-ru' || item.kind === 'listen' ? 'ru-en' : 'en-ru' };
-        insertLater(again, cfg.learn ? 1 : 3);
-        item.requeued = true;
-      } else if (!cfg.learn && ok && wasNew[w.id] && !reinforced[w.id] && ms >= 4000 && item.kind !== 'type') {
+      item.requeued = WT().retryWord(queue, idx, retries, ok);
+      if (!cfg.learn && ok && !errored[w.id] && wasNew[w.id] && !reinforced[w.id] && ms >= 4000 && item.kind !== 'type') {
         reinforced[w.id] = true;
         insertLater({ kind: 'choice', w: w, dir: item.dir === 'ru-en' ? 'en-ru' : 'ru-en' }, 5);
       }
@@ -571,7 +568,7 @@
         return;
       }
       var b = h('button', { class: 'btn primary block', type: 'button', onclick: advance }, 'Далее', icon('arrow'));
-      var tail = item.requeued ? (item.first ? 'Запомните перевод — слово сейчас появится ещё раз.' : 'Слово вернётся ещё раз в этой сессии.')
+      var tail = item.requeued ? 'Попробуйте вспомнить перевод ещё раз после других слов.'
         : 'Слово скоро появится в повторении.';
       if (item.unknown && wasNew[w.id]) tail = 'Слово добавлено в изучение. ' + tail;
       foot.replaceChildren(h('div', { class: 'feedback bad' },
@@ -670,8 +667,8 @@
   function allWords(root, level, u) {
     var list = u ? WT().unitSession(u) : WT().buildSession(level || 'all');
     var review = list.every(function (w) { return WT().isLearned(w.id); });
-    var back = u ? '#/vocab/unit/' + level + '/' + u.n : level ? '#/vocab/level/' + level : '#/vocab';
-    var scope = u ? level + ' · блок ' + u.n : level || 'A1–C1';
+    var back = level === 'IT' ? '#/it' : u ? '#/vocab/unit/' + level + '/' + u.n : level ? '#/vocab/level/' + level : '#/vocab';
+    var scope = level === 'IT' ? (u ? u.title : 'Английский для IT') : u ? level + ' · блок ' + u.n : level || 'A1–C1';
     return runSession(root, {
       title: (review ? 'Повторение' : 'Все слова') + ' · ' + scope,
       back: back, steps: stepsFor(list, 'mix'), words: list, learn: true, chooseDirection: true,
@@ -681,7 +678,7 @@
           h('strong', null, 'Выучено ' + c.learned + ' из ' + c.total),
           h('button', { class: 'btn primary', type: 'button', onclick: EG.router.refresh },
             c.learned === c.total ? 'Повторять слова' : 'Продолжить', icon('arrow')),
-          h('a', { class: 'btn ghost', href: back }, u ? 'К блоку' : level ? 'К уровню ' + level : 'К словарю')];
+          h('a', { class: 'btn ghost', href: back }, level === 'IT' ? 'К разделу IT' : u ? 'К блоку' : level ? 'К уровню ' + level : 'К словарю')];
       }
     });
   }
@@ -728,8 +725,97 @@
     });
   }
 
+  EG.views.it = function (root, params) {
+    const scenes = EG.data.scenarios.filter(s => s.topic === 'it');
+    if (params[0] === 'words') return allWords(root, 'IT', scenes.find(s => s.id === params[1]));
+    const all = WT().counts('IT');
+    root.append(EG.ui.pageHead('Английский для IT', 'Выберите рабочую ситуацию. Разберите лексику, затем ответьте коллеге своими словами.'),
+      h('section', { class: 'card vocab-plan' },
+        h('div', { class: 'vocab-plan-text' },
+          h('h2', { class: 'card-title' }, 'Словарь IT'),
+          h('p', { class: 'muted' }, 'Выучено ' + all.learned + ' из ' + all.total + ' · в работе ' + all.learning + ' · к повторению ' + all.due),
+          directionPicker()),
+        h('a', { class: 'btn primary', href: '#/it/words' }, all.learned === all.total ? 'Повторять слова' : 'Учить все слова', icon('arrow'))),
+      h('div', { class: 'practice-grid' }, scenes.map(sc => {
+        const c = WT().unitStats(sc), done = EG.state.dialogues.has(sc.id);
+        return h('section', { class: 'card' },
+          h('div', { class: 'row between' }, EG.ui.levelBadge(sc.level),
+            done ? h('span', { class: 'badge st-mastered' }, icon('check'), 'Пройдено') : sc.partner),
+          h('h3', null, sc.title), h('p', { class: 'muted' }, sc.settingRu),
+          h('div', { class: 'row wrap gap' },
+            h('a', { class: 'btn primary', href: '#/talk/' + sc.id }, 'Диалог'),
+            h('a', { class: 'btn ghost', href: '#/it/words/' + sc.id }, 'Учить слова')),
+          h('details', null, h('summary', null, 'Словарь · выучено ' + c.learned + ' из ' + c.total),
+            h('div', { class: 'word-list' }, sc.words.map(w => wordRow(w)))));
+      })));
+  };
+
+  function vocabularyTest(root) {
+    const saved = EG.mobile?.restore('vocabSize');
+    const answers = saved?.answers || [];
+    const ids = saved?.ids || WT().sampleVocabulary([]);
+    const stage = h('div', { 'aria-live': 'polite' });
+    root.append(h('a', { class: 'back-link', href: '#/vocab' }, icon('back'), 'Словарный запас'), stage);
+
+    function show() {
+      const i = answers.length;
+      window.scrollTo(0, 0);
+      if (i === ids.length) return result();
+      const q = WT().question(EG.data.wordsById[ids[i]], 'en-ru');
+      function answer(value) {
+        if (answers.length !== i) return;
+        answers.push({ id: q.id, ok: value === q.answer, skip: value == null });
+        EG.mobile?.save('vocabSize', { ids, answers });
+        show();
+      }
+      stage.replaceChildren(
+        h('div', { class: 'row between wrap' }, h('h1', { class: 'section-title' }, 'Тест словарного запаса'),
+          h('strong', null, (i + 1) + ' / ' + ids.length)),
+        EG.ui.bar(100 * i / ids.length),
+        h('div', { class: 'card ex-card word-q word-choice' },
+          h('div', { class: 'row' }, h('p', { class: 'prompt' }, 'Выберите перевод. Если сомневаетесь, нажмите «Не знаю».')),
+          h('div', { class: 'word-prompt', lang: 'en' }, q.prompt),
+          h('p', { class: 'muted small center' }, EG.data.wordPos[q.word.pos]),
+          h('div', { class: 'options' }, q.options.map(text =>
+            h('button', { type: 'button', class: 'option', onclick: () => answer(text) }, text))),
+          h('div', { class: 'center' }, h('button', { type: 'button', class: 'btn ghost dont-know', onclick: () => answer(null) }, 'Не знаю'))),
+        h('p', { class: 'muted small center' }, 'Ошибки снижают оценку. Пропуски не штрафуются. Разбор появится в конце.'));
+    }
+
+    function result() {
+      EG.mobile?.finish();
+      const { rows, total, estimate, low, high } = WT().estimateVocabulary(answers);
+      const missed = answers.filter(a => !a.ok);
+      const weak = rows.find(row => row.right < row.n * 0.75);
+      stage.replaceChildren(
+        h('section', { class: 'card' },
+          h('h1', null, estimate ? 'Примерно ' + estimate.toLocaleString('ru') + ' из ' + total.toLocaleString('ru') : 'Недостаточно верных ответов для оценки'),
+          estimate > 0 ? h('p', null, 'Ориентировочный диапазон · ' + low + '–' + high + ' слов и выражений.') : null,
+          h('p', { class: 'muted' }, 'Тест оценивает узнавание значений при чтении по словарю EnglishGo. Он не измеряет устную речь и общий уровень языка.'),
+          h('h2', { class: 'section-title' }, 'Верных ответов · ' + (answers.length - missed.length) + ' из ' + answers.length),
+          rows.map(row => h('div', { class: 'list-row' }, EG.ui.levelBadge(row.level),
+            h('strong', null, row.right + ' из ' + row.n),
+            h('span', { class: 'muted small' }, 'Ошибок ' + row.wrong + ' · пропущено ' + (row.n - row.right - row.wrong)))),
+          h('details', null, h('summary', null, 'Как получилась оценка'),
+            h('p', null, 'За верный ответ начисляется балл, за ошибку вычитается треть балла. При выборе наугад из четырёх вариантов средний результат равен нулю. Пропуск даёт ноль.'),
+            h('p', null, 'Долю баллов каждого уровня умножаем на размер его словаря и складываем результаты. Диапазон учитывает небольшой размер выборки. Это грубая оценка, на неё влияет и то, какие слова вам попались.'))),
+        h('div', { class: 'row gap wrap' },
+          answers.length === 40 ? h('button', { class: 'btn primary', onclick: () => {
+            ids.push(...WT().sampleVocabulary(answers));
+            EG.mobile?.save('vocabSize', { ids, answers });
+            show();
+          } }, 'Уточнить · ещё 40 слов') : h('button', { class: 'btn ghost', onclick: EG.router.refresh }, 'Новый тест'),
+          weak ? h('a', { class: 'btn ghost', href: '#/vocab/level/' + weak.level }, 'Потренировать ' + weak.level) : null,
+          h('a', { class: 'btn ghost', href: '#/vocab' }, 'К словарю')),
+        h('div', null, missed.length ? h('details', { class: 'card' }, h('summary', null, 'Ошибки и пропуски · ' + missed.length),
+          missed.map(a => wordRow(EG.data.wordsById[a.id], h('span', { class: 'muted small' }, a.skip ? 'Пропуск' : 'Ошибка')))) : null));
+    }
+    show();
+  }
+
   EG.views.vocab = function (root, params) {
     var p = params[0];
+    if (p === 'size') return vocabularyTest(root);
     var lv = EG.LEVELS.indexOf(params[1]) >= 0 ? params[1] : null;
     var n = parseInt(params[2], 10);
     if (p === 'all') {

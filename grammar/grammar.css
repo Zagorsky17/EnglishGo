@@ -169,3 +169,7 @@ mark.gr-key { background: var(--mark); color: inherit; padding: 0 1px; border-ra
   .gr-test-run .option { padding: 8px 10px; }
   .gr-test-run .gr-actions .btn { flex: 1 1 auto; }
 }
+
+.gr-test-run .chip { min-height: 48px; max-width: 100%; white-space: normal; text-align: left; }
+.gr-test-run .gr-fold-body .gr-fold { margin-top: 6px; }
+.gr-test-run .gr-card .build-bank { gap: 7px; }

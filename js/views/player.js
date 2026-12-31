@@ -9,29 +9,43 @@
   var NO_CONF = { intro: 1, flash: 1, turn: 1, dlgnode: 1 };
   var EXPECTED_MS = { context: 8000, meaning: 7000, listen: 9000, register: 7000, recall: 14000, dictation: 15000, build: 16000, turn: 20000, dlgnode: 9000, slangify: 7000, formalize: 7000, decode: 8000, texting: 14000 };
 
-  /** Разбор ответа в режиме «Разговор» (используется и в talk.js). */
+  // Без надёжного разбора оставляем текст для правки. Счётчики и текущий шаг не меняются.
+  function needsRevision(ev, input, box) {
+    var old = box.querySelector('.answer-notice');
+    if (old) old.remove();
+    if (ev.task != null) return false;
+    input.disabled = false;
+    var notice = h('div', { class: 'answer-notice', role: 'status' },
+      h('strong', null, ev.message),
+      ev.verdict === 'unverified' ? ' Попробуйте сказать иначе. Ответ не повлиял на прогресс.' : '');
+    box.prepend(notice);
+    input.oninput = function () { notice.remove(); };
+    return true;
+  }
+
   function turnFeedback(turn, ev, opts) {
     opts = opts || {};
-    var toneMap = { great: 'good', good: 'good', understood: 'ok', partial: 'warn', awkward: 'warn', miss: 'bad' };
-    var verdictLabel = { great: 'Близко к образцу', good: 'Подходит', understood: 'Ключевые слова совпали', partial: 'Частично', awkward: 'Не подходит', miss: 'Сверьте с образцом' };
-    var tone = toneMap[ev.verdict] || 'bad';
-    var nat = ev.naturalness || 0;
+    if (ev.task == null) return h('div', { class: 'answer-notice' }, 'Не удалось проверить');
+    var tone = ev.correct ? (ev.naturalness ? 'good' : 'ok') : ev.partial ? 'warn' : 'bad';
+    var label = !ev.task ? 'Задача не выполнена' : !ev.grammar ? 'Поправьте грамматику' :
+      !ev.naturalness ? 'Можно сказать естественнее' : 'Ответ подходит';
     var better = turn.better || (turn.accepted[0] && turn.accepted[0].t);
     var learn = EG.dialogue.learnIds(turn);
     function star(en, ru) { return EG.ui.phraseFavBtn({ en: en, ru: ru, ask: turn.npc, askRu: turn.npcRu }, true); }
-
+    function metric(name, value, yes, no) {
+      return h('div', null, h('span', null, name),
+        h('strong', { class: value == null ? 'muted' : value ? 'good' : 'warn' }, value == null ? 'Не проверена' : value ? yes : no));
+    }
     var box = h('div', { class: 'feedback turn-fb ' + tone },
       h('div', { class: 'fb-head' },
-        h('span', { class: 'fb-verdict ' + tone }, icon(ev.correct ? 'check' : 'x'), verdictLabel[ev.verdict] || ''),
+        h('span', { class: 'fb-verdict ' + tone }, icon(ev.correct ? 'check' : 'x'), label),
         opts.xp ? h('span', { class: 'xp-pill' }, '+' + opts.xp + ' XP') : null,
         opts.ms ? h('span', { class: 'muted small' }, 'ответ за ' + (opts.ms / 1000).toFixed(1) + ' с') : null
       ),
-      h('p', { class: 'fb-msg' }, ev.message),
-      h('div', { class: 'metric-row' },
-        h('div', { class: 'metric' }, h('span', { class: 'metric-label' }, 'Правильность'),
-          h('strong', null, ev.correct ? 'смысл передан' : ev.partial ? 'частично' : 'не передан')),
-        h('div', { class: 'metric grow' }, h('span', { class: 'metric-label' }, 'Оценка по образцам · ' + nat + '%'),
-          EG.ui.bar(nat, nat >= 75 ? 'good' : nat >= 45 ? 'ok' : 'bad'))
+      h('div', { class: 'answer-checks' },
+        metric('Задача', ev.task, 'Выполнена', 'Не выполнена'),
+        metric('Грамматика', ev.grammar, 'Верно', 'Есть ошибка'),
+        metric('Естественность', ev.naturalness, 'Звучит естественно', 'Стоит перефразировать')
       ),
       ev.note ? h('p', { class: 'fb-note' }, icon('bulb'), ev.note) : null,
       better ? h('div', { class: 'better' },
@@ -43,7 +57,7 @@
       turn.explain ? h('div', { class: 'explain' }, h('span', { class: 'metric-label' }, 'Почему так'), h('p', null, turn.explain)) : null,
       turn.accepted.length > 1 ? h('details', { class: 'alts' }, h('summary', null, 'Другие естественные варианты'),
         h('ul', null, turn.accepted.slice(0, 5).map(function (a) {
-          return h('li', null, h('span', { lang: 'en' }, a.t), h('span', { class: 'muted small' }, ' · ' + a.n + '%'), EG.ui.speakBtn(a.t, true), star(a.t, a.t === better ? turn.betterRu : ''));
+          return h('li', null, h('span', { lang: 'en' }, a.t), EG.ui.speakBtn(a.t, true), star(a.t, a.t === better ? turn.betterRu : ''));
         }))) : null,
       learn.length ? h('div', { class: 'learn-list' },
         h('span', { class: 'metric-label' }, 'Новые выражения'),
@@ -227,7 +241,7 @@
     function showFeedback(ex, res, xp, ms) {
       var body;
       if (ex.type === 'turn') {
-        body = turnFeedback(ex.turn, res.ev, { xp: xp, ms: ms, user: res.userAnswer });
+        body = turnFeedback(ex.turn, res.ev || { task: false, note: 'Сравните ответ с примером.' }, { xp: xp, ms: ms, user: res.userAnswer });
       } else {
         var tone = res.correct ? (res.partial ? 'ok' : 'good') : 'bad';
         var label = res.correct ? (res.partial ? 'Почти верно' : ['Верно!', 'Отлично!', 'Так держать!'][Math.floor(Math.random() * 3)]) : (res.timeout ? 'Время вышло' : 'Неверно');
@@ -577,12 +591,8 @@
           h('div', { class: 'bubble npc' }, h('span', { lang: 'en' }, t.npc), EG.ui.speakBtn(t.npc, true)),
           t.intent ? h('p', { class: 'intent' }, h('span', { class: 'muted' }, 'Задача: '), t.intent) : null,
           typedInput(ex, function (v) {
-            var ev = EG.dialogue.evaluateTurn(t, v);
-            if (ev.verdict === 'empty' || ev.verdict === 'russian') {
-              EG.ui.toast(ev.message, 'warn');
-              stage.querySelector('input').disabled = false;
-              return;
-            }
+            var ev = ex.contact ? EG.chat.evaluate(t, v, ex.contact) : EG.dialogue.evaluateTurn(t, v);
+            if (needsRevision(ev, stage.querySelector('input'), stage.querySelector('.typed'))) return;
             answered(ex, { correct: ev.correct, partial: ev.partial, userAnswer: v, expected: t.better || t.accepted[0].t, ev: ev });
           }));
       },
@@ -650,5 +660,5 @@
     };
   }
 
-  EG.player = { run: run, turnFeedback: turnFeedback, itemInfo: itemInfo, formsBlock: formsBlock };
+  EG.player = { run: run, turnFeedback: turnFeedback, needsRevision: needsRevision, itemInfo: itemInfo, formsBlock: formsBlock };
 })(window.EG = window.EG || {});

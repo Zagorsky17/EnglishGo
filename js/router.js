@@ -12,7 +12,9 @@
     { path: 'chats',     title: 'Чаты',           icon: 'chat',      nav: 'main', group: 'learn' },
     { path: 'games',     title: 'Игры',           icon: 'game',      nav: 'main', group: 'learn' },
     { path: 'review',    title: 'Повторение',     icon: 'review',    nav: 'side', group: 'learn' },
-    { path: 'talk',      title: 'Разговор',       icon: 'talk',      nav: 'side', group: 'learn' },
+    { path: 'speaking',  title: 'Говорение',      icon: 'talk',      nav: 'side', group: 'learn' },
+    { path: 'it',        title: 'Английский для IT', icon: 'code',    nav: 'side', group: 'learn' },
+    { path: 'talk',      title: 'Разговор',       icon: 'chat',      nav: 'side', group: 'learn' },
     { path: 'dialogues', title: 'Диалоги',        icon: 'dialogues', nav: 'side', group: 'learn' },
     { path: 'reading',   title: 'Чтение',         icon: 'book',      nav: 'side', group: 'learn' },
     { path: 'convos',    title: 'Чтение диалогов', icon: 'convo', nav: 'side', group: 'learn' },
@@ -63,6 +65,11 @@
     viewEl.replaceChildren();
     viewEl.className = 'view view-' + p.name;
     var active = p.route.parent || p.name;
+    if (p.name === 'talk' && p.params[0]) {
+      const scene = EG.data.scenariosById[p.params[0]];
+      if (EG.data.dialoguePractice.includes(scene)) active = 'dialogues';
+      if (scene?.topic === 'it') active = 'it';
+    }
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       a.classList.toggle('active', a.getAttribute('data-nav') === active);
       if (a.getAttribute('data-nav') === active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -72,7 +79,7 @@
       var inMore = ROUTES.some(function (r) { return r.nav === 'side' && r.path === active; });
       moreBtn.classList.toggle('active', inMore);
     }
-    var t = (p.route.title || (ROUTES.filter(function (r) { return r.path === active; })[0] || {}).title || '');
+    var t = (active === p.name && p.route.title || (ROUTES.filter(function (r) { return r.path === active; })[0] || {}).title || '');
     document.title = (t ? t + ' · ' : '') + 'EnglishGo';
     window.scrollTo(0, 0);
     Promise.resolve()

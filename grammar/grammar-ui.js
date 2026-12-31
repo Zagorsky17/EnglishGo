@@ -214,25 +214,29 @@
     }
 
     function buildView(ex) {
-      var w = words(ex.answer);
-      var pool = shuffle(w.list.map(function (x) { return { w: x, used: false }; }));
+      var w = ex.parts ? { list: ex.parts.map((x, i) => i ? x : x.toLowerCase()), end: '?' } : words(ex.answer);
+      var pool = shuffle(w.list.concat((ex.extraWords || []).map(x => x.toLowerCase())).map(function (x) {
+        return { w: x, used: false };
+      }));
       if (pool.map(function (p) { return p.w; }).join(' ') === w.list.join(' ') && pool.length > 1) pool.reverse();
       var chosen = [], done = false;
       var line = h('div', { class: 'build-line gr-build-line' });
       var bank = h('div', { class: 'build-bank' });
+      var checkBtn = ex.parts && h('button', { class: 'btn primary', type: 'button', onclick: check }, 'Проверить');
       var reset = h('button', { class: 'btn ghost sm', type: 'button', onclick: function () {
         if (done) return; chosen.forEach(function (p) { p.used = false; }); chosen = []; draw();
       } }, 'Сбросить');
       var showBtn = h('button', { class: 'btn ghost sm', type: 'button', onclick: reveal }, 'Показать ответ');
       function draw() {
         reset.disabled = showBtn.disabled = done;
+        if (checkBtn) checkBtn.disabled = done || chosen.length !== w.list.length;
         line.replaceChildren.apply(line, chosen.length ? chosen.map(function (p, k) {
           return h('button', { class: 'chip', type: 'button', disabled: done, onclick: function () { if (done) return; p.used = false; chosen.splice(k, 1); draw(); } }, p.w);
         }) : [h('span', { class: 'muted small' }, 'Нажимайте на слова по порядку')]);
         bank.replaceChildren.apply(bank, pool.map(function (p) {
-          return h('button', { class: 'chip' + (p.used ? ' used' : ''), type: 'button', disabled: p.used || done, onclick: function () {
+          return h('button', { class: 'chip' + (p.used ? ' used' : ''), type: 'button', disabled: p.used || done || chosen.length === w.list.length, onclick: function () {
             p.used = true; chosen.push(p); draw();
-            if (chosen.length === pool.length) check();
+            if (!checkBtn && chosen.length === pool.length) check();
           } }, p.w);
         }));
       }
@@ -261,6 +265,9 @@
         if (e.key === 'Backspace' && chosen.length && !done) { e.preventDefault(); chosen.pop().used = false; draw(); }
       };
       draw();
+      if (ex.parts) return [h('p', { class: 'prompt' }, ex.task), question(ex), opts.test.hint(ex),
+        h('div', { class: 'muted small' }, 'Одна часть лишняя. Нажмите на выбранное слово, чтобы вернуть его.'), line, bank,
+        h('div', { class: 'row gap wrap gr-actions' }, checkBtn, reset, showBtn)];
       return [h('p', { class: 'prompt' }, 'Соберите по-английски: ', h('strong', null, ex.ru)), line, bank, h('div', { class: 'row gap' }, reset, showBtn)];
     }
 

@@ -47,92 +47,115 @@
 
   /* ---------- режим «Разговор»: оценка свободного ответа ---------- */
 
-  /**
-   * turn: {npc, intent, accepted:[{t, n, note}], keywords:[...], distractors:[{t, note}], better, explain}
-   * Возвращает {verdict, correct, partial, naturalness, match, keywordCoverage, message}
-   */
+  // Для разобранной реплики известны конкретные ошибки. Сходство слов не доказывает смысл.
+  function assessment(issues, note) {
+    var task = !issues.includes('task'), grammar = !issues.includes('grammar'), natural = !issues.includes('style');
+    return {
+      verdict: !task ? 'miss' : !grammar ? 'partial' : !natural ? 'awkward' : 'great',
+      correct: !issues, partial: !!issues && task, task: task, grammar: grammar,
+      naturalness: !grammar && natural ? null : natural, note: note || ''
+    };
+  }
+
+  // Допускаем варианты вежливой просьбы, сохраняя всё содержание и порядок слов.
+  function wording(s) {
+    return s.replace(/^(?:hi|hello|hey) (?=can |could |may |i |do |is |where |how )/, '')
+      .replace(/^(?:can|could|may) i (?:please )?(?:get|have) /, 'can i get ')
+      .replace(/^(?:could|can|would) you (?:please )?/, 'could you ')
+      .replace(/^(?:i would like(?: to order)?|i will have|i will take) /, 'i would like ')
+      .replace(/ (?:please|thanks)$/, '');
+  }
+
+  function checkOrder(order, text) {
+    var s = wording(text);
+    // Оценку мнения даём только для знакомых конструкций. Продолжение может менять смысл.
+    if (/^(a |the )?medium latte is (?:disgusting|awful|terrible|great|delicious|good|bad)$/.test(s) ||
+        /^i (?:hate|dislike|love|like|do not want|do not like) (?:a |the )?medium latte$/.test(s)) {
+      return assessment(s.startsWith('medium latte is ') ? 'task grammar' : 'task',
+        'Вы выразили отношение к напитку. Чтобы заказать одну порцию, скажите Can I get a medium latte, please?');
+    }
+    var m = /^(?:(can i get|(?:can|may|could) i order|i would like|i want|give me|could you bring me|could you make me) )?(?:(a|an|the|one) )?(?:(small|medium|large|big|regular) )?(latte|cappuccino|coffee|tea|espresso|mocha|americano)$/.exec(s);
+    if (!m) return null;
+    var issues = [], notes = [];
+    if (m[4] !== order.drink || m[3] !== order.size) {
+      issues.push('task');
+      notes.push(m[4] !== order.drink ? 'В задании нужен ' + order.drink + '.' :
+        m[3] ? 'Вы выбрали ' + m[3] + '. Нужен размер ' + order.size + '.' : 'Уточните размер напитка — ' + order.size + '.');
+    }
+    if (m[3] && ((m[1] && !m[2]) || m[2] === 'an')) {
+      issues.push('grammar');
+      notes.push('Для одной порции используйте a перед «' + m[3] + ' ' + m[4] + '».');
+    }
+    if (m[1] === 'give me' || m[1] === 'i want') {
+      issues.push('style');
+      notes.push('Просьба звучит требовательно. Вежливее сказать Can I get…');
+    }
+    return assessment(issues.join(' '), notes.join(' '));
+  }
+
+  // Одно изменённое условие в уже известной конструкции.
+  var details = [
+    /^(?:small|medium|large)$/, /^(?:hot|iced|cold)$/, /^(?:cash|card)$/, /^(?:left|right)$/,
+    /^(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/, /^(?:morning|afternoon|evening)$/,
+    /^(?:before|after)$/, /^(?:main|side|back|front)$/, /^(?:single|return)$/,
+    /^(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/, /^\d+(?:h\d\d)?$/
+  ];
+
   function evaluateTurn(turn, text) {
     var raw = String(text || '').trim();
-    if (!raw) return { verdict: 'empty', correct: false, naturalness: 0, message: 'Напишите ответ — хотя бы пару слов.' };
-    if (EG.text.hasCyrillic(raw)) {
-      return { verdict: 'russian', correct: false, naturalness: 0, message: 'Попробуйте ответить по-английски — даже простыми словами. Если трудно, нажмите «Варианты».' };
-    }
+    if (!raw) return { verdict: 'empty', correct: false, message: 'Напишите ответ.' };
+    if (EG.text.hasCyrillic(raw)) return { verdict: 'russian', correct: false, message: 'Попробуйте ответить по-английски.' };
     var norm = EG.text.normalize(raw);
+    var unknown = { verdict: 'unverified', correct: false, task: null, grammar: null, naturalness: null, message: 'Не удалось проверить' };
+    if (!norm) return unknown;
+    var bad = (turn.distractors || []).find(function (d) { return norm === EG.text.normalize(d.t); });
+    if (bad) return assessment(bad.issues, bad.note);
+    var models = turn.accepted.concat(turn.better ? [{ t: turn.better }] : []);
+    var exact = models.find(function (a) { return EG.text.normalize(a.t) === norm; });
+    if (exact) return assessment('', exact.note);
 
-    // лучшее совпадение с принятыми вариантами
-    var best = null;
-    var compatible = false;
-    turn.accepted.forEach(function (a) {
-      var target = EG.text.normalize(a.t);
-      var exact = norm === target;
-      var same = EG.text.sameNegation(norm, target);
-      if (same) compatible = true;
-      var s = same ? EG.text.phraseSim(raw, a.t) : 0;
-      if (!best || exact || (!best.exact && s > best.sim)) best = { sim: s, a: a, exact: exact };
-    });
-
-    // явно неудачные варианты
-    var badHit = null;
-    (turn.distractors || []).forEach(function (d) {
-      var target = EG.text.normalize(d.t);
-      if (!EG.text.sameNegation(norm, target)) return;
-      var s = EG.text.phraseSim(raw, d.t);
-      var exact = norm === target;
-      if (s >= 0.88 && (!badHit || exact || (!badHit.exact && s > badHit.sim))) badHit = { sim: s, d: d, exact: exact };
-    });
-
-    var groups = turn.keywords || [];
-    var hit = groups.filter(function (g) { return EG.text.hasKeyword(norm, g, turn.requireKeywords); }).length;
-    var coverage = groups.length ? hit / groups.length : 0;
-    var words = norm.split(' ').length;
-
-    if (badHit && !best.exact && (badHit.exact || badHit.sim > best.sim)) {
-      return {
-        verdict: 'awkward', correct: false, partial: true, naturalness: badHit.d.n != null ? badHit.d.n : 25,
-        match: turn.accepted[0], coverage: coverage, note: badHit.d.note,
-        message: 'Звучит неестественно — собеседник, скорее всего, переспросит.'
-      };
+    var s = wording(norm);
+    if (!s) return unknown;
+    var forms = models.map(function (a) { return wording(EG.text.normalize(a.t)); });
+    if (forms.includes(s)) return assessment('');
+    if (turn.order) {
+      var order = checkOrder(turn.order, norm);
+      if (order) return order;
     }
-
-    if (best.sim >= 0.8 && (!turn.requireKeywords || coverage === 1)) {
-      var nat = Math.round(best.a.n * (0.85 + 0.15 * best.sim));
-      return {
-        verdict: best.a.n >= 80 ? 'great' : 'good', correct: true, naturalness: nat,
-        match: best.a, coverage: coverage, note: best.a.note,
-        message: best.a.n >= 80 ? 'Ваш ответ близок к образцу.' : 'Подходит к ситуации.'
-      };
+    // Диагноз ставим только если после одной правки совпадает вся реплика.
+    var modal = norm.replace(/\b(can|could|may|would|will) (i|you|we) (?:to )?(get|have|pay|bring|take|help|make|like|come|meet|order)s?\b/, '$1 $2 $3');
+    if (modal !== norm && forms.includes(wording(modal))) {
+      return assessment('grammar', 'После модального глагола нужна начальная форма без to и окончания -s.');
     }
-
-    if (!turn.requireKeywords && coverage === 1 && compatible) {
-      // смысл передан своими словами
-      var n2 = Math.round(50 + best.sim * 30 - (words > 18 ? 10 : 0));
-      return {
-        verdict: 'understood', correct: true, naturalness: EG.util.clamp(n2, 40, 78),
-        match: best.a, coverage: coverage,
-        message: 'В ответе есть ключевые слова. Сравните формулировку с образцом.'
-      };
+    var words = s.split(' ');
+    for (var form of forms) {
+      var expected = form.split(' ');
+      if (expected.length !== words.length) continue;
+      var diff = expected.filter(function (w, i) { return w !== words[i]; });
+      if (diff.length !== 1) continue;
+      var pos = expected.findIndex(function (w, i) { return w !== words[i]; });
+      var given = words[pos], required = expected[pos];
+      if (details.some(function (re) { return re.test(given) && re.test(required); })) {
+        return assessment('task', 'Проверьте условие задания. Вы указали «' + given.replace(/^(\d+)h/, '$1:') + '», требуется «' + required.replace(/^(\d+)h/, '$1:') + '».');
+      }
+      if (/^(?:is|am|are)$/.test(given) && /^(?:is|am|are)$/.test(required)) {
+        return assessment('grammar', 'Проверьте согласование с подлежащим. Здесь нужна форма ' + required + '.');
+      }
     }
+    return unknown;
+  }
 
-    if (best.sim >= 0.6 || coverage >= 0.5) {
-      return {
-        verdict: 'partial', correct: false, partial: true,
-        naturalness: Math.round(25 + best.sim * 25), match: best.a, coverage: coverage,
-        message: 'Почти. Часть смысла понятна, но чего-то не хватает.'
-      };
-    }
-
-    return {
-      verdict: 'miss', correct: false, naturalness: 10, match: best.a, coverage: coverage,
-      message: 'Ответ сильно отличается от образца. Сравните их и попробуйте ещё раз.'
-    };
+  function turnScore(ev) {
+    if (ev.task == null) return null;
+    return ev.correct ? 100 : ev.task ? 50 : 0;
   }
 
   /** Варианты для режима подсказки: 2 принятых + неудачные. */
   function hintOptions(turn) {
-    var good = turn.accepted.slice().sort(function (a, b) { return b.n - a.n; }).slice(0, 2)
+    var good = turn.accepted.slice().sort(function (a, b) { return (b.n || 0) - (a.n || 0); }).slice(0, 2)
       .map(function (a) { return { t: a.t, n: a.n, note: a.note, good: true }; });
     var bad = (turn.distractors || []).slice(0, 2)
-      .map(function (d) { return { t: d.t, n: d.n != null ? d.n : 15, note: d.note, good: false }; });
+      .map(function (d) { return { t: d.t, note: d.note, good: false }; });
     return EG.util.shuffle(good.concat(bad));
   }
 
@@ -148,6 +171,8 @@
     learnIds: learnIds,
     getScenario: getScenario,
     evaluateTurn: evaluateTurn,
+    assessment: assessment,
+    turnScore: turnScore,
     hintOptions: hintOptions
   };
 })(window.EG = window.EG || {});
